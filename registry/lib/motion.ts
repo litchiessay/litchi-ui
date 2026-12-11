@@ -23,6 +23,12 @@ export interface UseWidthMorphOptions {
   easing?: string
 }
 
+function measureWidth(element: HTMLElement): number {
+  // The CSS width excludes the button's active scale.
+  const width = Number.parseFloat(window.getComputedStyle(element).width)
+  return Number.isFinite(width) ? width : element.offsetWidth
+}
+
 /**
  * Smoothly animates an element's width between renders using the native
  * Web Animations API (`element.animate`) with zero external motion libraries.
@@ -46,7 +52,9 @@ export function useWidthMorph<T extends HTMLElement>(
   useLayoutEffect(() => {
     const el = ref.current
     if (!el || !enabled) {
-      prevWidthRef.current = el ? el.getBoundingClientRect().width : null
+      activeAnimationRef.current?.cancel()
+      activeAnimationRef.current = null
+      prevWidthRef.current = el ? measureWidth(el) : null
       prevKeyRef.current = triggerKey
       return
     }
@@ -57,12 +65,12 @@ export function useWidthMorph<T extends HTMLElement>(
     // Cancel any in-flight width animation before measuring the natural target width.
     let startWidth = prevWidthRef.current
     if (activeAnimationRef.current) {
-      startWidth = el.getBoundingClientRect().width
+      startWidth = measureWidth(el)
       activeAnimationRef.current.cancel()
       activeAnimationRef.current = null
     }
 
-    const nextWidth = el.getBoundingClientRect().width
+    const nextWidth = measureWidth(el)
     const keyChanged = prevKeyRef.current !== triggerKey
 
     prevWidthRef.current = nextWidth

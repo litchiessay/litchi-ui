@@ -41,8 +41,6 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 7rem;
   -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 

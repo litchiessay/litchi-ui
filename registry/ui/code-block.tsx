@@ -2,47 +2,8 @@ import * as React from "react"
 import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "lucide-react"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
+import { useClipboard } from "@/lib/clipboard"
 import { cn } from "@/lib/utils"
-
-async function copyTextWithFallback(text: string): Promise<boolean> {
-  if (
-    typeof navigator !== "undefined" &&
-    navigator.clipboard &&
-    typeof navigator.clipboard.writeText === "function"
-  ) {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      // Fall through to legacy execCommand for restricted WebViews.
-    }
-  }
-
-  if (typeof document === "undefined") {
-    return false
-  }
-
-  const previouslyFocused = document.activeElement
-  const textarea = document.createElement("textarea")
-  textarea.value = text
-  textarea.setAttribute("readonly", "")
-  textarea.style.position = "fixed"
-  textarea.style.opacity = "0"
-  textarea.style.pointerEvents = "none"
-  document.body.appendChild(textarea)
-  textarea.select()
-
-  let succeeded = false
-  try {
-    succeeded = document.execCommand("copy")
-  } catch {
-    succeeded = false
-  } finally {
-    document.body.removeChild(textarea)
-    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus({ preventScroll: true })
-  }
-  return succeeded
-}
 
 interface CopyButtonProps extends Pick<ButtonProps, "className" | "size" | "variant"> {
   text: string
@@ -58,19 +19,7 @@ function CopyButton({
   variant = "secondary",
   className,
 }: CopyButtonProps) {
-  const [copiedText, setCopiedText] = React.useState<string | null>(null)
-  const timerRef = React.useRef<number | undefined>(undefined)
-  const copied = copiedText === text
-
-  React.useEffect(() => () => window.clearTimeout(timerRef.current), [])
-
-  const copy = async () => {
-    if (!(await copyTextWithFallback(text))) return
-    setCopiedText(text)
-    window.clearTimeout(timerRef.current)
-    timerRef.current = window.setTimeout(() => setCopiedText(null), 1800)
-    onCopy?.(text)
-  }
+  const { copied, copy } = useClipboard(text)
 
   const label = `${copied ? "Copied" : "Copy"} ${targetLabel}`
   return (
@@ -80,7 +29,7 @@ function CopyButton({
         variant={variant}
         aria-label={label}
         title={label}
-        onClick={copy}
+        onClick={async () => { if (await copy()) onCopy?.(text) }}
         className={className}
         morphKey={label}
         icon={copied ? <Check aria-hidden="true" className="text-[var(--lui-success)]" /> : <Copy aria-hidden="true" />}

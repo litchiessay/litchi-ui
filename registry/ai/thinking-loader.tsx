@@ -17,6 +17,11 @@ export interface ThinkingLoaderProps extends React.ComponentProps<"div"> {
   durationMs?: number
 }
 
+interface ThinkingLabel {
+  text: string
+  status: ThinkingLoaderProps["status"]
+}
+
 function ThinkingSpinner() {
   return (
     <svg
@@ -75,30 +80,59 @@ export function ThinkingLoader({
   }
   const text = (status === "thinking" ? phases?.[phase] : undefined) ?? label ?? defaults[status]
   const canExpand = children != null && children !== false
-  const transitionKey = `${status}:${text}`
-  useWidthMorph(capsuleRef, transitionKey)
+  const [labels, setLabels] = React.useState<{
+    shown: ThinkingLabel
+    leaving: ThinkingLabel | null
+    revision: number
+  }>(() => ({
+    shown: { text, status },
+    leaving: null,
+    revision: 0,
+  }))
+
+  if (text !== labels.shown.text || status !== labels.shown.status) {
+    setLabels({ shown: { text, status }, leaving: labels.shown, revision: labels.revision + 1 })
+  }
+
+  useWidthMorph(capsuleRef, labels.revision, { duration: 460 })
 
   const capsule = (
     <span
       ref={capsuleRef}
       className={cn(
-        "inline-flex h-9 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-[var(--lui-radius-pill)]",
-        "bg-[var(--lui-surface)] pr-4 pl-3 text-[14px] font-medium tracking-[-0.01em] [box-shadow:var(--lui-shadow-paper)]",
+        "lui-thinking-capsule inline-flex h-9 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-[var(--lui-radius-pill)]",
+        "bg-[var(--lui-surface)] pr-4 pl-3 text-[14px] [box-shadow:var(--lui-shadow-paper)]",
         canExpand && "group-hover:bg-[var(--lui-surface-hover)]"
       )}
     >
-      <span aria-hidden="true" className="relative size-4 shrink-0">
+      <span aria-hidden="true" className="lui-thinking-icons relative size-4 shrink-0" data-status={status}>
         <ThinkingSpinner />
-        {status === "done" ? (
-          <svg className="absolute inset-0 size-4 text-[var(--lui-accent-signal)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <path className="lui-thinking-check" d="m3.5 8 3 3 6-6" pathLength="1" />
-          </svg>
-        ) : null}
+        <svg className="lui-thinking-check absolute inset-0 size-4 text-[var(--lui-accent-signal)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m3.5 8 3 3 6-6" pathLength="1" />
+        </svg>
         {status === "error" ? <CircleAlert className="lui-blur-in absolute inset-0 size-4 text-[var(--lui-danger-signal)]" strokeWidth={1.7} /> : null}
       </span>
-      <span role="status" className={cn("min-w-0", status === "error" ? "text-[var(--lui-danger-signal)]" : "text-[var(--lui-fg)]")}>
-        <span key={transitionKey} className="lui-blur-in block">
-          <span className={cn("block truncate", status === "thinking" && "lui-thinking-shimmer")}>{text}</span>
+      <span role="status" className="lui-thinking-slot min-w-0">
+        {labels.leaving ? (
+          <span
+            key={`leaving:${labels.revision}`}
+            aria-hidden="true"
+            className="lui-thinking-label lui-thinking-leaving"
+            data-status={labels.leaving.status}
+            onAnimationEnd={() => setLabels((current) =>
+              current.revision === labels.revision ? { ...current, leaving: null } : current
+            )}
+          >
+            {labels.leaving.text}
+          </span>
+        ) : null}
+        <span
+          key={`shown:${labels.revision}`}
+          className={cn("lui-thinking-label", labels.revision > 0 && "lui-thinking-enter")}
+          data-status={labels.shown.status}
+          data-text={labels.shown.status === "thinking" ? labels.shown.text : undefined}
+        >
+          {labels.shown.text}
         </span>
       </span>
       {canExpand ? (

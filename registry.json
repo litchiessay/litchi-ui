@@ -274,6 +274,10 @@
         {
           "path": "registry/ui/code-block.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/clipboard.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -299,18 +303,21 @@
       "name": "tool-call-card",
       "type": "registry:ui",
       "title": "Tool Call Card & Group",
-      "description": "Expandable tool execution cards with live timing, formatted input and results, clipboard feedback, and retry.",
+      "description": "Expandable tool execution cards with live timing, highlighted JSON, clipboard feedback, and retry.",
       "dependencies": ["lucide-react", "radix-ui"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
         "https://litchiessay.github.io/litchi-ui/r/utils.json",
-        "https://litchiessay.github.io/litchi-ui/r/button.json",
-        "https://litchiessay.github.io/litchi-ui/r/code-block.json"
+        "https://litchiessay.github.io/litchi-ui/r/button.json"
       ],
       "files": [
         {
           "path": "registry/ai/tool-call-card.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/clipboard.ts",
+          "type": "registry:lib"
         }
       ]
     },

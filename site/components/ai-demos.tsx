@@ -49,6 +49,7 @@ export function ThinkingLoaderDemo() {
 
 const passages = {
   document: "drafts/river-walk.md",
+  nextCursor: null,
   matches: [
     { paragraph: 2, focus: "Thesis", excerpt: "The river taught me to slow down." },
     { paragraph: 3, focus: "Detail", excerpt: "I counted the ripples by the wooden bridge." },
@@ -75,7 +76,8 @@ export function ToolCallDemo() {
       icon: <FileSearch />,
       status: "success",
       durationMs: 1500,
-      args: { query: "A change in perspective", maxMatches: 3 },
+      defaultOpen: true,
+      args: { query: "A change in perspective", maxMatches: 3, includeContext: true },
       result: passages,
     },
     {

@@ -10,7 +10,7 @@ const buttonVariants = cva(
     "relative box-border inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--lui-radius-pill)]",
     "overflow-hidden whitespace-nowrap leading-none font-medium tracking-[-0.01em] select-none",
     "transition-[background,background-color,border-color,color,box-shadow,transform,opacity] duration-150",
-    "lui-focus-ring",
+    "lui-btn lui-focus-ring motion-reduce:transition-none",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
@@ -48,18 +48,30 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
   }
 }
 
-function getLabelSignature(node: React.ReactNode): string {
+function getContentSignature(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") {
     return String(node)
   }
   if (Array.isArray(node)) {
-    return node.map(getLabelSignature).join("|")
+    return node.map(getContentSignature).join("|")
   }
   if (React.isValidElement(node)) {
     const props = node.props as { children?: React.ReactNode } | undefined
-    return `${String(node.key ?? "")}:${getLabelSignature(props?.children)}`
+    return `${node.key ?? ""}:${getContentSignature(props?.children)}`
   }
   return ""
+}
+
+function usePartRevision(node: React.ReactNode, morphKey?: string | number) {
+  const signature = getContentSignature(node)
+  const type = React.isValidElement(node) ? node.type : null
+  const [previous, setPrevious] = React.useState({ signature, type, morphKey, revision: 0 })
+
+  if (signature !== previous.signature || type !== previous.type || morphKey !== previous.morphKey) {
+    setPrevious({ signature, type, morphKey, revision: previous.revision + 1 })
+  }
+
+  return previous.revision
 }
 
 function ButtonSpinner({ className }: { className?: string }) {
@@ -98,8 +110,8 @@ export interface ButtonProps
   icon?: React.ReactNode
   iconRight?: React.ReactNode
   /**
-   * Enable smooth Web Animations API width morphing & blur-in transition
-   * when button text or loading state changes. Defaults to true.
+   * Animate width changes and animate the label and icons independently.
+   * Defaults to true.
    */
   morph?: boolean
   /** Optional explicit key to drive width morphing for custom JSX children. */
@@ -126,7 +138,6 @@ function Button({
   ...props
 }: ButtonProps) {
   const internalRef = React.useRef<HTMLButtonElement | null>(null)
-  const hasMountedRef = React.useRef(false)
   const isDisabled = Boolean(disabled || loading)
   const size = requestedSize ?? "md"
 
@@ -139,28 +150,15 @@ function Button({
     fullWidth && "w-full",
     className
   )
-  const derivedKey =
-    morphKey !== undefined
-      ? `${loading ? "1" : "0"}:${morphKey}`
-      : `${loading ? "1" : "0"}:${getLabelSignature(displayChildren)}:${icon ? "1" : "0"}:${iconRight ? "1" : "0"}`
+  const leadingIcon = loading ? <ButtonSpinner /> : icon
+  const trailingIcon = loading ? null : iconRight
+  const labelRevision = usePartRevision(displayChildren, morphKey)
+  const iconRevision = usePartRevision(leadingIcon)
+  const trailingRevision = usePartRevision(trailingIcon)
+  const shimmerText = loading && typeof displayChildren === "string" ? displayChildren : undefined
 
-  const prevKeyRef = React.useRef(derivedKey)
-  const [transitionTick, setTransitionTick] = React.useState(0)
-
-  React.useEffect(() => {
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true
-      prevKeyRef.current = derivedKey
-      return
-    }
-    if (prevKeyRef.current !== derivedKey) {
-      prevKeyRef.current = derivedKey
-      setTransitionTick((n) => n + 1)
-    }
-  }, [derivedKey])
-
-  useWidthMorph(internalRef, derivedKey, {
-    enabled: morph && !asChild && !fullWidth && size !== "icon",
+  useWidthMorph(internalRef, `${labelRevision}:${iconRevision}:${trailingRevision}`, {
+    enabled: morph && !asChild && !fullWidth && !iconOnly && size !== "icon",
   })
 
   const mergedRef = React.useCallback(
@@ -188,8 +186,6 @@ function Button({
     )
   }
 
-  const isFilledVariant = variant === "primary" || variant === "destructive"
-
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     if (isDisabled) {
       event.preventDefault()
@@ -212,29 +208,31 @@ function Button({
       className={classes}
       {...props}
     >
-      <span
-        key={morph ? transitionTick : 0}
-        className={cn(
-          "inline-flex items-center justify-center gap-2 whitespace-nowrap",
-          morph && transitionTick > 0 && "lui-blur-in"
-        )}
-      >
-        {loading ? <ButtonSpinner /> : icon ? <span className="inline-flex shrink-0 items-center">{icon}</span> : null}
+      <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
+        {leadingIcon ? (
+          <span
+            key={`icon:${morph ? iconRevision : 0}`}
+            className={cn("inline-flex shrink-0 items-center", morph && iconRevision > 0 && "lui-btn-icon-enter")}
+          >
+            {leadingIcon}
+          </span>
+        ) : null}
         {hasLabel ? (
           <span
-            className={cn(
-              "inline-flex items-center gap-1.5",
-              loading &&
-                (isFilledVariant
-                  ? "lui-shimmer-text lui-shimmer-on-primary"
-                  : "lui-shimmer-text lui-shimmer-on-surface")
-            )}
+            key={`label:${morph ? labelRevision : 0}`}
+            className={cn("lui-btn-label inline-flex items-center gap-1.5", morph && labelRevision > 0 && "lui-btn-label-enter")}
+            data-text={shimmerText}
           >
             {displayChildren}
           </span>
         ) : null}
-        {!loading && iconRight ? (
-          <span className="inline-flex shrink-0 items-center">{iconRight}</span>
+        {trailingIcon ? (
+          <span
+            key={`icon-right:${morph ? trailingRevision : 0}`}
+            className={cn("inline-flex shrink-0 items-center", morph && trailingRevision > 0 && "lui-btn-icon-enter")}
+          >
+            {trailingIcon}
+          </span>
         ) : null}
       </span>
     </button>

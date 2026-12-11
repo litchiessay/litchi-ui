@@ -5,6 +5,12 @@
  * no critical @layer isolation, vh fallbacks before svh/dvh, reduced-motion safe.
  * ============================================================================ */
 
+:root,
+.lui-focus-ring {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 :root {
   /* Surface & Canvas */
   --lui-bg: #fafafa;
@@ -30,19 +36,15 @@
 
   /* Primary (Neutral default — overridable per product) */
   --lui-primary: #18181b;
-  --lui-primary-top: #2f2f35;
-  --lui-primary-bottom: #141417;
-  --lui-primary-hover-top: #3a3a41;
-  --lui-primary-hover-bottom: #1c1c20;
+  --lui-primary-top: #323137;
+  --lui-primary-bottom: #201e25;
+  --lui-primary-hover-top: #3c3b42;
+  --lui-primary-hover-bottom: #29272f;
   --lui-primary-fg: #ffffff;
-  --lui-primary-border: rgba(12, 12, 15, 0.92);
-  --lui-primary-highlight: rgba(255, 255, 255, 0.22);
-  --lui-primary-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 var(--lui-primary-highlight);
-  --lui-primary-shadow-hover:
-    0 1px 3px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --lui-primary-border-top: #4b4951;
+  --lui-primary-border: #31303a;
+  --lui-primary-border-bottom: #18171b;
+  --lui-primary-shadow: 0 0 0 1px #0d0d0d, 0 2px 4px rgba(0, 0, 0, 0.10);
 
   /* Accent & Focus */
   --lui-accent: #18181b;
@@ -73,11 +75,12 @@
 
   /* Semantic Status */
   --lui-destructive: #d92d20;
-  --lui-destructive-top: #e84133;
-  --lui-destructive-bottom: #c42317;
   --lui-destructive-fg: #ffffff;
   --lui-destructive-soft: rgba(217, 45, 32, 0.09);
   --lui-destructive-border: rgba(217, 45, 32, 0.22);
+  --lui-btn-destructive-bg: #ffe9e6;
+  --lui-btn-destructive-hover: #ffd9d4;
+  --lui-btn-destructive-fg: #c4320a;
 
   --lui-success: #15803d;
   --lui-success-dot: #16a34a;
@@ -100,6 +103,11 @@
   --lui-code-header: #f2f2f4;
   --lui-code-fg: #1d1d22;
   --lui-code-line-number: #a0a0ac;
+  --lui-tool-json-bg: #fafafa;
+  --lui-json-key: #171717;
+  --lui-json-string: #0b8576;
+  --lui-json-number: #b25e00;
+  --lui-json-literal: #8a35d6;
 
   /* Paper surfaces and floating layers */
   --lui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -117,11 +125,10 @@
   --lui-tab-pill-bg: #ffffff;
 
   /* Shimmer */
-  --lui-shimmer-base: rgba(255, 255, 255, 0.56);
-  --lui-shimmer-peak: rgba(255, 255, 255, 1);
-  --lui-shimmer-dark-base: rgba(20, 20, 23, 0.42);
-  --lui-shimmer-dark-peak: rgba(20, 20, 23, 0.96);
-  --lui-thinking-shimmer-base: #8a8a8a;
+  --lui-shimmer-primary: rgba(255, 255, 255, 0.68);
+  --lui-shimmer-surface: rgba(23, 23, 23, 0.62);
+  --lui-shimmer-destructive: rgba(196, 50, 10, 0.72);
+  --lui-shine: rgba(255, 255, 255, 0.82);
 
   /* Concentric Radii & Motion */
   --lui-radius-pill: 9999px;
@@ -188,19 +195,15 @@
 
   /* Neutral Primary inverts to tactile luminous silver in dark mode */
   --lui-primary: #f4f4f6;
-  --lui-primary-top: #ffffff;
-  --lui-primary-bottom: #dfdfe5;
+  --lui-primary-top: #f4f4f5;
+  --lui-primary-bottom: #e4e4e7;
   --lui-primary-hover-top: #ffffff;
-  --lui-primary-hover-bottom: #ececf0;
+  --lui-primary-hover-bottom: #ececef;
   --lui-primary-fg: #111114;
-  --lui-primary-border: rgba(255, 255, 255, 0.72);
-  --lui-primary-highlight: rgba(255, 255, 255, 0.96);
-  --lui-primary-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 var(--lui-primary-highlight);
-  --lui-primary-shadow-hover:
-    0 1px 3px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 #ffffff;
+  --lui-primary-border-top: #ffffff;
+  --lui-primary-border: #ececef;
+  --lui-primary-border-bottom: #d4d4d8;
+  --lui-primary-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
 
   --lui-accent: #f4f4f6;
   --lui-accent-signal: #3b82f6;
@@ -224,11 +227,12 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
   --lui-destructive: #ef4444;
-  --lui-destructive-top: #f25555;
-  --lui-destructive-bottom: #d62f2f;
   --lui-destructive-fg: #ffffff;
   --lui-destructive-soft: rgba(239, 68, 68, 0.15);
   --lui-destructive-border: rgba(239, 68, 68, 0.32);
+  --lui-btn-destructive-bg: rgba(255, 107, 95, 0.16);
+  --lui-btn-destructive-hover: rgba(255, 107, 95, 0.24);
+  --lui-btn-destructive-fg: #ff8a7a;
 
   --lui-success: #4ade80;
   --lui-success-dot: #22c55e;
@@ -249,6 +253,11 @@
   --lui-code-header: #18181e;
   --lui-code-fg: #e8e8ee;
   --lui-code-line-number: #5a5a68;
+  --lui-tool-json-bg: #1c1c20;
+  --lui-json-key: #ededed;
+  --lui-json-string: #4fc3b4;
+  --lui-json-number: #f2a15c;
+  --lui-json-literal: #cfaef5;
 
   --lui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --lui-shadow-paper: inset 0 0 0 1px var(--lui-border), var(--lui-shadow-xs);
@@ -264,11 +273,9 @@
   --lui-shadow-tab-pill: var(--lui-shadow-paper);
   --lui-tab-pill-bg: #29292d;
 
-  --lui-shimmer-base: rgba(17, 17, 20, 0.46);
-  --lui-shimmer-peak: rgba(17, 17, 20, 1);
-  --lui-shimmer-dark-base: rgba(244, 244, 246, 0.48);
-  --lui-shimmer-dark-peak: rgba(244, 244, 246, 1);
-  --lui-thinking-shimmer-base: #8e8e93;
+  --lui-shimmer-primary: rgba(17, 17, 20, 0.64);
+  --lui-shimmer-surface: rgba(244, 244, 245, 0.62);
+  --lui-shimmer-destructive: rgba(255, 138, 122, 0.72);
 }
 
 /* Optional Built-in Brand Preset: Litchi Blue (#0075de, e.g. oh-my-essay) */
@@ -279,20 +286,15 @@
   --lui-primary-hover-top: #2997f6;
   --lui-primary-hover-bottom: #006ed4;
   --lui-primary-fg: #ffffff;
-  --lui-primary-border: rgba(0, 82, 163, 0.9);
-  --lui-primary-highlight: rgba(255, 255, 255, 0.28);
-  --lui-primary-shadow:
-    0 1px 2px rgba(0, 74, 148, 0.19),
-    inset 0 1px 0 var(--lui-primary-highlight);
-  --lui-primary-shadow-hover:
-    0 1px 3px rgba(0, 74, 148, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  --lui-primary-border-top: #62b3ff;
+  --lui-primary-border: #137dd6;
+  --lui-primary-border-bottom: #00539f;
+  --lui-primary-shadow: 0 0 0 1px #004981, 0 2px 4px rgba(0, 74, 148, 0.18);
   --lui-accent: #0075de;
   --lui-accent-signal: #0075de;
   --lui-ring: rgba(0, 117, 222, 0.26);
   --lui-ring-border: rgba(0, 117, 222, 0.56);
-  --lui-shimmer-base: rgba(255, 255, 255, 0.58);
-  --lui-shimmer-peak: rgba(255, 255, 255, 1);
+  --lui-shimmer-primary: rgba(255, 255, 255, 0.68);
 }
 
 .dark[data-brand="litchi-blue"],
@@ -305,20 +307,15 @@
   --lui-primary-hover-top: #4fabfb;
   --lui-primary-hover-bottom: #1580e4;
   --lui-primary-fg: #ffffff;
-  --lui-primary-border: rgba(79, 171, 251, 0.44);
-  --lui-primary-highlight: rgba(255, 255, 255, 0.3);
-  --lui-primary-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 var(--lui-primary-highlight);
-  --lui-primary-shadow-hover:
-    0 1px 3px rgba(0, 0, 0, 0.49),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --lui-primary-border-top: #7dc2ff;
+  --lui-primary-border: #2989de;
+  --lui-primary-border-bottom: #0754a3;
+  --lui-primary-shadow: 0 0 0 1px rgba(0, 27, 64, 0.86), 0 2px 4px rgba(0, 0, 0, 0.4);
   --lui-accent: #3ca0fa;
   --lui-accent-signal: #2d8cff;
   --lui-ring: rgba(60, 160, 250, 0.34);
   --lui-ring-border: rgba(60, 160, 250, 0.65);
-  --lui-shimmer-base: rgba(255, 255, 255, 0.58);
-  --lui-shimmer-peak: rgba(255, 255, 255, 1);
+  --lui-shimmer-primary: rgba(255, 255, 255, 0.68);
 }
 
 /* ============================================================================
@@ -504,29 +501,32 @@
 }
 
 /* Tactile Button Surfaces */
+.lui-btn[data-loading] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lui-btn:active:not(:disabled):not([data-loading]):not([aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+}
+
 .lui-btn-primary {
   color: var(--lui-primary-fg);
+  --lui-btn-shimmer: var(--lui-shimmer-primary);
   background-color: var(--lui-primary);
-  background-image: linear-gradient(
-    180deg,
-    var(--lui-primary-top) 0%,
-    var(--lui-primary-bottom) 100%
-  );
-  border: 1px solid var(--lui-primary-border);
+  background-image:
+    linear-gradient(180deg, var(--lui-btn-top, var(--lui-primary-top)) 0%, var(--lui-btn-bottom, var(--lui-primary-bottom)) 100%),
+    linear-gradient(180deg, var(--lui-primary-border-top) 0%, var(--lui-primary-border) 50%, var(--lui-primary-border-bottom) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  border: 1px solid transparent;
   box-shadow: var(--lui-primary-shadow);
 }
 
 .lui-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-image: linear-gradient(
-    180deg,
-    var(--lui-primary-hover-top) 0%,
-    var(--lui-primary-hover-bottom) 100%
-  );
-  box-shadow: var(--lui-primary-shadow-hover);
-}
-
-.lui-btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: translateY(0.5px) scale(0.985);
+  --lui-btn-top: var(--lui-primary-hover-top);
+  --lui-btn-bottom: var(--lui-primary-hover-bottom);
 }
 
 .lui-btn-secondary {
@@ -541,10 +541,6 @@
   --lui-secondary-shadow: inset 0 0 0 1px var(--lui-border-strong), var(--lui-shadow-xs);
 }
 
-.lui-btn-secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: translateY(0.5px) scale(0.985);
-}
-
 .lui-btn-clean {
   color: var(--lui-fg);
   background-color: var(--lui-surface-muted);
@@ -553,10 +549,6 @@
 
 .lui-btn-clean:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--lui-surface-active);
-}
-
-.lui-btn-clean:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: scale(0.985);
 }
 
 .lui-btn-ghost {
@@ -570,30 +562,15 @@
   background-color: var(--lui-surface-hover);
 }
 
-.lui-btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: scale(0.985);
-}
-
 .lui-btn-destructive {
-  color: var(--lui-destructive-fg);
-  background-color: var(--lui-destructive);
-  background-image: linear-gradient(
-    180deg,
-    var(--lui-destructive-top) 0%,
-    var(--lui-destructive-bottom) 100%
-  );
-  border: 1px solid rgba(153, 27, 27, 0.85);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: var(--lui-btn-destructive-fg);
+  --lui-btn-shimmer: var(--lui-shimmer-destructive);
+  background-color: var(--lui-btn-destructive-bg);
+  border: 1px solid transparent;
 }
 
 .lui-btn-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
-  filter: brightness(1.04);
-}
-
-.lui-btn-destructive:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: translateY(0.5px) scale(0.985);
+  background-color: var(--lui-btn-destructive-hover);
 }
 
 .lui-btn-glass {
@@ -616,36 +593,60 @@
   box-shadow: var(--lui-glass-shadow-hover);
 }
 
-.lui-btn-glass:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: translateY(0.5px) scale(0.985);
+.lui-btn-label-enter {
+  animation: lui-btn-label-enter 480ms var(--lui-ease-out) both;
 }
 
-/* Shimmer text inside loading buttons */
-.lui-shimmer-text {
-  background-size: 220% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: lui-shimmer 1.65s linear infinite;
+.lui-btn-icon-enter {
+  animation: lui-btn-icon-enter 520ms var(--lui-ease-out) both;
 }
 
-.lui-shimmer-on-primary {
-  background-image: linear-gradient(
-    110deg,
-    var(--lui-shimmer-base) 20%,
-    var(--lui-shimmer-peak) 50%,
-    var(--lui-shimmer-base) 80%
-  );
+@keyframes lui-btn-label-enter {
+  from { opacity: 0; transform: translateY(25%); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
-.lui-shimmer-on-surface {
-  background-image: linear-gradient(
-    110deg,
-    var(--lui-shimmer-dark-base) 20%,
-    var(--lui-shimmer-dark-peak) 50%,
-    var(--lui-shimmer-dark-base) 80%
-  );
+@keyframes lui-btn-icon-enter {
+  from { opacity: 0; transform: scale(0.7); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* The overlay sweeps across the text while the original glyphs stay readable. */
+.lui-btn-label[data-text] {
+  color: var(--lui-btn-shimmer, var(--lui-shimmer-surface));
+}
+
+.lui-btn-label[data-text],
+.lui-thinking-label[data-text],
+.lui-tool-group-label[data-text] {
+  position: relative;
+}
+
+@keyframes lui-text-shine {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .lui-btn-label[data-text]::after,
+  .lui-thinking-label[data-text]::after,
+  .lui-tool-group-label[data-text]::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    text-overflow: inherit;
+    white-space: inherit;
+    pointer-events: none;
+    user-select: none;
+    background: linear-gradient(90deg, transparent 38%, var(--lui-shine) 50%, transparent 62%) 0 0 / 260% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: lui-text-shine 1.8s linear infinite;
+  }
 }
 
 .lui-blur-in {
@@ -669,6 +670,10 @@
 .lui-focus-ring:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--lui-ring);
+}
+
+.lui-btn-primary.lui-focus-ring:focus-visible {
+  box-shadow: var(--lui-primary-shadow), 0 0 0 4px var(--lui-ring);
 }
 
 /* Input / Textarea hairline field styling */
@@ -792,15 +797,82 @@
   box-shadow: var(--lui-shadow-float), 0 0 0 3px var(--lui-ring);
 }
 
-.lui-thinking-spinner {
-  opacity: 0;
-  transform: scale(0.55);
-  transition: opacity 150ms ease-out, transform 180ms var(--lui-ease-spring);
+.lui-thinking-capsule,
+.lui-tool-group-label {
+  font-weight: 400;
+  font-weight: 450;
 }
 
-[data-status="thinking"] .lui-thinking-spinner {
+.lui-thinking-capsule {
+  letter-spacing: -0.01em;
+}
+
+.lui-tool-group-label {
+  letter-spacing: -0.008em;
+}
+
+.lui-thinking-slot {
+  position: relative;
+  display: block;
+  height: 1.35em;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.lui-thinking-label {
+  display: block;
+  overflow: hidden;
+  color: var(--lui-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lui-thinking-label[data-status="error"] {
+  color: var(--lui-danger-signal);
+}
+
+.lui-thinking-label[data-text],
+.lui-tool-group-label[data-text] {
+  color: var(--lui-shimmer-surface);
+}
+
+.lui-thinking-enter {
+  animation: lui-thinking-enter 460ms var(--lui-ease-spring) both;
+}
+
+.lui-thinking-leaving {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: lui-thinking-leaving 320ms var(--lui-ease-spring) both;
+}
+
+@keyframes lui-thinking-enter {
+  from { opacity: 0; transform: translateY(70%); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes lui-thinking-leaving {
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateY(-70%); filter: blur(3px); }
+}
+
+.lui-thinking-spinner,
+.lui-thinking-check {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 240ms ease, transform 360ms var(--lui-ease-spring);
+}
+
+.lui-thinking-spinner {
+  transform: scale(0.6) rotate(-45deg);
+}
+
+.lui-thinking-icons[data-status="thinking"] .lui-thinking-spinner,
+.lui-thinking-icons[data-status="done"] .lui-thinking-check {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
 .lui-thinking-ray {
@@ -812,7 +884,7 @@
   stroke: var(--lui-accent-signal);
 }
 
-[data-status="thinking"] .lui-thinking-ray {
+.lui-thinking-icons[data-status="thinking"] .lui-thinking-ray {
   animation: lui-thinking-ray 800ms linear infinite;
 }
 
@@ -822,9 +894,13 @@
   64%, 100% { opacity: 0.23; stroke: currentColor; }
 }
 
-.lui-thinking-check {
+.lui-thinking-check path {
   stroke-dasharray: 1;
-  animation: lui-thinking-draw 280ms var(--lui-ease-spring) both;
+  stroke-dashoffset: 1;
+}
+
+.lui-thinking-icons[data-status="done"] .lui-thinking-check path {
+  animation: lui-thinking-draw 360ms var(--lui-ease-spring) 120ms both;
 }
 
 @keyframes lui-thinking-draw {
@@ -832,20 +908,92 @@
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes lui-thinking-sweep {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
+.lui-tool-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 380ms var(--lui-ease-spring),
+    opacity 240ms ease,
+    visibility 0s linear 380ms;
 }
 
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .lui-thinking-shimmer {
-    background-image: linear-gradient(110deg, var(--lui-thinking-shimmer-base) 35%, var(--lui-fg) 50%, var(--lui-thinking-shimmer-base) 65%);
-    background-size: 220% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: lui-thinking-sweep 1.8s ease-in-out infinite;
+[data-state="open"] > .lui-tool-disclosure {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.lui-tool-disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lui-tool-json {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--lui-tool-json-bg);
+  color: var(--lui-code-fg);
+  box-shadow: inset 0 0 0 1px var(--lui-border);
+}
+
+.lui-tool-json pre {
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.lui-tool-json[data-truncated]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 56px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--lui-tool-json-bg));
+}
+
+.lui-tool-json [data-json-token="key"] { color: var(--lui-json-key); }
+.lui-tool-json [data-json-token="string"] { color: var(--lui-json-string); }
+.lui-tool-json [data-json-token="number"] { color: var(--lui-json-number); }
+.lui-tool-json [data-json-token="literal"] { color: var(--lui-json-literal); }
+
+.lui-tool-copy-icon,
+.lui-tool-copy-check {
+  transition: opacity 160ms ease, transform 260ms var(--lui-ease-spring), filter 240ms var(--lui-ease-spring);
+}
+
+.lui-tool-copy-check,
+.lui-tool-copy[data-copied] .lui-tool-copy-icon {
+  opacity: 0;
+  transform: scale(0.6);
+  filter: blur(2px);
+}
+
+.lui-tool-copy[data-copied] .lui-tool-copy-check {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.lui-tool-retry-icon {
+  transition: transform 180ms var(--lui-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lui-tool-retry:active:not(:disabled) .lui-tool-retry-icon {
+    transform: rotate(-60deg);
   }
+}
+
+.lui-tool-stack-icon {
+  animation: lui-tool-stack-enter 420ms var(--lui-ease-spring) both;
+}
+
+@keyframes lui-tool-stack-enter {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes lui-disclosure-open {
@@ -896,7 +1044,6 @@
 
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  .lui-shimmer-text,
   .lui-blur-in,
   .lui-pulse-dot::after,
   .lui-overlay[data-state="open"],
@@ -917,16 +1064,16 @@
     animation-iteration-count: 1 !important;
   }
 
-  .lui-shimmer-text {
-    color: inherit;
-    -webkit-text-fill-color: currentColor;
-    background-image: none;
-  }
-
   .lui-spinner,
-  .lui-thinking-shimmer,
-  [data-status="thinking"] .lui-thinking-ray,
-  .lui-thinking-check,
+  .lui-btn-label-enter,
+  .lui-btn-icon-enter,
+  .lui-btn-label[data-text]::after,
+  .lui-thinking-label[data-text]::after,
+  .lui-tool-group-label[data-text]::after,
+  .lui-thinking-enter,
+  .lui-thinking-icons[data-status="thinking"] .lui-thinking-ray,
+  .lui-thinking-icons[data-status="done"] .lui-thinking-check path,
+  .lui-tool-stack-icon,
   .lui-ai-disclosure[data-state],
   .lui-ai-disclosure[data-state="closed"]:not([hidden]),
   .lui-stream-cursor,
@@ -934,23 +1081,29 @@
     animation: none;
   }
 
-  .lui-thinking-shimmer {
-    -webkit-text-fill-color: currentColor;
-    background-image: none;
+  .lui-btn-label[data-text]::after,
+  .lui-thinking-label[data-text]::after,
+  .lui-tool-group-label[data-text]::after {
+    display: none;
+  }
+
+  .lui-thinking-leaving {
+    visibility: hidden;
+    animation-duration: 0.01ms;
+  }
+
+  .lui-thinking-icons[data-status="done"] .lui-thinking-check path {
+    stroke-dashoffset: 0;
   }
 
   .lui-composer,
   .lui-thinking-spinner,
+  .lui-thinking-check,
+  .lui-tool-disclosure,
+  .lui-tool-copy-icon,
+  .lui-tool-copy-check,
+  .lui-tool-retry-icon,
   .lui-message-actions {
     transition: none;
-  }
-
-  .lui-btn-primary:active,
-  .lui-btn-secondary:active,
-  .lui-btn-clean:active,
-  .lui-btn-ghost:active,
-  .lui-btn-destructive:active,
-  .lui-btn-glass:active {
-    transform: none;
   }
 }
