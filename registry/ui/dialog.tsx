@@ -51,7 +51,17 @@ export interface DialogContentProps
   showCloseButton?: boolean
 }
 
-function DialogContent({
+function DialogContent(props: DialogContentProps) {
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      <DialogPositioner {...props} />
+    </DialogPortal>
+  )
+}
+
+// Forward the portal's ref to Content so Radix can track its exit animation.
+function DialogPositioner({
   className,
   children,
   showCloseButton = true,
@@ -59,13 +69,12 @@ function DialogContent({
   ...props
 }: DialogContentProps) {
   return (
-    <DialogPortal>
-      <DialogOverlay />
+    <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
       <DialogPrimitive.Content
         ref={ref}
         data-slot="dialog-content"
         className={cn(
-          "lui-dialog-content fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto",
+          "lui-dialog-content pointer-events-auto relative flex w-full max-w-[440px] flex-col gap-4 overflow-y-auto",
           "rounded-[var(--lui-radius-dialog)] bg-[var(--lui-surface-elevated)] p-6 sm:p-7 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           className
         )}
@@ -86,7 +95,7 @@ function DialogContent({
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>
-    </DialogPortal>
+    </div>
   )
 }
 

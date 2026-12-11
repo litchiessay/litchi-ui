@@ -387,22 +387,22 @@
 @keyframes lui-dialog-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -48%) scale(0.965);
+    transform: translateY(8px) scale(0.965);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes lui-dialog-out {
   from {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translateY(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -48%) scale(0.965);
+    transform: translateY(8px) scale(0.965);
   }
 }
 
@@ -724,7 +724,6 @@
 
 .lui-dialog-content {
   max-height: 85vh;
-  max-height: 85svh;
 }
 
 .lui-dialog-content[data-state="open"] {
@@ -735,7 +734,7 @@
   animation: lui-dialog-out 150ms var(--lui-ease-out) forwards;
 }
 
-.lui-popover-content[data-state="open"] {
+.lui-popover-content[data-state$="open"] {
   animation: lui-popover-in 160ms var(--lui-ease-out) forwards;
 }
 
@@ -761,7 +760,6 @@
 
 .lui-sheet-bottom {
   max-height: 85vh;
-  max-height: 85svh;
   padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -775,7 +773,15 @@
 
 .lui-sheet-top {
   max-height: 85vh;
-  max-height: 85svh;
+}
+
+/* Keep the vh fallback in optimized CSS. */
+@supports (max-height: 85svh) {
+  .lui-dialog-content,
+  .lui-sheet-bottom,
+  .lui-sheet-top {
+    max-height: 85svh;
+  }
 }
 
 .lui-sheet-top[data-state="open"] {
@@ -1050,7 +1056,7 @@
   .lui-overlay[data-state="closed"],
   .lui-dialog-content[data-state="open"],
   .lui-dialog-content[data-state="closed"],
-  .lui-popover-content[data-state="open"],
+  .lui-popover-content[data-state$="open"],
   .lui-popover-content[data-state="closed"],
   .lui-sheet-right[data-state="open"],
   .lui-sheet-right[data-state="closed"],

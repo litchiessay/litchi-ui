@@ -253,20 +253,26 @@ function DropdownMenuSubTrigger({
 
 function DropdownMenuSubContent({
   className,
+  collisionPadding = 8,
+  forceMount,
   ref,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
   return (
-    <DropdownMenuPrimitive.SubContent
-      ref={ref}
-      data-slot="dropdown-menu-sub-content"
-      className={cn(
-        "lui-popover-content z-50 min-w-40 overflow-hidden rounded-[var(--lui-radius-menu)]",
-        "bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
-        className
-      )}
-      {...props}
-    />
+    <DropdownMenuPrimitive.Portal forceMount={forceMount}>
+      <DropdownMenuPrimitive.SubContent
+        ref={ref}
+        data-slot="dropdown-menu-sub-content"
+        collisionPadding={collisionPadding}
+        className={cn(
+          "lui-popover-content z-50 w-max min-w-[min(10rem,var(--radix-dropdown-menu-content-available-width))] max-w-[var(--radix-dropdown-menu-content-available-width)]",
+          "max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-x-hidden overflow-y-auto rounded-[var(--lui-radius-menu)] [overflow-wrap:anywhere]",
+          "bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
+          className
+        )}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
   )
 }
 
