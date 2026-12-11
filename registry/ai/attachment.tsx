@@ -49,14 +49,15 @@ export function Attachment({
   const [failedPreview, setFailedPreview] = React.useState<string>()
   const sizeLabel = formatSize(size)
   const presentation = status === "idle" ? null : statusPresentation[status]
+  const statusLabel = status === "error" && error ? error : presentation?.label
 
   return (
     <div
       data-slot="attachment"
       data-status={status}
       className={cn(
-        "relative inline-flex min-h-11 min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-2 tracking-[-0.01em] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
-        (onRemove || (status === "error" && onRetry)) && "py-1 pr-1",
+        "relative inline-flex min-h-[54px] min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-1 tracking-[-0.01em] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
+        (onRemove || (status === "error" && onRetry)) && "pr-1",
         className
       )}
       {...props}
@@ -67,12 +68,12 @@ export function Attachment({
       ) : <FileText aria-hidden="true" strokeWidth={1.6} className="relative size-[18px] shrink-0 text-[var(--lui-fg-muted)]" />}
       <div className="relative flex min-w-0 flex-1 flex-col gap-0.5">
         <span title={name} className="truncate text-[13.5px] leading-tight font-medium">{name}</span>
-        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[12px] leading-tight text-[var(--lui-fg-muted)]">
-          {sizeLabel ? <span>{sizeLabel}</span> : null}
+        <div className="flex min-w-0 items-center gap-x-1.5 overflow-hidden text-[12px] leading-tight text-[var(--lui-fg-muted)]">
+          {sizeLabel ? <span className="truncate" title={sizeLabel}>{sizeLabel}</span> : null}
           {presentation ? (
             <span role="status" className="inline-flex min-w-0 items-center gap-1">
               <presentation.icon aria-hidden="true" strokeWidth={1.7} className={cn("size-3 shrink-0", presentation.className)} />
-              <span className={cn("[overflow-wrap:anywhere]", status === "error" && "text-[var(--lui-danger-signal)]")}>{status === "error" && error ? error : presentation.label}</span>
+              <span className={cn("truncate", status === "error" && "text-[var(--lui-danger-signal)]")} title={statusLabel}>{statusLabel}</span>
             </span>
           ) : null}
         </div>
@@ -80,10 +81,10 @@ export function Attachment({
       {onRemove || (status === "error" && onRetry) ? (
         <div className="flex shrink-0 items-center">
           {status === "error" && onRetry ? (
-            <Button variant="ghost" size="icon" className="size-8" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
+            <Button variant="ghost" size="icon" className="size-7" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
           ) : null}
           {onRemove ? (
-            <Button variant="ghost" size="icon" className="size-8" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
+            <Button variant="ghost" size="icon" className="size-7" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
           ) : null}
         </div>
       ) : null}
@@ -92,5 +93,5 @@ export function Attachment({
 }
 
 export function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="attachment-group" className={cn("flex min-w-0 flex-wrap items-start gap-2", className)} {...props} />
+  return <div data-slot="attachment-group" className={cn("flex min-w-0 flex-wrap items-stretch gap-2", className)} {...props} />
 }
