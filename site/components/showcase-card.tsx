@@ -56,7 +56,7 @@ export function ShowcaseSection({
           aria-expanded={showCode}
           aria-controls={panelId}
           iconRight={<ChevronDown aria-hidden="true" className={cn(showCode && "rotate-180")} strokeWidth={1.5} />}
-          className="-ml-2 gap-1.5 px-2 max-md:min-h-11 sm:-mr-2 sm:ml-0"
+          className="-ml-3.5 sm:-mr-3.5 sm:ml-0"
         >
           {showCode ? "Hide code" : "Install & code"}
         </Button>

@@ -15,18 +15,27 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 - `motion` — `useWidthMorph` and reduced-motion detection backed by the Web Animations API.
 - `use-ime-composition` — composition-aware keyboard handlers and `onEnterPress` for CJK inputs.
 
-## Core primitives (10 groups)
+## Core primitives (11 groups)
 
-1. `button` — `Button` with `variant`, `size`, `loading`, `icon`, and `morphKey`.
-2. `card` — `Card` with `default`, `elevated`, and `clean` variants and header/body/footer slots.
-3. `badge` — `Badge` with semantic `variant`, `dot`, and `pulse`.
-4. `input`, `textarea`, `input-group` — IME-safe `onEnterPress`, mobile 16px inputs, and input addons.
-5. `tabs` — Radix tabs, with `pill` and `underline` variants.
-6. `dialog` — Radix modal with title and description slots and viewport-safe sizing.
-7. `sheet` — Radix drawer with `side` and safe-area inset support.
-8. `dropdown-menu` — Radix menus, radio and checkbox items, groups, and submenus.
-9. `tooltip` — Radix tooltip trigger, content, and provider.
-10. `code-block` — `code`, `language`, `showLineNumbers`, `maxCollapsedLines`, and copy feedback.
+1. `button` — Fixed-height `Button` with `variant`, `size`, `fullWidth`, `loading`, `icon`, and `morphKey`.
+2. `action-bar` — `ActionBar` wraps and centers actions with `align` (start/end/between), `compact` gaps, and optional `stackOnMobile` full-width stacking below `sm`.
+3. `card` — `Card` with `default`, `elevated`, and `clean` variants and header/body/footer slots.
+4. `badge` — Fixed 22px `Badge` with semantic `variant`, `dot`, and `pulse`.
+5. `input`, `textarea`, `input-group` — IME-safe `onEnterPress`, mobile 16px inputs, and input addons. `Input` and single-line `InputGroup` match Button sizes.
+6. `tabs` — Radix tabs, with `pill` and `underline` variants.
+7. `dialog` — Radix modal with title and description slots and viewport-safe sizing.
+8. `sheet` — Radix drawer with `side` and safe-area inset support.
+9. `dropdown-menu` — Radix menus, radio and checkbox items, groups, and submenus.
+10. `tooltip` — Radix tooltip trigger, content, and provider.
+11. `code-block` — `code`, `language`, `showLineNumbers`, `maxCollapsedLines`, and copy feedback.
+
+## Anti-Drift Rules
+
+- Keep geometry on the primitives. Never override `h-*`, `min-h-*`, `py-*`, `px-*`, `text-*`, `rounded-*`, or `leading-*` in `className` on `Button`, `Input`, `Badge`, or single-line `InputGroup`. Use `size` for control height, `Button fullWidth` for a full-row action, `variant` for appearance, and `ActionBar` for action groups.
+- Use `sm` (32px) for card corners, table rows, top toolbars, and supporting actions. Use `md` (38px) for modal confirms, form submissions, and primary card actions. Use `lg` (44px) with `fullWidth` for hero and full-row mobile H5 primary actions.
+- Use `primary` for confirm, `secondary` or `ghost` for cancel, `destructive` for destructive actions, and `glass` over images or gradients.
+- For gradual shadcn adoption, set `aliases.ui` to `@/components/litchi-ui` and load the Litchi theme after Tailwind and before legacy variables. For a site-wide upgrade, install with `--overwrite` at the existing UI alias and load Litchi after legacy variables.
+- Preserve WeChat WebView compatibility with hex/rgba colors, native WAAPI and CSS motion, IME-safe Enter handlers, and 16px input text below 768px. Avoid `oklch()`, `color-mix()`, and `framer-motion`.
 
 ## AI components (7 groups)
 

@@ -29,7 +29,36 @@ For repeated installs, merge the namespace into the app's existing `components.j
 npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
 ```
 
-The CLI writes to the app's configured `aliases.ui` path, typically `@/components/ui`. Check the install diff if an item shares a filename with an existing primitive. Import the generated `src/styles/litchi-theme.css` from the root stylesheet after Tailwind and add product overrides after the theme.
+### Adopt in an existing shadcn project
+
+1. For gradual adoption, set `"ui": "@/components/litchi-ui"` inside `aliases` in `components.json`, then install the Litchi items. The CLI writes UI files there and rewrites their mutual imports. Import new primitives from that alias while existing `@/components/ui/button` and `@/components/ui/dropdown-menu` callers keep their original imports. For a site-wide migration, use the existing UI alias and pass `--overwrite` to upgrade matching primitives.
+2. In the root stylesheet, import `./styles/litchi-theme.css` after Tailwind and before the project's existing `:root` and dark theme variables during gradual adoption. This preserves the 19 shared shadcn variable values in codemdr. For a site-wide migration, load the legacy variables first and Litchi's theme after them. When the old variables are inline, move them into a stylesheet imported before Litchi so all `@import` statements stay at the top. Load any deliberate product `--lui-*` overrides after the theme.
+
+## Anti-Drift Rules
+
+- Never override `h-*`, `min-h-*`, `py-*`, `px-*`, `text-*`, `rounded-*`, or `leading-*` in `className` on `Button`, `Input`, or `Badge`. Apply the same rule to single-line `InputGroup` and its input. This also applies to responsive overrides, `size-*`, and arbitrary CSS equivalents. Use `className` for placement such as `flex-1` on an input beside a button.
+- Change control size with `size`. `Button`, `Input`, and single-line `InputGroup` share 32px, 38px, and 44px heights across breakpoints. Set `size` on `InputGroup` itself. `Badge` has a fixed 22px height with or without `dot`.
+- Use `Button fullWidth` for a full-row button and `variant` for appearance. `Input` and `InputGroup` already fill their available width. Use `Button size="icon"` for a 38×38px icon button, or pass `icon` without children at `sm` or `lg` for a 32×32px or 44×44px button. Supply an `aria-label` for icon-only buttons and let the primitive size the SVG.
+- Group related actions with `ActionBar`. Use `align="start"` (default), `"end"`, or `"between"`. Set `compact` for an 8px gap (default 10px) and `stackOnMobile` for full-width children below `sm` (640px by default).
+
+| Scenario | Size | Variant |
+| --- | --- | --- |
+| Card corner, table row, top toolbar, supporting action | `size="sm"` · 32px | `secondary` or `ghost` |
+| Modal confirmation, form submission, primary card action | `size="md"` · 38px | `primary` |
+| Landing-page hero or full-row mobile H5 primary action | `size="lg" fullWidth` · 44px | `primary` |
+| Two-button confirmation | `size="md"` · 38px | `primary` for confirm, `secondary` or `ghost` for cancel |
+| Destructive action | Match the surrounding actions | `destructive` |
+| Action on an image or gradient | Match the surrounding actions | `glass` |
+
+```tsx
+import { ActionBar } from "@/components/ui/action-bar"
+import { Button } from "@/components/ui/button"
+
+<ActionBar align="end" stackOnMobile>
+  <Button size="md" variant="secondary">取消</Button>
+  <Button size="md" variant="primary" type="submit">保存修改</Button>
+</ActionBar>
+```
 
 ## Compose AI workflows
 
@@ -40,7 +69,7 @@ The CLI writes to the app's configured `aliases.ui` path, typically `@/component
 
 ## Apply product branding
 
-- **codemdr** uses Neutral by default. Import the theme from the Web stylesheet and supply product variables after it. Set `data-brand="codemdr"` on the document root when adding an app-specific override.
+- **codemdr** uses Neutral by default. Set `data-brand="codemdr"` on the document root when adding an app-specific override.
 - **oh-my-essay** can set `data-brand="litchi-blue"` on the document root to use the built-in `#0075de` light preset and its dark equivalents. Change the product values in a selector loaded after the library theme when a different blue is required.
 - Set `data-theme="dark"` or `.dark` on the root. Radix menus and tooltips render into a portal, so root-level variables cover the overlay and its trigger.
 
@@ -70,6 +99,6 @@ Tune `--lui-primary-hover-top`, `--lui-primary-hover-bottom`, `--lui-primary-bor
 ## Keep WebView behavior
 
 - Use the radius tokens for geometry. Controls use `--lui-radius-pill`, inner items use `--lui-radius-item` or `--lui-radius-md`, menus use `--lui-radius-menu`, multiline fields use `--lui-radius-field`, the composer uses `--lui-radius-composer`, and panels use `--lui-radius-card`.
-- Use `useImeComposition` for Enter handlers outside Composer. Preserve Shift+Enter for line breaks and 16px editable text on mobile to prevent iOS zoom.
-- Use hex/rgba theme colors and plain CSS for critical surfaces. Place the `vh` fallback before `svh` when bounding an overlay. Use the motion helpers or the shared CSS keyframes and respect `prefers-reduced-motion`.
+- Use `useImeComposition` for Enter handlers outside Composer. Preserve Shift+Enter for line breaks and at least 16px editable text below 768px to prevent iOS and WeChat H5 auto-zoom.
+- Use hex/rgba theme colors and plain CSS for critical surfaces. Avoid `oklch()` and `color-mix()` in WebView-facing styles. Place the `vh` fallback before `svh` when bounding an overlay. Use native WAAPI and shared CSS keyframes with `prefers-reduced-motion`. Keep `framer-motion` out of the dependency tree.
 - Verify on Chromium at desktop and mobile widths. Exercise composition confirmation, long code and filenames, keyboard focus, tooltips and menus, stream cancellation, and approval transitions.

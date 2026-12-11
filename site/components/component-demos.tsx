@@ -26,6 +26,7 @@ import {
   Zap,
 } from "lucide-react"
 
+import { ActionBar } from "@/components/ui/action-bar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -171,13 +172,13 @@ export function ButtonDemo() {
           </span>
           <div className="flex flex-wrap items-center gap-3">
             <Button size="sm" variant="secondary">
-              Small
+              Cancel
             </Button>
             <Button size="md" variant="secondary">
-              Medium
+              提交批改
             </Button>
             <Button size="lg" variant="secondary" iconRight={<ArrowRight />}>
-              Large Action
+              保存修改
             </Button>
             <Button size="icon" variant="secondary" aria-label="Create new item">
               <Plus />
@@ -222,6 +223,41 @@ export function ButtonDemo() {
         </div>
       </div>
     </div>
+  )
+}
+
+export function ActionBarDemo() {
+  return (
+    <dl className="grid items-center gap-x-6 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] [&>dt]:text-[13px] [&>dt]:text-[var(--lui-fg-muted)]">
+      <dt>Start · compact</dt>
+      <dd>
+        <ActionBar align="start" compact>
+          <Button size="sm" variant="secondary" icon={<SlidersHorizontal />}>Filter</Button>
+          <Button size="sm" variant="ghost" aria-label="Add filter" icon={<Plus />} />
+        </ActionBar>
+      </dd>
+
+      <dt>End · mobile stack</dt>
+      <dd>
+        <ActionBar align="end" stackOnMobile>
+          <Button variant="secondary">取消</Button>
+          <Button icon={<Check />}>保存修改</Button>
+        </ActionBar>
+      </dd>
+
+      <dt>Between</dt>
+      <dd>
+        <ActionBar align="between">
+          <Button variant="ghost">Back</Button>
+          <Button iconRight={<ArrowRight />}>Next</Button>
+        </ActionBar>
+      </dd>
+
+      <dt><code>fullWidth</code></dt>
+      <dd>
+        <Button size="lg" fullWidth>提交批改</Button>
+      </dd>
+    </dl>
   )
 }
 

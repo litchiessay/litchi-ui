@@ -25,6 +25,7 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/litchi-theme.jso
 
 # Install individual components
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/action-bar.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/card.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/tabs.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
@@ -37,8 +38,14 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Category | Registry Items |
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
-| Core UI (10 groups) | `button`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
+| Core UI (11 groups) | `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
 | AI UI (7 groups) | `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
+
+## Control sizing and action groups
+
+Use `size="sm"` (32px), `size="md"` (38px, default), or `size="lg"` (44px) to align `Button`, `Input`, and single-line `InputGroup`. `Button size="icon"` is 38×38px and `Badge` is 22px tall with or without a dot. Use `Button fullWidth` for a full-row action.
+
+`ActionBar` keeps actions aligned and wraps when space runs out. Choose `align="start"`, `"end"`, or `"between"`, enable `compact` for an 8px gap, and use `stackOnMobile` to stack full-width actions below `sm`. [Try the ActionBar preview.](https://litchiessay.github.io/litchi-ui/#action-bar)
 
 ## M3 AI Components
 
@@ -56,7 +63,7 @@ Every AI showcase includes copyable installation and usage examples. [Try the AI
 
 ## Agent Skill
 
-Point Orca, Codex, Claude, or Antigravity at the repository's [Litchi UI skill](skills/litchi-ui/SKILL.md). It covers `@litchi/*` registry installs, AI component composition, branding for codemdr and oh-my-essay, and WeChat WebView checks.
+The Litchi UI skill covers the sizing and variant rules, gradual adoption in an existing shadcn project, AI component composition, and WeChat WebView compatibility. [Litchi UI skill for Orca, Codex, Claude, and Antigravity](skills/litchi-ui/SKILL.md)
 
 ## Local Development
 

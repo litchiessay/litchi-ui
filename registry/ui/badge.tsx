@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
   [
-    "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 rounded-[var(--lui-radius-pill)]",
-    "border px-2.5 py-0.5 text-[12px] leading-4 font-medium tracking-[-0.005em] whitespace-nowrap",
+    "box-border inline-flex h-5.5 w-fit shrink-0 items-center justify-center gap-1.5 rounded-[var(--lui-radius-pill)]",
+    "border px-2.5 text-[12px] leading-none font-medium tracking-[-0.005em] whitespace-nowrap",
     "transition-[background-color,border-color,color] duration-150",
-    "[&>svg]:pointer-events-none [&>svg]:size-3",
+    "[&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
   ].join(" "),
   {
     variants: {

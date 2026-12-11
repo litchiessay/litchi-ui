@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2",
-    "overflow-hidden whitespace-nowrap font-medium tracking-[-0.01em] select-none",
+    "relative box-border inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--lui-radius-pill)]",
+    "overflow-hidden whitespace-nowrap leading-none font-medium tracking-[-0.01em] select-none",
     "transition-[background,background-color,border-color,color,box-shadow,transform,opacity] duration-150",
     "lui-focus-ring",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
@@ -25,10 +25,10 @@ const buttonVariants = cva(
         glass: "lui-btn-glass",
       },
       size: {
-        sm: "h-8 min-h-8 rounded-[var(--lui-radius-pill)] px-3.5 text-[13px] [&_svg]:size-3.5",
-        md: "h-9.5 max-md:min-h-11 rounded-[var(--lui-radius-pill)] px-4.5 text-sm [&_svg]:size-4",
-        lg: "h-11 min-h-11 rounded-[var(--lui-radius-pill)] px-6 text-[15px] [&_svg]:size-4.5",
-        icon: "size-9.5 max-md:size-11 rounded-[var(--lui-radius-pill)] p-0 [&_svg]:size-4",
+        sm: "h-8 px-3.5 text-[13px] [&_svg]:size-3.5",
+        md: "h-9.5 px-4.5 text-sm [&_svg]:size-4",
+        lg: "h-11 px-6 text-[15px] [&_svg]:size-4.5",
+        icon: "size-9.5 p-0 [&_svg]:size-4",
       },
     },
     defaultVariants: {
@@ -37,6 +37,8 @@ const buttonVariants = cva(
     },
   }
 )
+
+const iconButtonSizes = { sm: "size-8", md: "size-9.5", lg: "size-11" }
 
 function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
   if (typeof ref === "function") {
@@ -90,6 +92,7 @@ export interface ButtonProps
   extends React.ComponentProps<"button">,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean
+  fullWidth?: boolean
   loading?: boolean
   loadingText?: React.ReactNode
   icon?: React.ReactNode
@@ -106,8 +109,9 @@ export interface ButtonProps
 function Button({
   className,
   variant = "primary",
-  size = "md",
+  size: requestedSize,
   asChild = false,
+  fullWidth = false,
   loading = false,
   loadingText,
   icon,
@@ -124,8 +128,17 @@ function Button({
   const internalRef = React.useRef<HTMLButtonElement | null>(null)
   const hasMountedRef = React.useRef(false)
   const isDisabled = Boolean(disabled || loading)
+  const size = requestedSize ?? "md"
 
   const displayChildren = loading && loadingText !== undefined ? loadingText : children
+  const hasLabel = displayChildren != null && displayChildren !== "" && typeof displayChildren !== "boolean"
+  const iconOnly = !asChild && !hasLabel && (loading || Boolean(icon) !== Boolean(iconRight))
+  const classes = cn(
+    buttonVariants({ variant, size }),
+    iconOnly && size !== "icon" && [iconButtonSizes[size], "px-0"],
+    fullWidth && "w-full",
+    className
+  )
   const derivedKey =
     morphKey !== undefined
       ? `${loading ? "1" : "0"}:${morphKey}`
@@ -147,7 +160,7 @@ function Button({
   }, [derivedKey])
 
   useWidthMorph(internalRef, derivedKey, {
-    enabled: morph && !asChild && size !== "icon",
+    enabled: morph && !asChild && !fullWidth && size !== "icon",
   })
 
   const mergedRef = React.useCallback(
@@ -167,7 +180,7 @@ function Button({
         data-loading={loading ? "" : undefined}
         aria-busy={loading || undefined}
         aria-disabled={isDisabled || undefined}
-        className={cn(buttonVariants({ variant, size }), className)}
+        className={classes}
         {...(props as React.ComponentProps<typeof Slot.Root>)}
       >
         {children}
@@ -196,7 +209,7 @@ function Button({
       aria-busy={loading || undefined}
       disabled={isDisabled}
       onClick={handleClick}
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={classes}
       {...props}
     >
       <span
@@ -207,7 +220,7 @@ function Button({
         )}
       >
         {loading ? <ButtonSpinner /> : icon ? <span className="inline-flex shrink-0 items-center">{icon}</span> : null}
-        {displayChildren !== undefined && displayChildren !== null ? (
+        {hasLabel ? (
           <span
             className={cn(
               "inline-flex items-center gap-1.5",

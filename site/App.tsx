@@ -22,6 +22,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { AI_SHOWCASES, AiShowcase } from "@site/components/ai-showcase"
 import {
+  ActionBarDemo,
   BadgeDemo,
   ButtonDemo,
   CardDemo,
@@ -40,6 +41,7 @@ type BrandPreset = "neutral" | "litchi-blue"
 
 const CORE_ITEMS = [
   { id: "button", label: "Button" },
+  { id: "action-bar", label: "ActionBar" },
   { id: "card", label: "Card" },
   { id: "badge", label: "Badge" },
   { id: "inputs", label: "Inputs" },
@@ -72,7 +74,6 @@ function ComponentNavGroup({ id, label, items }: {
             variant="ghost"
             size="sm"
             aria-label={`Browse ${label.toLowerCase()}`}
-            className="w-8 px-0 max-md:min-h-10"
             icon={<ChevronDown aria-hidden="true" />}
           />
         </DropdownMenuTrigger>
@@ -105,19 +106,25 @@ const HERO_INSTALL_CMD =
   "npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json"
 
 const USAGE_SNIPPETS = {
-  button: `import { Search, Sparkles } from "lucide-react"
+  button: `import { Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Example() {
   return (
-    <div className="flex items-center gap-3">
-      <Button variant="primary" icon={<Sparkles />} loading={false}>
-        Publish Release
-      </Button>
-      <Button variant="glass" icon={<Search />}>
-        搜索
-      </Button>
-    </div>
+    <Button size="md" variant="primary" icon={<Sparkles />}>
+      提交批改
+    </Button>
+  )
+}`,
+  actionBar: `import { ActionBar } from "@/components/ui/action-bar"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <ActionBar align="end" stackOnMobile>
+      <Button size="md" variant="secondary">取消</Button>
+      <Button size="md" variant="primary" type="submit">保存修改</Button>
+    </ActionBar>
   )
 }`,
   card: `import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
@@ -147,7 +154,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupKbd } from "@/c
 
 export function Example() {
   return (
-    <InputGroup>
+    <InputGroup size="md">
       <InputGroupAddon align="inline-start"><Search /></InputGroupAddon>
       <InputGroupInput placeholder="输入中文按回车防误触..." onEnterPress={() => console.log("submit")} />
       <InputGroupAddon align="inline-end"><InputGroupKbd>⌘K</InputGroupKbd></InputGroupAddon>
@@ -381,7 +388,6 @@ export function App() {
                 theme === "light" ? "Switch to dark mode" : "Switch to light mode"
               }
               data-testid="theme-toggle-btn"
-              className="size-8.5 max-md:size-9.5"
             >
               {theme === "light" ? <Moon /> : <Sun />}
             </Button>
@@ -408,7 +414,6 @@ export function App() {
               variant="secondary"
               onClick={copyInstallCommand}
               icon={cliCopied ? <Check className="text-[var(--lui-accent-signal)]" /> : <Copy />}
-              className="shrink-0 max-md:min-h-10"
               data-testid="hero-copy-btn"
             >
               {cliCopied ? "Copied" : "Copy"}
@@ -439,16 +444,26 @@ export function App() {
           </div>
         </section>
 
-        {/* 10 Core Component Showcases */}
         <div id="core-primitives" className="flex min-w-0 flex-col gap-12 sm:gap-14">
           <ShowcaseSection
             id="button"
             title="Button"
-            description="Six capsule styles with loading shimmer and animated label widths."
+            description="Six capsule styles with fixed 32, 38, and 44px heights, loading shimmer, and animated label widths."
             registryItem="button"
             usageCode={USAGE_SNIPPETS.button}
           >
             <ButtonDemo />
+          </ShowcaseSection>
+
+          <ShowcaseSection
+            id="action-bar"
+            title="ActionBar"
+            description="Align related actions in a wrapping row or stack them at full width on mobile."
+            registryItem="action-bar"
+            additionalRegistryItems={["button"]}
+            usageCode={USAGE_SNIPPETS.actionBar}
+          >
+            <ActionBarDemo />
           </ShowcaseSection>
 
           <ShowcaseSection
@@ -474,7 +489,7 @@ export function App() {
           <ShowcaseSection
             id="inputs"
             title="Input, Textarea & InputGroup"
-            description="Hairline form controls with subtle inset depth, 16px mobile anti-zoom sizing, addon slots, and built-in CJK IME Enter protection."
+            description="Single-line controls match Button heights. Multiline groups support block addons, and editable fields keep 16px mobile text and CJK IME protection."
             registryItem="input-group"
             usageCode={USAGE_SNIPPETS.inputs}
           >

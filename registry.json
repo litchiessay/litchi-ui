@@ -58,7 +58,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Full-pill tactile button with six variants (including translucent glass), micro-gradient highlight, loading shimmer sweep, and WAAPI width morphing.",
+      "description": "Fixed-height tactile button with six capsule variants, a fullWidth option, loading shimmer, and WAAPI width morphing.",
       "dependencies": ["class-variance-authority", "radix-ui"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
@@ -68,6 +68,21 @@
       "files": [
         {
           "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "ActionBar",
+      "description": "Wrapping action row with start, end, and between alignment, compact gaps, and optional full-width stacking below sm.",
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/action-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -110,7 +125,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Hairline text input with subtle inset shadow, mobile 16px anti-zoom sizing, and built-in CJK IME Enter guard.",
+      "description": "Hairline text input with 32, 38, and 44px sizes, mobile 16px anti-zoom sizing, and a built-in CJK IME Enter guard.",
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
         "https://litchiessay.github.io/litchi-ui/r/utils.json",
@@ -144,7 +159,7 @@
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
-      "description": "Composable input wrapper with inline and block addon slots for icons, keyboard shortcut chips, and inline action buttons.",
+      "description": "Composable input wrapper with fixed single-line sizes and flexible multiline layouts, including inline and block addon slots.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",

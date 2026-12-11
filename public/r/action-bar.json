@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-bar",
+  "title": "ActionBar",
+  "description": "Wrapping action row with start, end, and between alignment, compact gaps, and optional full-width stacking below sm.",
+  "registryDependencies": [
+    "https://litchiessay.github.io/litchi-ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/action-bar.tsx",
+      "content": "import type { ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst alignment = {\n  start: \"justify-start\",\n  end: \"justify-end\",\n  between: \"justify-between\",\n}\n\nexport interface ActionBarProps extends ComponentProps<\"div\"> {\n  align?: keyof typeof alignment\n  stackOnMobile?: boolean\n  compact?: boolean\n}\n\nexport function ActionBar({\n  align = \"start\",\n  stackOnMobile = false,\n  compact = false,\n  className,\n  ref,\n  ...props\n}: ActionBarProps) {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"action-bar\"\n      className={cn(\n        \"flex flex-wrap items-center\",\n        alignment[align],\n        compact ? \"gap-2\" : \"gap-2.5\",\n        stackOnMobile && \"max-sm:flex-col max-sm:justify-start max-sm:[&>*]:w-full\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

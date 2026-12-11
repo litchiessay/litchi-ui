@@ -4,23 +4,34 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { useImeComposition } from "@/lib/use-ime-composition"
 import { cn } from "@/lib/utils"
 
+const inputGroupSizes = {
+  sm: "[--lui-input-group-height:--spacing(8)]",
+  md: "[--lui-input-group-height:--spacing(9.5)]",
+  lg: "[--lui-input-group-height:--spacing(11)]",
+}
+
+export interface InputGroupProps extends React.ComponentProps<"div"> {
+  size?: keyof typeof inputGroupSizes
+}
+
 function InputGroup({
   className,
+  size = "md",
   ref,
   ...props
-}: React.ComponentProps<"div">) {
+}: InputGroupProps) {
   return (
     <div
       ref={ref}
       role="group"
       data-slot="input-group"
+      data-size={size}
       className={cn(
-        "lui-field-surface relative flex min-h-9.5 max-md:min-h-11 w-full items-center rounded-[var(--lui-radius-pill)]",
-        "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
-        "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",
-        "has-[textarea]:items-stretch",
-        "has-[textarea]:rounded-[var(--lui-radius-field)] has-[>[data-align=block-start]]:rounded-[var(--lui-radius-field)] has-[>[data-align=block-end]]:rounded-[var(--lui-radius-field)]",
+        "lui-field-surface relative box-border flex h-(--lui-input-group-height) min-h-(--lui-input-group-height) w-full min-w-0 items-center rounded-[var(--lui-radius-pill)]",
+        "has-[>[data-align^=block-]]:h-auto has-[>[data-align^=block-]]:flex-col has-[>[data-align^=block-]]:items-stretch has-[>[data-align^=block-]]:rounded-[var(--lui-radius-field)]",
+        "has-[textarea]:h-auto has-[textarea]:items-stretch has-[textarea]:rounded-[var(--lui-radius-field)]",
         "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55",
+        inputGroupSizes[size],
         className
       )}
       {...props}
@@ -33,8 +44,8 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first pl-4 pr-1.5",
-        "inline-end": "order-last pl-1.5 pr-2.5",
+        "inline-start": "order-first h-full pl-4 pr-1.5",
+        "inline-end": "order-last h-full pl-1.5 pr-2.5",
         "block-start":
           "order-first w-full justify-between border-b border-[var(--lui-border)] px-4 py-2.5",
         "block-end":
@@ -99,7 +110,7 @@ function InputGroupInput({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-input-responsive h-9.5 max-md:min-h-11 w-full min-w-0 flex-1 bg-transparent px-3.5 first:pl-4 last:pr-4 py-1.5 text-sm text-[var(--lui-fg)] outline-none",
+        "lui-input-responsive box-border h-[var(--lui-input-group-height,2.375rem)] max-h-full w-full min-w-0 flex-auto bg-transparent px-3.5 first:pl-4 last:pr-4 text-sm text-[var(--lui-fg)] outline-none",
         "placeholder:text-[var(--lui-fg-subtle)] disabled:cursor-not-allowed",
         className
       )}
@@ -198,7 +209,7 @@ function InputGroupButton({
       type={type}
       data-slot="input-group-button"
       className={cn(
-        "lui-focus-ring inline-flex h-7 max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-pill)] px-3 text-[12.5px] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
+        "lui-focus-ring inline-flex h-7 max-h-full max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-pill)] px-3 text-[12.5px] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
         "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]",
         "disabled:pointer-events-none disabled:opacity-50",
         className

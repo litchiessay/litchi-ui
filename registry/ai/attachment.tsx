@@ -81,10 +81,10 @@ export function Attachment({
       {onRemove || (status === "error" && onRetry) ? (
         <div className="flex shrink-0 items-center">
           {status === "error" && onRetry ? (
-            <Button variant="ghost" size="icon" className="size-7" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
+            <Button variant="ghost" size="icon" className="size-7 max-md:size-11" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
           ) : null}
           {onRemove ? (
-            <Button variant="ghost" size="icon" className="size-7" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
+            <Button variant="ghost" size="icon" className="size-7 max-md:size-11" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
           ) : null}
         </div>
       ) : null}
