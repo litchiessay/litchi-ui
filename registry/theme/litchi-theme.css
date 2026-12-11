@@ -149,6 +149,7 @@
   --lui-radius-menu: 20px;
   --lui-radius-field: 22px;
   --lui-radius-card: 24px;
+  --lui-radius-composer: 26px;
   --lui-radius-dialog: 28px;
   --lui-radius-sm: 12px;
   --lui-radius-md: 16px;
@@ -829,6 +830,84 @@
   animation: lui-sheet-top-out 200ms var(--lui-ease-out) forwards;
 }
 
+/* AI surfaces and disclosure motion */
+.lui-composer {
+  border: 1px solid var(--lui-border-strong);
+  background-color: var(--lui-surface-elevated);
+  box-shadow: var(--lui-shadow-elevated);
+  transition:
+    border-color var(--lui-duration-fast) var(--lui-ease-out),
+    box-shadow var(--lui-duration-fast) var(--lui-ease-out);
+}
+
+.lui-composer:focus-within {
+  border-color: var(--lui-ring-border);
+  box-shadow: var(--lui-shadow-elevated), 0 0 0 3px var(--lui-ring);
+}
+
+.lui-btn-primary.lui-ai-action,
+.lui-btn-primary.lui-ai-action:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--lui-primary-bottom);
+  background-image: none;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .lui-thinking-shimmer {
+    background-image: linear-gradient(110deg, var(--lui-fg-secondary) 35%, var(--lui-fg) 50%, var(--lui-fg-secondary) 65%);
+    background-size: 220% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lui-shimmer 1.8s linear infinite;
+  }
+}
+
+@keyframes lui-disclosure-open {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-collapsible-content-height); opacity: 1; }
+}
+
+@keyframes lui-disclosure-close {
+  from { height: var(--radix-collapsible-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+.lui-ai-disclosure {
+  overflow: hidden;
+}
+
+.lui-ai-disclosure[data-state="open"] {
+  animation: lui-disclosure-open var(--lui-duration-normal) var(--lui-ease-out);
+}
+
+.lui-ai-disclosure[data-state="closed"]:not([hidden]) {
+  animation: lui-disclosure-close var(--lui-duration-fast) var(--lui-ease-out);
+}
+
+@keyframes lui-cursor-pulse {
+  50% { opacity: 0.35; }
+}
+
+.lui-stream-cursor {
+  animation: lui-cursor-pulse 1.3s var(--lui-ease-out) infinite;
+}
+
+.lui-message-actions {
+  transition: opacity var(--lui-duration-fast) var(--lui-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="message"]:not(:hover):not(:focus-within) .lui-message-actions[data-visibility="hover"] {
+    opacity: 0;
+  }
+}
+
+.lui-attachment-shimmer {
+  background-image: linear-gradient(110deg, transparent 35%, var(--lui-ring) 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: lui-shimmer 1.8s linear infinite;
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   .lui-shimmer-text,
@@ -856,6 +935,25 @@
     color: inherit;
     -webkit-text-fill-color: currentColor;
     background-image: none;
+  }
+
+  .lui-spinner,
+  .lui-thinking-shimmer,
+  .lui-ai-disclosure[data-state],
+  .lui-ai-disclosure[data-state="closed"]:not([hidden]),
+  .lui-stream-cursor,
+  .lui-attachment-shimmer {
+    animation: none;
+  }
+
+  .lui-thinking-shimmer {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+
+  .lui-composer,
+  .lui-message-actions {
+    transition: none;
   }
 
   .lui-btn-primary:active,

@@ -7,7 +7,7 @@
       "name": "litchi-theme",
       "type": "registry:item",
       "title": "Litchi UI Theme Tokens",
-      "description": "affectUI-inspired light/dark CSS tokens, concentric large radii, overridable brand variables, tactile & glass capsule surfaces, and WeChat WebView-safe keyframes.",
+      "description": "affectUI-inspired light/dark CSS tokens, concentric large radii, overridable brand variables, tactile & glass capsule surfaces, and WeChat WebView-safe keyframes for core and AI components.",
       "files": [
         {
           "path": "registry/theme/litchi-theme.css",
@@ -258,6 +258,157 @@
       "files": [
         {
           "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking-loader",
+      "type": "registry:ui",
+      "title": "Thinking Loader",
+      "description": "Phased thinking capsule with an eight-petal spinner, elapsed duration, error state, and collapsible summary.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/thinking-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool Call Card & Group",
+      "description": "Expandable tool execution cards with live timing, formatted input and results, clipboard feedback, and retry.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/tool-call-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "title": "Chat Composer",
+      "description": "Auto-growing IME-safe chat input with an attachment strip, toolbar slots, and a streaming stop action.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/use-ime-composition.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/chat-composer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Composable conversation primitives for user, assistant, and system messages with streaming and copy feedback.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Compact file and image chips with upload states, size labels, thumbnail fallbacks, remove, and retry.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "citation-pill",
+      "type": "registry:ui",
+      "title": "Citation Pill",
+      "description": "Selectable source citation capsule for document paths and essay passages with optional snippet preview.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/citation-pill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model Picker",
+      "description": "Grouped model picker with tactile trigger variants, capability tags, descriptions, and accessible selection.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/badge.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval Card",
+      "description": "Human approval surface with risk level, action details, command preview, and pending, approved, and rejected states.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/badge.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/card.json",
+        "https://litchiessay.github.io/litchi-ui/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/approval-card.tsx",
           "type": "registry:ui"
         }
       ]

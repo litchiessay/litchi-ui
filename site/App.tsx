@@ -2,8 +2,8 @@ import * as React from "react"
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Copy,
-  Menu,
   Moon,
   Search,
   Sparkles,
@@ -14,15 +14,15 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { AI_SHOWCASES, AiShowcase } from "@site/components/ai-showcase"
 import {
   BadgeDemo,
   ButtonDemo,
@@ -40,7 +40,7 @@ import { ShowcaseSection } from "@site/components/showcase-card"
 type ThemeMode = "light" | "dark"
 type BrandPreset = "neutral" | "litchi-blue"
 
-const NAV_ITEMS = [
+const CORE_ITEMS = [
   { id: "button", label: "Button" },
   { id: "card", label: "Card" },
   { id: "badge", label: "Badge" },
@@ -48,10 +48,60 @@ const NAV_ITEMS = [
   { id: "tabs", label: "Tabs" },
   { id: "dialog", label: "Dialog" },
   { id: "sheet", label: "Sheet" },
-  { id: "dropdown-menu", label: "Menu" },
+  { id: "dropdown-menu", label: "DropdownMenu" },
   { id: "tooltip", label: "Tooltip" },
   { id: "code-block", label: "CodeBlock" },
 ]
+
+function ComponentNavGroup({ id, label, items }: {
+  id: string
+  label: string
+  items: readonly { id: string; label: string }[]
+}) {
+  const destination = React.useRef<string | null>(null)
+
+  return (
+    <div className="flex items-center">
+      <a
+        href={`#${id}`}
+        className="lui-focus-ring inline-flex min-h-8 items-center whitespace-nowrap rounded-[var(--lui-radius-pill)] px-2 text-[13px] font-medium text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] max-md:min-h-10 sm:px-3"
+      >
+        {label}
+      </a>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label={`Browse ${label.toLowerCase()}`}
+            className="w-8 px-0 max-md:min-h-10"
+            icon={<ChevronDown aria-hidden="true" />}
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="center"
+          collisionPadding={12}
+          onCloseAutoFocus={(event) => {
+            if (!destination.current) return
+            const section = document.getElementById(destination.current)
+            destination.current = null
+            event.preventDefault()
+            section?.focus({ preventScroll: true })
+            section?.scrollIntoView({ block: "start" })
+          }}
+        >
+          <DropdownMenuGroup aria-label={label}>
+            {items.map((item) => (
+              <DropdownMenuItem key={item.id} asChild onSelect={() => { destination.current = item.id }}>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
 
 const HERO_INSTALL_CMD =
   "npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json"
@@ -260,18 +310,17 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--lui-bg)] text-[var(--lui-fg)]">
-      {/* Sticky Minimal Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--lui-border)] bg-[var(--lui-bg)]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 border-b border-[var(--lui-border)] bg-[var(--lui-bg)]">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 sm:px-6 md:grid-cols-[auto_1fr_auto] md:gap-x-3">
+          <div className="flex min-w-0 items-center gap-3 py-2.5 md:h-15">
             <a
               href="#top"
               className="lui-focus-ring flex items-center gap-2.5 rounded-[var(--lui-radius-pill)] pr-1.5"
             >
-              <span className="lui-btn-primary inline-flex size-8 items-center justify-center rounded-[var(--lui-radius-pill)]">
+              <span className="lui-btn-primary inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--lui-radius-pill)]">
                 <span className="size-2.5 rounded-full border-[1.75px] border-current" />
               </span>
-              <span className="text-[15px] font-semibold tracking-[-0.02em]">
+              <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em]">
                 Litchi UI
               </span>
             </a>
@@ -280,19 +329,9 @@ export function App() {
             </Badge>
           </div>
 
-          <nav
-            aria-label="Components"
-            className="hidden items-center gap-1 lg:flex"
-          >
-            {NAV_ITEMS.slice(0, 7).map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="lui-focus-ring rounded-[var(--lui-radius-pill)] px-3 py-1.5 text-[13px] font-medium text-[var(--lui-fg-muted)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 border-t border-[var(--lui-border)] py-0.5 md:order-none md:col-span-1 md:justify-center md:border-0">
+            <ComponentNavGroup id="core-primitives" label="Core primitives" items={CORE_ITEMS} />
+            <ComponentNavGroup id="ai-components" label="AI components" items={AI_SHOWCASES} />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -304,6 +343,8 @@ export function App() {
             >
               <button
                 type="button"
+                aria-label="Neutral"
+                aria-pressed={brand === "neutral"}
                 data-testid="brand-neutral-btn"
                 onClick={() => setBrand("neutral")}
                 className={cn(
@@ -318,6 +359,8 @@ export function App() {
               </button>
               <button
                 type="button"
+                aria-label="Litchi Blue"
+                aria-pressed={brand === "litchi-blue"}
                 data-testid="brand-litchi-btn"
                 onClick={() => setBrand("litchi-blue")}
                 className={cn(
@@ -348,39 +391,6 @@ export function App() {
               {theme === "light" ? <Moon /> : <Sun />}
             </Button>
 
-            {/* Mobile Nav Trigger */}
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Open component navigation"
-                  className="size-8.5 max-md:size-9.5 lg:hidden"
-                >
-                  <Menu />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <SheetHeader>
-                  <SheetTitle>Components</SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-1 py-2">
-                  {NAV_ITEMS.map((item, idx) => (
-                    <SheetClose key={item.id} asChild>
-                      <a
-                        href={`#${item.id}`}
-                        className="flex items-center justify-between rounded-[var(--lui-radius-pill)] px-4 py-2.5 text-[14px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
-                      >
-                        <span>{item.label}</span>
-                        <span className="font-mono text-[11.5px] text-[var(--lui-fg-subtle)]">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      </a>
-                    </SheetClose>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
           </div>
         </div>
       </header>
@@ -514,7 +524,7 @@ export function App() {
         </section>
 
         {/* 10 Core Component Showcases */}
-        <div className="flex flex-col gap-14">
+        <div id="core-primitives" className="flex min-w-0 flex-col gap-14">
           <ShowcaseSection
             id="button"
             index="01"
@@ -625,6 +635,7 @@ export function App() {
             <CodeBlockDemo />
           </ShowcaseSection>
         </div>
+        <AiShowcase />
       </main>
 
       {/* Footer */}
@@ -633,7 +644,7 @@ export function App() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[var(--lui-fg)]">Litchi UI</span>
             <span>·</span>
-            <span>M1 + M2 Core Registry (10 component groups, 16 registry items)</span>
+            <span>10 core groups · 7 AI groups</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -643,6 +654,13 @@ export function App() {
               className="inline-flex items-center gap-1 transition-colors hover:text-[var(--lui-fg)]"
             >
               <span>registry.json</span>
+              <ArrowUpRight className="size-3.5" />
+            </a>
+            <a
+              href={`${import.meta.env.BASE_URL}llms.txt`}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--lui-fg)]"
+            >
+              <span>llms.txt</span>
               <ArrowUpRight className="size-3.5" />
             </a>
             <a

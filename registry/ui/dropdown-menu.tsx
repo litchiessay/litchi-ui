@@ -137,9 +137,10 @@ function DropdownMenuRadioGroup({
 function DropdownMenuRadioItem({
   className,
   children,
+  indicator = <Circle className="size-2 fill-current text-[var(--lui-accent)]" />,
   ref,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & { indicator?: React.ReactNode }) {
   return (
     <DropdownMenuPrimitive.RadioItem
       ref={ref}
@@ -153,7 +154,7 @@ function DropdownMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-3 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <Circle className="size-2 fill-current text-[var(--lui-accent)]" />
+          {indicator}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

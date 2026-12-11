@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button, type ButtonProps } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 async function copyTextWithFallback(text: string): Promise<boolean> {
@@ -22,6 +22,7 @@ async function copyTextWithFallback(text: string): Promise<boolean> {
     return false
   }
 
+  const previouslyFocused = document.activeElement
   const textarea = document.createElement("textarea")
   textarea.value = text
   textarea.setAttribute("readonly", "")
@@ -38,8 +39,57 @@ async function copyTextWithFallback(text: string): Promise<boolean> {
     succeeded = false
   } finally {
     document.body.removeChild(textarea)
+    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus({ preventScroll: true })
   }
   return succeeded
+}
+
+interface CopyButtonProps extends Pick<ButtonProps, "className" | "size" | "variant"> {
+  text: string
+  targetLabel: string
+  onCopy?: (text: string) => void
+}
+
+function CopyButton({
+  text,
+  targetLabel,
+  onCopy,
+  size = "sm",
+  variant = "secondary",
+  className,
+}: CopyButtonProps) {
+  const [copiedText, setCopiedText] = React.useState<string | null>(null)
+  const timerRef = React.useRef<number | undefined>(undefined)
+  const copied = copiedText === text
+
+  React.useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  const copy = async () => {
+    if (!(await copyTextWithFallback(text))) return
+    setCopiedText(text)
+    window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setCopiedText(null), 1800)
+    onCopy?.(text)
+  }
+
+  const label = `${copied ? "Copied" : "Copy"} ${targetLabel}`
+  return (
+    <>
+      <Button
+        size={size}
+        variant={variant}
+        aria-label={label}
+        title={label}
+        onClick={copy}
+        className={className}
+        morphKey={label}
+        icon={copied ? <Check aria-hidden="true" className="text-[var(--lui-success)]" /> : <Copy aria-hidden="true" />}
+      >
+        {size === "icon" ? null : copied ? "Copied" : "Copy"}
+      </Button>
+      <span role="status" className="sr-only">{copied ? label : ""}</span>
+    </>
+  )
 }
 
 export interface CodeBlockProps
@@ -48,6 +98,7 @@ export interface CodeBlockProps
   language?: string
   filename?: string
   showLineNumbers?: boolean
+  wrapLines?: boolean
   /** Collapse code block with a soft gradient mask when line count exceeds this threshold. */
   maxCollapsedLines?: number
   /** Show the one-click copy button in the header bar. Defaults to true. */
@@ -61,6 +112,7 @@ function CodeBlock({
   language,
   filename,
   showLineNumbers = false,
+  wrapLines = false,
   maxCollapsedLines,
   copyable = true,
   onCopy,
@@ -68,9 +120,10 @@ function CodeBlock({
   ref,
   ...props
 }: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false)
   const [expanded, setExpanded] = React.useState(false)
-  const copyTimerRef = React.useRef<number | null>(null)
+  const [wrappedOverflow, setWrappedOverflow] = React.useState(false)
+  const preRef = React.useRef<HTMLPreElement>(null)
+  const codeId = React.useId()
 
   const trimmedCode = React.useMemo(() => code.replace(/\n$/, ""), [code])
   const lines = React.useMemo(() => trimmedCode.split("\n"), [trimmedCode])
@@ -78,29 +131,27 @@ function CodeBlock({
   const isCollapsible =
     typeof maxCollapsedLines === "number" &&
     maxCollapsedLines > 0 &&
-    lines.length > maxCollapsedLines
+    (lines.length > maxCollapsedLines || (wrapLines && wrappedOverflow))
   const isCollapsed = isCollapsible && !expanded
 
-  React.useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current)
-      }
-    }
-  }, [])
+  React.useLayoutEffect(() => {
+    const pre = preRef.current
+    const code = pre?.firstElementChild
+    if (!wrapLines || !maxCollapsedLines || !pre || !code) return
 
-  const handleCopy = async () => {
-    const ok = await copyTextWithFallback(trimmedCode)
-    if (!ok) return
-    setCopied(true)
-    onCopy?.(trimmedCode)
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current)
+    const measure = () => {
+      const lineHeight = parseFloat(window.getComputedStyle(pre).lineHeight)
+      setWrappedOverflow(code.getBoundingClientRect().height > lineHeight * maxCollapsedLines + 1)
     }
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopied(false)
-    }, 1800)
-  }
+    measure()
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure)
+      return () => window.removeEventListener("resize", measure)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(code)
+    return () => observer.disconnect()
+  }, [wrapLines, maxCollapsedLines, trimmedCode])
 
   const headerLabel = filename || language || "code"
   const showHeader = Boolean(filename || language || copyable)
@@ -133,41 +184,33 @@ function CodeBlock({
           </div>
 
           {copyable ? (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={handleCopy}
-              aria-label={copied ? "Copied code" : "Copy code"}
-              icon={
-                copied ? (
-                  <Check className="text-[var(--lui-success-dot)]" />
-                ) : (
-                  <Copy />
-                )
-              }
+            <CopyButton
+              text={trimmedCode}
+              targetLabel="code"
+              onCopy={onCopy}
               className="h-7 min-h-7 px-3 text-[12px]"
-            >
-              {copied ? "Copied" : "Copy"}
-            </Button>
+            />
           ) : null}
         </div>
       ) : null}
 
       <div className="relative">
         <pre
+          ref={preRef}
+          id={codeId}
           data-slot="code-block-pre"
           style={
             isCollapsed && maxCollapsedLines
-              ? { maxHeight: `${maxCollapsedLines * 1.65 + 1.5}rem` }
+              ? { maxHeight: `calc(${maxCollapsedLines * 1.65}em + 2rem)` }
               : undefined
           }
           className={cn(
             "overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.65] tab-size-2",
+            wrapLines && "whitespace-pre-wrap [overflow-wrap:anywhere]",
             isCollapsed && "overflow-hidden"
           )}
         >
-          <code>
+          <code className={wrapLines ? "block" : undefined}>
             {lines.map((line, index) => (
               <span key={index} className="block min-h-[1.65em]">
                 {showLineNumbers ? (
@@ -200,18 +243,20 @@ function CodeBlock({
         <div className="flex items-center justify-center border-t border-[var(--lui-border)] bg-[var(--lui-code-header)] px-3 py-2">
           <button
             type="button"
+            aria-expanded={expanded}
+            aria-controls={codeId}
             onClick={() => setExpanded((prev) => !prev)}
             className="lui-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3.5 py-1 text-[12px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
           >
             {expanded ? (
               <>
                 <ChevronUp className="size-3.5" />
-                <span>Collapse ({lines.length} lines)</span>
+                <span>{wrapLines ? "Collapse" : `Collapse (${lines.length} lines)`}</span>
               </>
             ) : (
               <>
                 <ChevronDown className="size-3.5" />
-                <span>Expand all {lines.length} lines</span>
+                <span>{wrapLines ? "Expand all" : `Expand all ${lines.length} lines`}</span>
               </>
             )}
           </button>
@@ -221,4 +266,4 @@ function CodeBlock({
   )
 }
 
-export { CodeBlock }
+export { CodeBlock, CopyButton }

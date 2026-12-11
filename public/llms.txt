@@ -1,0 +1,39 @@
+# Litchi UI
+
+> React 19 and Tailwind CSS v4 source components for codemdr and oh-my-essay. The design uses full-pill controls, concentric card radii, hairline borders, tactile highlights, and restrained motion. Neutral and Litchi Blue each support light and dark mode.
+
+Install any item with `npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/<name>.json`. The CLI resolves item dependencies and writes UI components to the app's `aliases.ui` directory. Import the installed `src/styles/litchi-theme.css` from the app's root stylesheet after Tailwind. Set `data-brand="litchi-blue"` and optionally `data-theme="dark"` on the document root so portals inherit the same tokens.
+
+- [Interactive preview and AI playgrounds](https://litchiessay.github.io/litchi-ui/#ai-components)
+- [Generated registry manifest](https://litchiessay.github.io/litchi-ui/r/registry.json)
+- [Agent usage and integration skill](https://github.com/litchiessay/litchi-ui/blob/main/skills/litchi-ui/SKILL.md)
+
+## Theme and libraries
+
+- `litchi-theme` — CSS surface, foreground, status, focus, shadow, and radius tokens. Build brand overrides with hex/rgba and the `--lui-primary-*` and `--lui-accent` variables.
+- `utils` — `cn` class merging with clsx and tailwind-merge.
+- `motion` — `useWidthMorph` and reduced-motion detection backed by the Web Animations API.
+- `use-ime-composition` — composition-aware keyboard handlers and `onEnterPress` for CJK inputs.
+
+## Core primitives (10 groups)
+
+1. `button` — `Button` with `variant`, `size`, `loading`, `icon`, and `morphKey`.
+2. `card` — `Card` with `default`, `elevated`, and `clean` variants and header/body/footer slots.
+3. `badge` — `Badge` with semantic `variant`, `dot`, and `pulse`.
+4. `input`, `textarea`, `input-group` — IME-safe `onEnterPress`, mobile 16px inputs, and input addons.
+5. `tabs` — Radix tabs, with `pill` and `underline` variants.
+6. `dialog` — Radix modal with title and description slots and viewport-safe sizing.
+7. `sheet` — Radix drawer with `side` and safe-area inset support.
+8. `dropdown-menu` — Radix menus, radio and checkbox items, groups, and submenus.
+9. `tooltip` — Radix tooltip trigger, content, and provider.
+10. `code-block` — `code`, `language`, `showLineNumbers`, `maxCollapsedLines`, and copy feedback.
+
+## AI components (7 groups)
+
+1. `thinking-loader` — `ThinkingLoader` with `status` (thinking/done/error), `phases`, `label`, `durationMs`, and optional expandable `children`.
+2. `tool-call-card` — `ToolCallCard` with `name`, `summary`, `status`, `args`, `result`, `startedAt`, `durationMs`, `error`, `onRetry`, and `open` / `defaultOpen` / `onOpenChange` / `openOnError`. `ToolCallGroup` takes `calls` with stable IDs and optional wall-clock `durationMs`.
+3. `chat-composer` — `ChatComposer` with `value` / `defaultValue`, `onValueChange`, `onSubmit`, `streaming`, `onStop`, `attachments`, `toolbarStart`, `toolbarEnd`, and `allowEmptySubmit`. Enter sends and Shift+Enter adds a line. CJK confirmation is guarded.
+4. `message` and `attachment` — `MessageGroup`, `Message` (`role`), `MessageAvatar`, `MessageHeader`, `MessageContent` (`streaming`), `MessageFooter`, and `MessageActions` (`copyText`, `visibility`). `AttachmentGroup` lays out `Attachment` items with `name`, `size`, `previewUrl`, `status`, `error`, `onRemove`, and `onRetry`.
+5. `citation-pill` — `CitationPill` with `index`, `label`, `snippet`, and `onSelect` for file paths or essay evidence.
+6. `model-picker` — `ModelPicker` with `groups`, `value` / `defaultValue`, `onValueChange`, and `variant` (secondary/glass/ghost). Models accept `description`, `capabilities`, `icon`, and `disabled`.
+7. `approval-card` — `ApprovalCard` with `title`, `description`, `risk`, `details`, `code`, `status`, `loading`, `onApprove`, and `onReject`. The host owns action execution.

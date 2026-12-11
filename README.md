@@ -2,8 +2,9 @@
 
 An **affectUI-inspired** tactile React 19 + Tailwind CSS v4 shadcn component registry shared across **codemdr** and **oh-my-essay**.
 
-- **Preview & Registry**: `https://litchiessay.github.io/litchi-ui`
-- **Registry Index**: `https://litchiessay.github.io/litchi-ui/r/registry.json`
+- [Interactive preview](https://litchiessay.github.io/litchi-ui/)
+- [Registry manifest](https://litchiessay.github.io/litchi-ui/r/registry.json)
+- [AI-readable component index](https://litchiessay.github.io/litchi-ui/llms.txt)
 
 ## Highlights
 
@@ -29,12 +30,33 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/tabs.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
 ```
 
-## Included Registry Items (M1 + M2)
+Import the installed `src/styles/litchi-theme.css` from your root stylesheet after Tailwind. The CLI places components in the UI directory configured by `aliases.ui` in `components.json`.
+
+## Included Registry Items
 
 | Category | Registry Items |
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
 | Core UI (10 groups) | `button`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
+| AI UI (7 groups) | `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
+
+## M3 AI Components
+
+| Component | What you can try |
+| --- | --- |
+| ThinkingLoader | Run a phased thought, check its duration, and open the summary. |
+| ToolCallCard & ToolCallGroup | Watch a timer, copy or expand tool JSON, retry errors, and open a grouped history. |
+| ChatComposer | Submit a CJK-safe draft, select a model, add an attachment, and stop a simulated stream. |
+| Message & Attachment | Compose user, assistant, and system messages with previews, upload status, and copy actions. |
+| CitationPill | Preview a source path or essay excerpt and click to highlight the cited text. |
+| ModelPicker | Browse grouped models and compare capability tags. |
+| ApprovalCard | Review parameters and a command preview, then approve, reject, or reset the action. |
+
+Every AI showcase includes copyable installation and usage examples. [Try the AI playgrounds.](https://litchiessay.github.io/litchi-ui/#ai-components)
+
+## Agent Skill
+
+Point Orca, Codex, Claude, or Antigravity at the repository's [Litchi UI skill](skills/litchi-ui/SKILL.md). It covers `@litchi/*` registry installs, AI component composition, branding for codemdr and oh-my-essay, and WeChat WebView checks.
 
 ## Local Development
 
@@ -42,6 +64,8 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
 npm install
 npm run dev            # Start interactive preview site
 npm run typecheck      # Strict TypeScript check
+npm run registry:validate
 npm run registry:build # Generate public/r/*.json
 npm run build          # Build static preview site + /r/*.json into dist/
+VITE_BASE_PATH=/litchi-ui/ npm run build
 ```
