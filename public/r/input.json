@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Hairline text input with subtle inset shadow, mobile 16px anti-zoom sizing, and built-in CJK IME Enter guard.",
+  "registryDependencies": [
+    "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+    "https://litchiessay.github.io/litchi-ui/r/utils.json",
+    "https://litchiessay.github.io/litchi-ui/r/use-ime-composition.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/input.tsx",
+      "content": "import * as React from \"react\"\n\nimport { useImeComposition } from \"@/lib/use-ime-composition\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface InputProps extends React.ComponentProps<\"input\"> {\n  /**\n   * Fires when Enter is pressed outside of an active CJK IME composition session.\n   */\n  onEnterPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void\n}\n\nfunction Input({\n  className,\n  type = \"text\",\n  onCompositionStart,\n  onCompositionEnd,\n  onKeyDown,\n  onEnterPress,\n  ref,\n  ...props\n}: InputProps) {\n  const { handleCompositionStart, handleCompositionEnd, handleKeyDown } =\n    useImeComposition<HTMLInputElement>({\n      onCompositionStart,\n      onCompositionEnd,\n      onKeyDown,\n      onEnterPress,\n    })\n\n  return (\n    <input\n      ref={ref}\n      type={type}\n      data-slot=\"input\"\n      onCompositionStart={handleCompositionStart}\n      onCompositionEnd={handleCompositionEnd}\n      onKeyDown={handleKeyDown}\n      className={cn(\n        \"lui-field-surface lui-input-responsive flex h-9.5 max-md:min-h-11 w-full min-w-0 rounded-[var(--lui-radius-md)] px-3 py-1.5 text-sm\",\n        \"placeholder:text-[var(--lui-fg-subtle)]\",\n        \"file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[var(--lui-fg)]\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Input }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

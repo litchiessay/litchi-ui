@@ -1,0 +1,266 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "litchi-ui",
+  "homepage": "https://litchiessay.github.io/litchi-ui",
+  "items": [
+    {
+      "name": "litchi-theme",
+      "type": "registry:item",
+      "title": "Litchi UI Theme Tokens",
+      "description": "affectUI-inspired light/dark CSS tokens, overridable brand variables, tactile surface utilities, and WeChat WebView-safe keyframes.",
+      "files": [
+        {
+          "path": "registry/theme/litchi-theme.css",
+          "type": "registry:file",
+          "target": "src/styles/litchi-theme.css"
+        }
+      ],
+      "docs": "Import './styles/litchi-theme.css' in your root stylesheet after '@import \"tailwindcss\";'. Override --lui-primary / --lui-primary-top / --lui-primary-bottom / --lui-accent or set data-brand=\"litchi-blue\" to apply a product brand color."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Class Name Utility",
+      "description": "Tailwind CSS class merging helper built on clsx and tailwind-merge.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Web Animations API Motion Helpers",
+      "description": "Zero-dependency WAAPI width morphing and reduced-motion utilities.",
+      "files": [
+        {
+          "path": "registry/lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-ime-composition",
+      "type": "registry:lib",
+      "title": "IME Composition Guard Hook",
+      "description": "Protects CJK IME composition confirmation from prematurely firing Enter submissions across desktop, Safari, and WeChat WebView.",
+      "files": [
+        {
+          "path": "registry/lib/use-ime-composition.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile affectUI-inspired button with micro-gradient highlight, loading shimmer sweep, and WAAPI width morphing on content transitions.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Layered surface container with default, elevated, and clean variants plus full header/action/content/footer composition.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Compact status pill with semantic variants and optional pulsing indicator dot for AI and background task states.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Hairline text input with subtle inset shadow, mobile 16px anti-zoom sizing, and built-in CJK IME Enter guard.",
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/use-ime-composition.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line hairline textarea with mobile 16px anti-zoom sizing and IME-safe onEnterPress callback.",
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/use-ime-composition.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Composable input wrapper with inline and block addon slots for icons, keyboard shortcut chips, and inline action buttons.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/use-ime-composition.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Radix Tabs with gliding active pill and underline indicators measured via useLayoutEffect.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible Radix Dialog modal with frosted backdrop, hairline framing, layered elevation, and safe viewport height fallback.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Four-direction slide-over drawer built on Radix Dialog with safe-area-inset-bottom and 85vh/85svh mobile drawer protection.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Radix DropdownMenu with crisp popover elevation, shortcut slots, destructive item treatment, groups, and submenus.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "High-contrast floating tooltip capsule built on Radix Tooltip with crisp micro-entrance animation.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Monospace code container with language/filename header, optional line numbers, collapsible gradient mask, and morphing Copy button.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

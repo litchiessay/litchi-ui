@@ -1,0 +1,799 @@
+/* ============================================================================
+ * Litchi UI — affectUI-inspired Design Tokens & Motion Primitives
+ * Compatibility: Standard hex / rgba() only (no bare oklch() or color-mix()),
+ * no critical @layer isolation, vh fallbacks before svh/dvh, reduced-motion safe.
+ * ============================================================================ */
+
+:root {
+  /* Surface & Canvas */
+  --lui-bg: #f6f6f7;
+  --lui-surface: #ffffff;
+  --lui-surface-elevated: #ffffff;
+  --lui-surface-muted: #efefF1;
+  --lui-surface-subtle: #fafafa;
+  --lui-surface-hover: #f4f4f6;
+  --lui-surface-active: #ececef;
+
+  /* Foreground */
+  --lui-fg: #141417;
+  --lui-fg-secondary: #4c4c55;
+  --lui-fg-muted: #71717c;
+  --lui-fg-subtle: #9696a2;
+
+  /* Hairline Borders & Inner Highlights */
+  --lui-border: rgba(16, 16, 20, 0.09);
+  --lui-border-strong: rgba(16, 16, 20, 0.16);
+  --lui-border-subtle: rgba(16, 16, 20, 0.055);
+  --lui-surface-highlight: rgba(255, 255, 255, 0.92);
+
+  /* Primary (Neutral default — overridable per product) */
+  --lui-primary: #18181b;
+  --lui-primary-top: #2f2f35;
+  --lui-primary-bottom: #141417;
+  --lui-primary-hover-top: #3a3a41;
+  --lui-primary-hover-bottom: #1c1c20;
+  --lui-primary-fg: #ffffff;
+  --lui-primary-border: rgba(12, 12, 15, 0.92);
+  --lui-primary-highlight: rgba(255, 255, 255, 0.22);
+  --lui-primary-shadow:
+    0 1px 1px rgba(12, 12, 15, 0.18),
+    0 4px 12px rgba(12, 12, 15, 0.12),
+    inset 0 1px 0 var(--lui-primary-highlight);
+  --lui-primary-shadow-hover:
+    0 1px 2px rgba(12, 12, 15, 0.22),
+    0 6px 16px rgba(12, 12, 15, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* Accent & Focus */
+  --lui-accent: #18181b;
+  --lui-ring: rgba(24, 24, 27, 0.22);
+  --lui-ring-border: rgba(24, 24, 27, 0.42);
+
+  /* Secondary Tactile Button */
+  --lui-secondary-bg: #ffffff;
+  --lui-secondary-top: #ffffff;
+  --lui-secondary-bottom: #f7f7f9;
+  --lui-secondary-hover-top: #ffffff;
+  --lui-secondary-hover-bottom: #f1f1f4;
+  --lui-secondary-shadow:
+    0 1px 2px rgba(16, 16, 20, 0.06),
+    0 2px 5px rgba(16, 16, 20, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  /* Semantic Status */
+  --lui-destructive: #d92d20;
+  --lui-destructive-top: #e84133;
+  --lui-destructive-bottom: #c42317;
+  --lui-destructive-fg: #ffffff;
+  --lui-destructive-soft: rgba(217, 45, 32, 0.09);
+  --lui-destructive-border: rgba(217, 45, 32, 0.22);
+
+  --lui-success: #15803d;
+  --lui-success-dot: #16a34a;
+  --lui-success-soft: rgba(22, 163, 74, 0.1);
+  --lui-success-border: rgba(22, 163, 74, 0.22);
+
+  --lui-warning: #b45309;
+  --lui-warning-dot: #d97706;
+  --lui-warning-soft: rgba(217, 119, 6, 0.11);
+  --lui-warning-border: rgba(217, 119, 6, 0.24);
+
+  /* Overlay & Tooltip */
+  --lui-backdrop: rgba(12, 12, 16, 0.42);
+  --lui-tooltip-bg: #18181b;
+  --lui-tooltip-fg: #fafafa;
+  --lui-tooltip-border: rgba(255, 255, 255, 0.1);
+
+  /* Code Surface */
+  --lui-code-bg: #fafafa;
+  --lui-code-header: #f2f2f4;
+  --lui-code-fg: #1d1d22;
+  --lui-code-line-number: #a0a0ac;
+
+  /* Layered Elevation Shadows */
+  --lui-shadow-xs: 0 1px 2px rgba(16, 16, 20, 0.05);
+  --lui-shadow-card:
+    0 1px 2px rgba(16, 16, 20, 0.04),
+    0 3px 10px rgba(16, 16, 20, 0.03),
+    inset 0 1px 0 var(--lui-surface-highlight);
+  --lui-shadow-elevated:
+    0 2px 5px rgba(16, 16, 20, 0.05),
+    0 12px 32px rgba(16, 16, 20, 0.08),
+    inset 0 1px 0 var(--lui-surface-highlight);
+  --lui-shadow-popover:
+    0 4px 12px rgba(16, 16, 20, 0.07),
+    0 18px 42px rgba(16, 16, 20, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --lui-shadow-dialog:
+    0 8px 20px rgba(16, 16, 20, 0.08),
+    0 28px 64px rgba(16, 16, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --lui-shadow-inset: inset 0 1px 2px rgba(16, 16, 20, 0.05);
+  --lui-shadow-tab-pill:
+    0 1px 2px rgba(16, 16, 20, 0.07),
+    0 2px 6px rgba(16, 16, 20, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --lui-tab-pill-bg: #ffffff;
+
+  /* Shimmer */
+  --lui-shimmer-base: rgba(255, 255, 255, 0.56);
+  --lui-shimmer-peak: rgba(255, 255, 255, 1);
+  --lui-shimmer-dark-base: rgba(20, 20, 23, 0.42);
+  --lui-shimmer-dark-peak: rgba(20, 20, 23, 0.96);
+
+  /* Radii & Motion */
+  --lui-radius-sm: 0.4375rem;
+  --lui-radius-md: 0.625rem;
+  --lui-radius-lg: 0.875rem;
+  --lui-radius-xl: 1.125rem;
+  --lui-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --lui-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --lui-duration-fast: 140ms;
+  --lui-duration-normal: 220ms;
+  --lui-duration-slow: 320ms;
+
+  /* Standard shadcn semantic bridges */
+  --background: var(--lui-bg);
+  --foreground: var(--lui-fg);
+  --card: var(--lui-surface);
+  --card-foreground: var(--lui-fg);
+  --popover: var(--lui-surface-elevated);
+  --popover-foreground: var(--lui-fg);
+  --primary: var(--lui-primary);
+  --primary-foreground: var(--lui-primary-fg);
+  --secondary: var(--lui-surface-muted);
+  --secondary-foreground: var(--lui-fg);
+  --muted: var(--lui-surface-muted);
+  --muted-foreground: var(--lui-fg-muted);
+  --accent: var(--lui-surface-hover);
+  --accent-foreground: var(--lui-fg);
+  --destructive: var(--lui-destructive);
+  --destructive-foreground: var(--lui-destructive-fg);
+  --border: var(--lui-border);
+  --input: var(--lui-border-strong);
+  --ring: var(--lui-ring);
+  --radius: var(--lui-radius-md);
+}
+
+/* Dark Theme (.dark and [data-theme="dark"]) */
+.dark,
+[data-theme="dark"] {
+  --lui-bg: #0b0b0d;
+  --lui-surface: #141418;
+  --lui-surface-elevated: #1a1a1f;
+  --lui-surface-muted: #1e1e24;
+  --lui-surface-subtle: #16161b;
+  --lui-surface-hover: #222229;
+  --lui-surface-active: #2a2a33;
+
+  --lui-fg: #f4f4f6;
+  --lui-fg-secondary: #b0b0bc;
+  --lui-fg-muted: #848492;
+  --lui-fg-subtle: #646472;
+
+  --lui-border: rgba(255, 255, 255, 0.09);
+  --lui-border-strong: rgba(255, 255, 255, 0.16);
+  --lui-border-subtle: rgba(255, 255, 255, 0.055);
+  --lui-surface-highlight: rgba(255, 255, 255, 0.07);
+
+  /* Neutral Primary inverts to tactile luminous silver in dark mode */
+  --lui-primary: #f4f4f6;
+  --lui-primary-top: #ffffff;
+  --lui-primary-bottom: #dfdfe5;
+  --lui-primary-hover-top: #ffffff;
+  --lui-primary-hover-bottom: #ececf0;
+  --lui-primary-fg: #111114;
+  --lui-primary-border: rgba(255, 255, 255, 0.72);
+  --lui-primary-highlight: rgba(255, 255, 255, 0.96);
+  --lui-primary-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 4px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 var(--lui-primary-highlight);
+  --lui-primary-shadow-hover:
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    0 6px 18px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 #ffffff;
+
+  --lui-accent: #f4f4f6;
+  --lui-ring: rgba(244, 244, 246, 0.24);
+  --lui-ring-border: rgba(244, 244, 246, 0.42);
+
+  --lui-secondary-bg: #1c1c22;
+  --lui-secondary-top: #23232a;
+  --lui-secondary-bottom: #19191f;
+  --lui-secondary-hover-top: #2b2b33;
+  --lui-secondary-hover-bottom: #202028;
+  --lui-secondary-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --lui-destructive: #ef4444;
+  --lui-destructive-top: #f25555;
+  --lui-destructive-bottom: #d62f2f;
+  --lui-destructive-fg: #ffffff;
+  --lui-destructive-soft: rgba(239, 68, 68, 0.15);
+  --lui-destructive-border: rgba(239, 68, 68, 0.32);
+
+  --lui-success: #4ade80;
+  --lui-success-dot: #22c55e;
+  --lui-success-soft: rgba(34, 197, 94, 0.14);
+  --lui-success-border: rgba(34, 197, 94, 0.28);
+
+  --lui-warning: #fbbf24;
+  --lui-warning-dot: #f59e0b;
+  --lui-warning-soft: rgba(245, 158, 11, 0.15);
+  --lui-warning-border: rgba(245, 158, 11, 0.3);
+
+  --lui-backdrop: rgba(0, 0, 0, 0.66);
+  --lui-tooltip-bg: #f4f4f6;
+  --lui-tooltip-fg: #121216;
+  --lui-tooltip-border: rgba(255, 255, 255, 0.2);
+
+  --lui-code-bg: #101014;
+  --lui-code-header: #18181e;
+  --lui-code-fg: #e8e8ee;
+  --lui-code-line-number: #5a5a68;
+
+  --lui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --lui-shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.38),
+    0 4px 12px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 var(--lui-surface-highlight);
+  --lui-shadow-elevated:
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --lui-shadow-popover:
+    0 6px 16px rgba(0, 0, 0, 0.5),
+    0 20px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --lui-shadow-dialog:
+    0 10px 26px rgba(0, 0, 0, 0.54),
+    0 32px 72px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --lui-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.34);
+  --lui-shadow-tab-pill:
+    0 1px 2px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --lui-tab-pill-bg: #2a2a33;
+
+  --lui-shimmer-base: rgba(17, 17, 20, 0.46);
+  --lui-shimmer-peak: rgba(17, 17, 20, 1);
+  --lui-shimmer-dark-base: rgba(244, 244, 246, 0.48);
+  --lui-shimmer-dark-peak: rgba(244, 244, 246, 1);
+}
+
+/* Optional Built-in Brand Preset: Litchi Blue (#0075de, e.g. oh-my-essay) */
+[data-brand="litchi-blue"] {
+  --lui-primary: #0075de;
+  --lui-primary-top: #1a8cf0;
+  --lui-primary-bottom: #0063be;
+  --lui-primary-hover-top: #2997f6;
+  --lui-primary-hover-bottom: #006ed4;
+  --lui-primary-fg: #ffffff;
+  --lui-primary-border: rgba(0, 82, 163, 0.9);
+  --lui-primary-highlight: rgba(255, 255, 255, 0.28);
+  --lui-primary-shadow:
+    0 1px 2px rgba(0, 74, 148, 0.26),
+    0 4px 12px rgba(0, 117, 222, 0.22),
+    inset 0 1px 0 var(--lui-primary-highlight);
+  --lui-primary-shadow-hover:
+    0 1px 2px rgba(0, 74, 148, 0.32),
+    0 6px 18px rgba(0, 117, 222, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  --lui-accent: #0075de;
+  --lui-ring: rgba(0, 117, 222, 0.26);
+  --lui-ring-border: rgba(0, 117, 222, 0.56);
+  --lui-shimmer-base: rgba(255, 255, 255, 0.58);
+  --lui-shimmer-peak: rgba(255, 255, 255, 1);
+}
+
+.dark[data-brand="litchi-blue"],
+.dark [data-brand="litchi-blue"],
+[data-theme="dark"][data-brand="litchi-blue"],
+[data-theme="dark"] [data-brand="litchi-blue"] {
+  --lui-primary: #228df2;
+  --lui-primary-top: #3ca0fa;
+  --lui-primary-bottom: #0b73d4;
+  --lui-primary-hover-top: #4fabfb;
+  --lui-primary-hover-bottom: #1580e4;
+  --lui-primary-fg: #ffffff;
+  --lui-primary-border: rgba(79, 171, 251, 0.44);
+  --lui-primary-highlight: rgba(255, 255, 255, 0.3);
+  --lui-primary-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 4px 16px rgba(0, 117, 222, 0.32),
+    inset 0 1px 0 var(--lui-primary-highlight);
+  --lui-primary-shadow-hover:
+    0 1px 3px rgba(0, 0, 0, 0.52),
+    0 6px 20px rgba(0, 117, 222, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --lui-accent: #3ca0fa;
+  --lui-ring: rgba(60, 160, 250, 0.34);
+  --lui-ring-border: rgba(60, 160, 250, 0.65);
+  --lui-shimmer-base: rgba(255, 255, 255, 0.58);
+  --lui-shimmer-peak: rgba(255, 255, 255, 1);
+}
+
+/* ============================================================================
+ * Tactile Surface Utilities & Micro-Interaction Keyframes
+ * Written without @layer dependency for maximum WeChat WebView compatibility
+ * ============================================================================ */
+
+@keyframes lui-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes lui-blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+@keyframes lui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lui-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes lui-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lui-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lui-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes lui-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.965);
+  }
+}
+
+@keyframes lui-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lui-popover-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+}
+
+@keyframes lui-sheet-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lui-sheet-right-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes lui-sheet-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lui-sheet-left-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes lui-sheet-bottom-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lui-sheet-bottom-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes lui-sheet-top-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lui-sheet-top-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* Tactile Button Surfaces */
+.lui-btn-primary {
+  color: var(--lui-primary-fg);
+  background-color: var(--lui-primary);
+  background-image: linear-gradient(
+    180deg,
+    var(--lui-primary-top) 0%,
+    var(--lui-primary-bottom) 100%
+  );
+  border: 1px solid var(--lui-primary-border);
+  box-shadow: var(--lui-primary-shadow);
+}
+
+.lui-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(
+    180deg,
+    var(--lui-primary-hover-top) 0%,
+    var(--lui-primary-hover-bottom) 100%
+  );
+  box-shadow: var(--lui-primary-shadow-hover);
+}
+
+.lui-btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.lui-btn-secondary {
+  color: var(--lui-fg);
+  background-color: var(--lui-secondary-bg);
+  background-image: linear-gradient(
+    180deg,
+    var(--lui-secondary-top) 0%,
+    var(--lui-secondary-bottom) 100%
+  );
+  border: 1px solid var(--lui-border-strong);
+  box-shadow: var(--lui-secondary-shadow);
+}
+
+.lui-btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(
+    180deg,
+    var(--lui-secondary-hover-top) 0%,
+    var(--lui-secondary-hover-bottom) 100%
+  );
+}
+
+.lui-btn-secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.lui-btn-clean {
+  color: var(--lui-fg);
+  background-color: var(--lui-surface-muted);
+  border: 1px solid transparent;
+}
+
+.lui-btn-clean:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--lui-surface-active);
+}
+
+.lui-btn-clean:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.985);
+}
+
+.lui-btn-ghost {
+  color: var(--lui-fg-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+.lui-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--lui-fg);
+  background-color: var(--lui-surface-hover);
+}
+
+.lui-btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.985);
+}
+
+.lui-btn-destructive {
+  color: var(--lui-destructive-fg);
+  background-color: var(--lui-destructive);
+  background-image: linear-gradient(
+    180deg,
+    var(--lui-destructive-top) 0%,
+    var(--lui-destructive-bottom) 100%
+  );
+  border: 1px solid rgba(153, 27, 27, 0.85);
+  box-shadow:
+    0 1px 2px rgba(185, 28, 28, 0.28),
+    0 4px 12px rgba(217, 45, 32, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.lui-btn-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(1.04);
+}
+
+.lui-btn-destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+/* Shimmer text inside loading buttons */
+.lui-shimmer-text {
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: lui-shimmer 1.65s linear infinite;
+}
+
+.lui-shimmer-on-primary {
+  background-image: linear-gradient(
+    110deg,
+    var(--lui-shimmer-base) 20%,
+    var(--lui-shimmer-peak) 50%,
+    var(--lui-shimmer-base) 80%
+  );
+}
+
+.lui-shimmer-on-surface {
+  background-image: linear-gradient(
+    110deg,
+    var(--lui-shimmer-dark-base) 20%,
+    var(--lui-shimmer-dark-peak) 50%,
+    var(--lui-shimmer-dark-base) 80%
+  );
+}
+
+.lui-blur-in {
+  animation: lui-blur-in 210ms var(--lui-ease-out) both;
+}
+
+.lui-spinner {
+  animation: lui-spin 720ms linear infinite;
+}
+
+.lui-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: lui-pulse-ring 1.8s var(--lui-ease-out) infinite;
+}
+
+/* Focus ring helper */
+.lui-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--lui-ring);
+}
+
+/* Input / Textarea hairline field styling */
+.lui-field-surface {
+  background-color: var(--lui-surface);
+  color: var(--lui-fg);
+  border: 1px solid var(--lui-border-strong);
+  box-shadow: var(--lui-shadow-inset);
+  transition:
+    border-color var(--lui-duration-fast) var(--lui-ease-out),
+    box-shadow var(--lui-duration-fast) var(--lui-ease-out),
+    background-color var(--lui-duration-fast) var(--lui-ease-out);
+}
+
+.lui-field-surface:hover:not(:disabled):not([data-disabled="true"]) {
+  border-color: var(--lui-ring-border);
+}
+
+.lui-field-surface:focus,
+.lui-field-surface:focus-within {
+  outline: none;
+  border-color: var(--lui-ring-border);
+  box-shadow: var(--lui-shadow-inset), 0 0 0 3px var(--lui-ring);
+}
+
+.lui-field-surface[aria-invalid="true"],
+.lui-field-surface[data-invalid="true"] {
+  border-color: var(--lui-destructive);
+  box-shadow: var(--lui-shadow-inset), 0 0 0 3px var(--lui-destructive-soft);
+}
+
+/* Prevent iOS / WeChat WebView auto-zoom on form fields below 768px */
+@media (max-width: 767px) {
+  .lui-input-responsive {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+/* Overlay / Dialog / Sheet / Popover state animations */
+.lui-overlay[data-state="open"] {
+  animation: lui-overlay-in 190ms var(--lui-ease-out) forwards;
+}
+
+.lui-overlay[data-state="closed"] {
+  animation: lui-overlay-out 150ms var(--lui-ease-out) forwards;
+}
+
+.lui-dialog-content {
+  max-height: 85vh;
+  max-height: 85svh;
+}
+
+.lui-dialog-content[data-state="open"] {
+  animation: lui-dialog-in 210ms var(--lui-ease-out) forwards;
+}
+
+.lui-dialog-content[data-state="closed"] {
+  animation: lui-dialog-out 150ms var(--lui-ease-out) forwards;
+}
+
+.lui-popover-content[data-state="open"] {
+  animation: lui-popover-in 160ms var(--lui-ease-out) forwards;
+}
+
+.lui-popover-content[data-state="closed"] {
+  animation: lui-popover-out 120ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-right[data-state="open"] {
+  animation: lui-sheet-right-in 260ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-right[data-state="closed"] {
+  animation: lui-sheet-right-out 200ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-left[data-state="open"] {
+  animation: lui-sheet-left-in 260ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-left[data-state="closed"] {
+  animation: lui-sheet-left-out 200ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-bottom {
+  max-height: 85vh;
+  max-height: 85svh;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.lui-sheet-bottom[data-state="open"] {
+  animation: lui-sheet-bottom-in 260ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-bottom[data-state="closed"] {
+  animation: lui-sheet-bottom-out 200ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-top {
+  max-height: 85vh;
+  max-height: 85svh;
+}
+
+.lui-sheet-top[data-state="open"] {
+  animation: lui-sheet-top-in 260ms var(--lui-ease-out) forwards;
+}
+
+.lui-sheet-top[data-state="closed"] {
+  animation: lui-sheet-top-out 200ms var(--lui-ease-out) forwards;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .lui-shimmer-text,
+  .lui-blur-in,
+  .lui-pulse-dot::after,
+  .lui-overlay[data-state="open"],
+  .lui-overlay[data-state="closed"],
+  .lui-dialog-content[data-state="open"],
+  .lui-dialog-content[data-state="closed"],
+  .lui-popover-content[data-state="open"],
+  .lui-popover-content[data-state="closed"],
+  .lui-sheet-right[data-state="open"],
+  .lui-sheet-right[data-state="closed"],
+  .lui-sheet-left[data-state="open"],
+  .lui-sheet-left[data-state="closed"],
+  .lui-sheet-bottom[data-state="open"],
+  .lui-sheet-bottom[data-state="closed"],
+  .lui-sheet-top[data-state="open"],
+  .lui-sheet-top[data-state="closed"] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .lui-shimmer-text {
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+
+  .lui-btn-primary:active,
+  .lui-btn-secondary:active,
+  .lui-btn-clean:active,
+  .lui-btn-ghost:active,
+  .lui-btn-destructive:active {
+    transform: none;
+  }
+}
