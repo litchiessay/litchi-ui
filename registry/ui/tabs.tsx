@@ -158,7 +158,7 @@ function TabsList({
         className={cn(
           "relative inline-flex w-fit max-w-full items-center overflow-x-auto",
           resolvedVariant === "pill" &&
-            "gap-0.5 rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] p-1",
+            "gap-0.5 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] p-1",
           resolvedVariant === "underline" &&
             "gap-1 border-b border-[var(--lui-border)] pb-0",
           className
@@ -179,7 +179,7 @@ function TabsList({
             className={cn(
               "pointer-events-none absolute left-0",
               resolvedVariant === "pill" &&
-                "top-1 bottom-1 z-0 rounded-[calc(var(--lui-radius-md)-3px)] border border-[var(--lui-border)] bg-[var(--lui-tab-pill-bg)] [box-shadow:var(--lui-shadow-tab-pill)]",
+                "top-1 bottom-1 z-0 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-tab-pill-bg)] [box-shadow:var(--lui-shadow-tab-pill)]",
               resolvedVariant === "underline" &&
                 "-bottom-[1px] z-10 h-[2px] rounded-full bg-[var(--lui-accent)]"
             )}
@@ -209,9 +209,9 @@ function TabsTrigger({
         "disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
         variant === "pill" &&
-          "h-8 max-md:min-h-9 rounded-[calc(var(--lui-radius-md)-3px)] px-3 text-[13px]",
+          "h-8 max-md:min-h-9 rounded-[var(--lui-radius-pill)] px-3.5 text-[13px]",
         variant === "underline" &&
-          "h-9.5 max-md:min-h-11 rounded-t-[var(--lui-radius-sm)] px-3 text-[13.5px]",
+          "h-9.5 max-md:min-h-11 rounded-t-[var(--lui-radius-item)] px-3.5 text-[13.5px]",
         className
       )}
       {...props}

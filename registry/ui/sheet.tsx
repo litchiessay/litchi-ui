@@ -56,12 +56,12 @@ export interface SheetContentProps
 
 const sideClassMap: Record<SheetSide, string> = {
   right:
-    "lui-sheet-right inset-y-0 right-0 h-full w-[min(92vw,420px)] border-l rounded-l-[var(--lui-radius-xl)]",
+    "lui-sheet-right inset-y-0 right-0 h-full w-[min(92vw,420px)] border-l rounded-l-[var(--lui-radius-dialog)]",
   left:
-    "lui-sheet-left inset-y-0 left-0 h-full w-[min(92vw,420px)] border-r rounded-r-[var(--lui-radius-xl)]",
+    "lui-sheet-left inset-y-0 left-0 h-full w-[min(92vw,420px)] border-r rounded-r-[var(--lui-radius-dialog)]",
   bottom:
-    "lui-sheet-bottom inset-x-0 bottom-0 w-full border-t rounded-t-[var(--lui-radius-xl)]",
-  top: "lui-sheet-top inset-x-0 top-0 w-full border-b rounded-b-[var(--lui-radius-xl)]",
+    "lui-sheet-bottom inset-x-0 bottom-0 w-full border-t rounded-t-[var(--lui-radius-dialog)]",
+  top: "lui-sheet-top inset-x-0 top-0 w-full border-b rounded-b-[var(--lui-radius-dialog)]",
 }
 
 function SheetContent({
@@ -89,7 +89,7 @@ function SheetContent({
         {side === "bottom" ? (
           <div
             aria-hidden="true"
-            className="mx-auto -mt-2 mb-1 h-1 w-10 shrink-0 rounded-full bg-[var(--lui-border-strong)]"
+            className="mx-auto -mt-2 mb-1.5 h-1.5 w-11 shrink-0 rounded-[var(--lui-radius-pill)] bg-[var(--lui-border-strong)]"
           />
         ) : null}
         {children}
@@ -98,7 +98,7 @@ function SheetContent({
             data-slot="sheet-close"
             aria-label="Close sheet"
             className={cn(
-              "lui-focus-ring absolute top-4 right-4 inline-flex size-8 max-md:size-9 cursor-pointer items-center justify-center rounded-[var(--lui-radius-sm)]",
+              "lui-focus-ring absolute top-4 right-4 sm:top-5 sm:right-5 inline-flex size-8 max-md:size-9 cursor-pointer items-center justify-center rounded-[var(--lui-radius-pill)]",
               "text-[var(--lui-fg-muted)] transition-colors duration-150",
               "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
             )}

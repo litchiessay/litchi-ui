@@ -22,12 +22,13 @@ const buttonVariants = cva(
         clean: "lui-btn-clean",
         ghost: "lui-btn-ghost",
         destructive: "lui-btn-destructive",
+        glass: "lui-btn-glass",
       },
       size: {
-        sm: "h-8 min-h-8 rounded-[var(--lui-radius-sm)] px-3 text-[13px] [&_svg]:size-3.5",
-        md: "h-9.5 max-md:min-h-11 rounded-[var(--lui-radius-md)] px-4 text-sm [&_svg]:size-4",
-        lg: "h-11 min-h-11 rounded-[var(--lui-radius-md)] px-5 text-[15px] [&_svg]:size-4.5",
-        icon: "size-9.5 max-md:size-11 rounded-[var(--lui-radius-md)] p-0 [&_svg]:size-4",
+        sm: "h-8 min-h-8 rounded-[var(--lui-radius-pill)] px-3.5 text-[13px] [&_svg]:size-3.5",
+        md: "h-9.5 max-md:min-h-11 rounded-[var(--lui-radius-pill)] px-4.5 text-sm [&_svg]:size-4",
+        lg: "h-11 min-h-11 rounded-[var(--lui-radius-pill)] px-6 text-[15px] [&_svg]:size-4.5",
+        icon: "size-9.5 max-md:size-11 rounded-[var(--lui-radius-pill)] p-0 [&_svg]:size-4",
       },
     },
     defaultVariants: {

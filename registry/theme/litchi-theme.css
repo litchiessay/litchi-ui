@@ -1,5 +1,6 @@
 /* ============================================================================
  * Litchi UI — affectUI-inspired Design Tokens & Motion Primitives
+ * Geometry: ChatGPT Web + Apple iOS large concentric radii & full-pill controls
  * Compatibility: Standard hex / rgba() only (no bare oklch() or color-mix()),
  * no critical @layer isolation, vh fallbacks before svh/dvh, reduced-motion safe.
  * ============================================================================ */
@@ -56,9 +57,28 @@
   --lui-secondary-hover-top: #ffffff;
   --lui-secondary-hover-bottom: #f1f1f4;
   --lui-secondary-shadow:
-    0 1px 2px rgba(16, 16, 20, 0.06),
-    0 2px 5px rgba(16, 16, 20, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 1px 2px rgba(16, 16, 20, 0.05),
+    0 3px 8px rgba(16, 16, 20, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  /* Translucent Glass Capsule (rgba fallback + progressive backdrop blur) */
+  --lui-glass-bg: rgba(255, 255, 255, 0.86);
+  --lui-glass-bg-blur: rgba(255, 255, 255, 0.58);
+  --lui-glass-bg-hover: rgba(255, 255, 255, 0.76);
+  --lui-glass-fg: #141417;
+  --lui-glass-border: rgba(255, 255, 255, 0.72);
+  --lui-glass-shadow:
+    0 1px 2px rgba(16, 16, 20, 0.07),
+    0 8px 24px rgba(16, 16, 20, 0.07),
+    0 0 0 1px rgba(16, 16, 20, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(16, 16, 20, 0.04);
+  --lui-glass-shadow-hover:
+    0 2px 4px rgba(16, 16, 20, 0.09),
+    0 10px 28px rgba(16, 16, 20, 0.1),
+    0 0 0 1px rgba(16, 16, 20, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(16, 16, 20, 0.05);
 
   /* Semantic Status */
   --lui-destructive: #d92d20;
@@ -90,29 +110,31 @@
   --lui-code-fg: #1d1d22;
   --lui-code-line-number: #a0a0ac;
 
-  /* Layered Elevation Shadows */
+  /* Layered Elevation Shadows (Diffused ambient depth + top inner highlight) */
   --lui-shadow-xs: 0 1px 2px rgba(16, 16, 20, 0.05);
   --lui-shadow-card:
-    0 1px 2px rgba(16, 16, 20, 0.04),
-    0 3px 10px rgba(16, 16, 20, 0.03),
+    0 1px 2px rgba(16, 16, 20, 0.03),
+    0 6px 22px rgba(16, 16, 20, 0.045),
+    0 16px 38px rgba(16, 16, 20, 0.025),
     inset 0 1px 0 var(--lui-surface-highlight);
   --lui-shadow-elevated:
-    0 2px 5px rgba(16, 16, 20, 0.05),
-    0 12px 32px rgba(16, 16, 20, 0.08),
+    0 2px 6px rgba(16, 16, 20, 0.04),
+    0 14px 36px rgba(16, 16, 20, 0.075),
+    0 24px 56px rgba(16, 16, 20, 0.04),
     inset 0 1px 0 var(--lui-surface-highlight);
   --lui-shadow-popover:
-    0 4px 12px rgba(16, 16, 20, 0.07),
-    0 18px 42px rgba(16, 16, 20, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --lui-shadow-dialog:
-    0 8px 20px rgba(16, 16, 20, 0.08),
-    0 28px 64px rgba(16, 16, 20, 0.16),
+    0 4px 14px rgba(16, 16, 20, 0.06),
+    0 20px 48px rgba(16, 16, 20, 0.11),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --lui-shadow-inset: inset 0 1px 2px rgba(16, 16, 20, 0.05);
+  --lui-shadow-dialog:
+    0 8px 24px rgba(16, 16, 20, 0.07),
+    0 32px 72px rgba(16, 16, 20, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --lui-shadow-inset: inset 0 1px 2px rgba(16, 16, 20, 0.045);
   --lui-shadow-tab-pill:
-    0 1px 2px rgba(16, 16, 20, 0.07),
-    0 2px 6px rgba(16, 16, 20, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 1px 2px rgba(16, 16, 20, 0.06),
+    0 3px 8px rgba(16, 16, 20, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --lui-tab-pill-bg: #ffffff;
 
   /* Shimmer */
@@ -121,11 +143,17 @@
   --lui-shimmer-dark-base: rgba(20, 20, 23, 0.42);
   --lui-shimmer-dark-peak: rgba(20, 20, 23, 0.96);
 
-  /* Radii & Motion */
-  --lui-radius-sm: 0.4375rem;
-  --lui-radius-md: 0.625rem;
-  --lui-radius-lg: 0.875rem;
-  --lui-radius-xl: 1.125rem;
+  /* Concentric Radii & Motion */
+  --lui-radius-pill: 9999px;
+  --lui-radius-item: 12px;
+  --lui-radius-menu: 20px;
+  --lui-radius-field: 22px;
+  --lui-radius-card: 24px;
+  --lui-radius-dialog: 28px;
+  --lui-radius-sm: 12px;
+  --lui-radius-md: 16px;
+  --lui-radius-lg: 22px;
+  --lui-radius-xl: 24px;
   --lui-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
   --lui-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --lui-duration-fast: 140ms;
@@ -207,6 +235,22 @@
     0 1px 2px rgba(0, 0, 0, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
+  --lui-glass-bg: rgba(32, 32, 40, 0.86);
+  --lui-glass-bg-blur: rgba(36, 36, 46, 0.52);
+  --lui-glass-bg-hover: rgba(54, 54, 68, 0.66);
+  --lui-glass-fg: #f8f8fa;
+  --lui-glass-border: rgba(255, 255, 255, 0.22);
+  --lui-glass-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.36),
+    0 10px 28px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --lui-glass-shadow-hover:
+    0 3px 8px rgba(0, 0, 0, 0.44),
+    0 12px 32px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+
   --lui-destructive: #ef4444;
   --lui-destructive-top: #f25555;
   --lui-destructive-bottom: #d62f2f;
@@ -236,21 +280,22 @@
 
   --lui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.36);
   --lui-shadow-card:
-    0 1px 2px rgba(0, 0, 0, 0.38),
-    0 4px 12px rgba(0, 0, 0, 0.26),
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    0 18px 44px rgba(0, 0, 0, 0.16),
     inset 0 1px 0 var(--lui-surface-highlight);
   --lui-shadow-elevated:
-    0 2px 6px rgba(0, 0, 0, 0.45),
-    0 14px 36px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --lui-shadow-popover:
-    0 6px 16px rgba(0, 0, 0, 0.5),
-    0 20px 48px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --lui-shadow-dialog:
-    0 10px 26px rgba(0, 0, 0, 0.54),
-    0 32px 72px rgba(0, 0, 0, 0.64),
+    0 2px 6px rgba(0, 0, 0, 0.42),
+    0 16px 42px rgba(0, 0, 0, 0.44),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --lui-shadow-popover:
+    0 6px 18px rgba(0, 0, 0, 0.48),
+    0 22px 52px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --lui-shadow-dialog:
+    0 10px 28px rgba(0, 0, 0, 0.52),
+    0 36px 80px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --lui-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.34);
   --lui-shadow-tab-pill:
     0 1px 2px rgba(0, 0, 0, 0.48),
@@ -599,6 +644,30 @@
   transform: translateY(0.5px) scale(0.985);
 }
 
+.lui-btn-glass {
+  color: var(--lui-glass-fg);
+  background-color: var(--lui-glass-bg);
+  border: 1px solid var(--lui-glass-border);
+  box-shadow: var(--lui-glass-shadow);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .lui-btn-glass {
+    background-color: var(--lui-glass-bg-blur);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+}
+
+.lui-btn-glass:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--lui-glass-bg-hover);
+  box-shadow: var(--lui-glass-shadow-hover);
+}
+
+.lui-btn-glass:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
 /* Shimmer text inside loading buttons */
 .lui-shimmer-text {
   background-size: 220% 100%;
@@ -793,7 +862,8 @@
   .lui-btn-secondary:active,
   .lui-btn-clean:active,
   .lui-btn-ghost:active,
-  .lui-btn-destructive:active {
+  .lui-btn-destructive:active,
+  .lui-btn-glass:active {
     transform: none;
   }
 }

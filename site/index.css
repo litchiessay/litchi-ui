@@ -50,6 +50,25 @@ kbd {
   background-size: 18px 18px;
 }
 
+.site-glass-stage {
+  background-color: #ebeef5;
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(125, 185, 255, 0.56) 0%, rgba(125, 185, 255, 0) 56%),
+    radial-gradient(circle at 86% 20%, rgba(253, 186, 116, 0.52) 0%, rgba(253, 186, 116, 0) 54%),
+    radial-gradient(circle at 52% 94%, rgba(196, 181, 253, 0.46) 0%, rgba(196, 181, 253, 0) 58%),
+    linear-gradient(135deg, #eef2fa 0%, #f6efe9 52%, #eceff8 100%);
+}
+
+.dark .site-glass-stage,
+[data-theme="dark"] .site-glass-stage {
+  background-color: #16131c;
+  background-image:
+    radial-gradient(circle at 16% 26%, rgba(217, 119, 6, 0.44) 0%, rgba(217, 119, 6, 0) 54%),
+    radial-gradient(circle at 84% 22%, rgba(99, 102, 241, 0.44) 0%, rgba(99, 102, 241, 0) 56%),
+    radial-gradient(circle at 52% 96%, rgba(236, 72, 153, 0.28) 0%, rgba(236, 72, 153, 0) 58%),
+    linear-gradient(135deg, #1b1514 0%, #16141f 52%, #1a1522 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

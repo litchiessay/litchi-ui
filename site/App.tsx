@@ -5,6 +5,7 @@ import {
   Copy,
   Menu,
   Moon,
+  Search,
   Sparkles,
   Sun,
   Zap,
@@ -56,14 +57,19 @@ const HERO_INSTALL_CMD =
   "npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json"
 
 const USAGE_SNIPPETS = {
-  button: `import { Sparkles } from "lucide-react"
+  button: `import { Search, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Example() {
   return (
-    <Button variant="primary" icon={<Sparkles />} loading={false}>
-      Publish Release
-    </Button>
+    <div className="flex items-center gap-3">
+      <Button variant="primary" icon={<Sparkles />} loading={false}>
+        Publish Release
+      </Button>
+      <Button variant="glass" icon={<Search />}>
+        搜索
+      </Button>
+    </div>
   )
 }`,
   card: `import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
@@ -192,6 +198,7 @@ export function App() {
   const [brand, setBrand] = React.useState<BrandPreset>("neutral")
   const [heroState, setHeroState] = React.useState<"idle" | "running" | "ready">("idle")
   const [heroTab, setHeroTab] = React.useState("tactile")
+  const [heroGlassOpen, setHeroGlassOpen] = React.useState(false)
   const [cliCopied, setCliCopied] = React.useState(false)
   const heroTimerRef = React.useRef<number | null>(null)
 
@@ -259,9 +266,9 @@ export function App() {
           <div className="flex items-center gap-3">
             <a
               href="#top"
-              className="lui-focus-ring flex items-center gap-2.5 rounded-[var(--lui-radius-sm)] pr-1"
+              className="lui-focus-ring flex items-center gap-2.5 rounded-[var(--lui-radius-pill)] pr-1.5"
             >
-              <span className="lui-btn-primary inline-flex size-7.5 items-center justify-center rounded-[8px]">
+              <span className="lui-btn-primary inline-flex size-8 items-center justify-center rounded-[var(--lui-radius-pill)]">
                 <span className="size-2.5 rounded-full border-[1.75px] border-current" />
               </span>
               <span className="text-[15px] font-semibold tracking-[-0.02em]">
@@ -281,7 +288,7 @@ export function App() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="lui-focus-ring rounded-[var(--lui-radius-sm)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--lui-fg-muted)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
+                className="lui-focus-ring rounded-[var(--lui-radius-pill)] px-3 py-1.5 text-[13px] font-medium text-[var(--lui-fg-muted)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
               >
                 {item.label}
               </a>
@@ -293,14 +300,14 @@ export function App() {
             <div
               role="group"
               aria-label="Brand preset"
-              className="inline-flex items-center rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] p-0.5"
+              className="inline-flex items-center rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] p-0.5"
             >
               <button
                 type="button"
                 data-testid="brand-neutral-btn"
                 onClick={() => setBrand("neutral")}
                 className={cn(
-                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[calc(var(--lui-radius-md)-3px)] px-2.5 text-[12px] font-medium transition-all duration-150",
+                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
                   brand === "neutral"
                     ? "bg-[var(--lui-surface-elevated)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-xs)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
@@ -314,7 +321,7 @@ export function App() {
                 data-testid="brand-litchi-btn"
                 onClick={() => setBrand("litchi-blue")}
                 className={cn(
-                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[calc(var(--lui-radius-md)-3px)] px-2.5 text-[12px] font-medium transition-all duration-150",
+                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
                   brand === "litchi-blue"
                     ? "bg-[var(--lui-surface-elevated)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-xs)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
@@ -362,7 +369,7 @@ export function App() {
                     <SheetClose key={item.id} asChild>
                       <a
                         href={`#${item.id}`}
-                        className="flex items-center justify-between rounded-[var(--lui-radius-md)] px-3 py-2.5 text-[14px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
+                        className="flex items-center justify-between rounded-[var(--lui-radius-pill)] px-4 py-2.5 text-[14px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
                       >
                         <span>{item.label}</span>
                         <span className="font-mono text-[11.5px] text-[var(--lui-fg-subtle)]">
@@ -404,7 +411,7 @@ export function App() {
           </div>
 
           {/* Interactive Hero Micro-Interaction Strip */}
-          <div className="rounded-[var(--lui-radius-xl)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-4 sm:p-5 [box-shadow:var(--lui-shadow-elevated)]">
+          <div className="rounded-[var(--lui-radius-card)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-5 sm:p-6 [box-shadow:var(--lui-shadow-elevated)]">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-3">
                 <Button
@@ -440,7 +447,7 @@ export function App() {
                 </Tabs>
               </div>
 
-              <div className="flex min-w-0 items-center gap-2 rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] py-1.5 pr-1.5 pl-3 lg:max-w-[440px]">
+              <div className="flex min-w-0 items-center gap-2 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] py-1.5 pr-1.5 pl-4 lg:max-w-[440px]">
                 <code className="truncate font-mono text-[12px] text-[var(--lui-fg-secondary)]">
                   {HERO_INSTALL_CMD}
                 </code>
@@ -455,7 +462,7 @@ export function App() {
                       <Copy />
                     )
                   }
-                  className="h-7 min-h-7 shrink-0 px-2.5 text-[12px]"
+                  className="h-7 min-h-7 shrink-0 px-3 text-[12px]"
                   data-testid="hero-copy-btn"
                 >
                   {cliCopied ? "Copied" : "Copy"}
@@ -463,7 +470,33 @@ export function App() {
               </div>
             </div>
 
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--lui-border-subtle)] pt-3 text-[12.5px] text-[var(--lui-fg-muted)]">
+            {/* Frosted Glass Capsule Spotlight */}
+            <div className="site-glass-stage mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--lui-radius-menu)] border border-[var(--lui-border)] px-4 py-3.5 sm:px-5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button
+                  variant="glass"
+                  size="sm"
+                  icon={<Search />}
+                  onClick={() => setHeroGlassOpen((prev) => !prev)}
+                  data-testid="hero-glass-btn"
+                >
+                  {heroGlassOpen ? "搜索组件 · ⌘K" : "搜索"}
+                </Button>
+                <Button
+                  variant="glass"
+                  size="sm"
+                  icon={<Sparkles />}
+                  onClick={() => setHeroTab((prev) => (prev === "tactile" ? "clean" : "tactile"))}
+                >
+                  Glass Highlight
+                </Button>
+              </div>
+              <span className="text-[12px] font-medium text-[var(--lui-fg-secondary)]">
+                Apple iOS concentric radii · Translucent glass capsule with 14px blur &amp; rgba fallback
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--lui-border-subtle)] pt-3.5 text-[12.5px] text-[var(--lui-fg-muted)]">
               <span>
                 {heroTab === "tactile" &&
                   "Micro-gradient primary surfaces, 1px hairline borders, and subtle top inner highlights."}
@@ -486,7 +519,7 @@ export function App() {
             id="button"
             index="01"
             title="Button"
-            description="Five tactile variants with micro-gradient highlight, shimmer loading state, and WAAPI width morphing when labels or icons change."
+            description="Six full-pill capsule variants—including translucent glass highlight—with micro-gradient depth, shimmer loading, and WAAPI width morphing."
             registryItem="button"
             usageCode={USAGE_SNIPPETS.button}
           >

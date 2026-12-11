@@ -66,7 +66,7 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "lui-dialog-content fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto",
-          "rounded-[var(--lui-radius-xl)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-6 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
+          "rounded-[var(--lui-radius-dialog)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-6 sm:p-7 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           className
         )}
         {...props}
@@ -77,7 +77,7 @@ function DialogContent({
             data-slot="dialog-close"
             aria-label="Close dialog"
             className={cn(
-              "lui-focus-ring absolute top-4 right-4 inline-flex size-8 max-md:size-9 cursor-pointer items-center justify-center rounded-[var(--lui-radius-sm)]",
+              "lui-focus-ring absolute top-4 right-4 sm:top-5 sm:right-5 inline-flex size-8 max-md:size-9 cursor-pointer items-center justify-center rounded-[var(--lui-radius-pill)]",
               "text-[var(--lui-fg-muted)] transition-colors duration-150",
               "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
             )}

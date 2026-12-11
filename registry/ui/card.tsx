@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const cardVariants = cva(
-  "flex flex-col gap-5 rounded-[var(--lui-radius-lg)] bg-[var(--lui-surface)] text-[var(--lui-fg)] transition-[border-color,box-shadow] duration-200",
+  "flex flex-col gap-5 rounded-[var(--lui-radius-card)] bg-[var(--lui-surface)] text-[var(--lui-fg)] transition-[border-color,box-shadow] duration-200",
   {
     variants: {
       variant: {
@@ -31,7 +31,7 @@ function Card({ className, variant = "default", ref, ...props }: CardProps) {
       ref={ref}
       data-slot="card"
       data-variant={variant}
-      className={cn(cardVariants({ variant }), "py-5", className)}
+      className={cn(cardVariants({ variant }), "py-5.5", className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function CardHeader({
       ref={ref}
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-5 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-4",
+        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-4",
         className
       )}
       {...props}
@@ -115,7 +115,7 @@ function CardContent({
     <div
       ref={ref}
       data-slot="card-content"
-      className={cn("px-5", className)}
+      className={cn("px-6", className)}
       {...props}
     />
   )
@@ -131,7 +131,7 @@ function CardFooter({
       ref={ref}
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 px-5 [.border-t]:pt-4",
+        "flex items-center gap-2 px-6 [.border-t]:pt-4",
         className
       )}
       {...props}

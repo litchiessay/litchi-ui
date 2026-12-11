@@ -7,7 +7,7 @@
       "name": "litchi-theme",
       "type": "registry:item",
       "title": "Litchi UI Theme Tokens",
-      "description": "affectUI-inspired light/dark CSS tokens, overridable brand variables, tactile surface utilities, and WeChat WebView-safe keyframes.",
+      "description": "affectUI-inspired light/dark CSS tokens, concentric large radii, overridable brand variables, tactile & glass capsule surfaces, and WeChat WebView-safe keyframes.",
       "files": [
         {
           "path": "registry/theme/litchi-theme.css",
@@ -58,7 +58,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Tactile affectUI-inspired button with micro-gradient highlight, loading shimmer sweep, and WAAPI width morphing on content transitions.",
+      "description": "Full-pill tactile button with six variants (including translucent glass), micro-gradient highlight, loading shimmer sweep, and WAAPI width morphing.",
       "dependencies": ["class-variance-authority", "radix-ui"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",

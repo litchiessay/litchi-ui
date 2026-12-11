@@ -110,7 +110,7 @@ function CodeBlock({
       ref={ref}
       data-slot="code-block"
       className={cn(
-        "overflow-hidden rounded-[var(--lui-radius-lg)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] text-[var(--lui-code-fg)] [box-shadow:var(--lui-shadow-card)]",
+        "overflow-hidden rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] text-[var(--lui-code-fg)] [box-shadow:var(--lui-shadow-card)]",
         className
       )}
       {...props}
@@ -118,7 +118,7 @@ function CodeBlock({
       {showHeader ? (
         <div
           data-slot="code-block-header"
-          className="flex items-center justify-between gap-3 border-b border-[var(--lui-border)] bg-[var(--lui-code-header)] px-3.5 py-2"
+          className="flex items-center justify-between gap-3 border-b border-[var(--lui-border)] bg-[var(--lui-code-header)] px-4 py-2.5"
         >
           <div className="flex min-w-0 items-center gap-2">
             <Terminal className="size-3.5 shrink-0 text-[var(--lui-fg-muted)]" />
@@ -146,7 +146,7 @@ function CodeBlock({
                   <Copy />
                 )
               }
-              className="h-7 min-h-7 px-2.5 text-[12px]"
+              className="h-7 min-h-7 px-3 text-[12px]"
             >
               {copied ? "Copied" : "Copy"}
             </Button>
@@ -197,11 +197,11 @@ function CodeBlock({
       </div>
 
       {isCollapsible ? (
-        <div className="flex items-center justify-center border-t border-[var(--lui-border)] bg-[var(--lui-code-header)] px-3 py-1.5">
+        <div className="flex items-center justify-center border-t border-[var(--lui-border)] bg-[var(--lui-code-header)] px-3 py-2">
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="lui-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-sm)] px-2.5 py-1 text-[12px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
+            className="lui-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3.5 py-1 text-[12px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
           >
             {expanded ? (
               <>

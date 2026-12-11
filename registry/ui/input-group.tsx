@@ -15,10 +15,11 @@ function InputGroup({
       role="group"
       data-slot="input-group"
       className={cn(
-        "lui-field-surface relative flex min-h-9.5 max-md:min-h-11 w-full items-center rounded-[var(--lui-radius-md)]",
+        "lui-field-surface relative flex min-h-9.5 max-md:min-h-11 w-full items-center rounded-[var(--lui-radius-pill)]",
         "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
         "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",
         "has-[textarea]:items-stretch",
+        "has-[textarea]:rounded-[var(--lui-radius-field)] has-[>[data-align=block-start]]:rounded-[var(--lui-radius-field)] has-[>[data-align=block-end]]:rounded-[var(--lui-radius-field)]",
         "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55",
         className
       )}
@@ -32,12 +33,12 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first pl-3 pr-1",
-        "inline-end": "order-last pl-1 pr-2",
+        "inline-start": "order-first pl-4 pr-1.5",
+        "inline-end": "order-last pl-1.5 pr-2.5",
         "block-start":
-          "order-first w-full justify-between border-b border-[var(--lui-border)] px-3 py-2",
+          "order-first w-full justify-between border-b border-[var(--lui-border)] px-4 py-2.5",
         "block-end":
-          "order-last w-full justify-between border-t border-[var(--lui-border)] px-3 py-2",
+          "order-last w-full justify-between border-t border-[var(--lui-border)] px-3.5 py-2.5",
       },
     },
     defaultVariants: {
@@ -98,7 +99,7 @@ function InputGroupInput({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-input-responsive h-9.5 max-md:min-h-11 w-full min-w-0 flex-1 bg-transparent px-3 py-1.5 text-sm text-[var(--lui-fg)] outline-none",
+        "lui-input-responsive h-9.5 max-md:min-h-11 w-full min-w-0 flex-1 bg-transparent px-3.5 first:pl-4 last:pr-4 py-1.5 text-sm text-[var(--lui-fg)] outline-none",
         "placeholder:text-[var(--lui-fg-subtle)] disabled:cursor-not-allowed",
         className
       )}
@@ -140,7 +141,7 @@ function InputGroupTextarea({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-input-responsive min-h-20 w-full flex-1 resize-none bg-transparent px-3 py-2.5 text-sm leading-relaxed text-[var(--lui-fg)] outline-none",
+        "lui-input-responsive min-h-20 w-full flex-1 resize-none bg-transparent px-4 py-3 text-sm leading-relaxed text-[var(--lui-fg)] outline-none",
         "placeholder:text-[var(--lui-fg-subtle)] disabled:cursor-not-allowed",
         className
       )}
@@ -177,7 +178,7 @@ function InputGroupKbd({
       ref={ref}
       data-slot="input-group-kbd"
       className={cn(
-        "inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[5px] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] px-1.5 font-mono text-[11px] font-medium text-[var(--lui-fg-muted)]",
+        "inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[var(--lui-radius-pill)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] px-2 font-mono text-[11px] font-medium text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}
@@ -197,7 +198,7 @@ function InputGroupButton({
       type={type}
       data-slot="input-group-button"
       className={cn(
-        "lui-focus-ring inline-flex h-7 max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-sm)] px-2.5 text-[12.5px] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
+        "lui-focus-ring inline-flex h-7 max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-pill)] px-3 text-[12.5px] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
         "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]",
         "disabled:pointer-events-none disabled:opacity-50",
         className

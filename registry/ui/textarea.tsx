@@ -40,7 +40,7 @@ function Textarea({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-field-surface lui-input-responsive flex min-h-22 w-full rounded-[var(--lui-radius-md)] px-3 py-2.5 text-sm leading-relaxed",
+        "lui-field-surface lui-input-responsive flex min-h-22 w-full rounded-[var(--lui-radius-field)] px-4 py-3 text-sm leading-relaxed",
         "placeholder:text-[var(--lui-fg-subtle)]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className

@@ -63,7 +63,7 @@ export function ShowcaseSection({
 
       <div
         className={cn(
-          "site-stage-grid rounded-[var(--lui-radius-xl)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-5 sm:p-7 [box-shadow:var(--lui-shadow-card)]",
+          "site-stage-grid rounded-[var(--lui-radius-card)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-5 sm:p-7 [box-shadow:var(--lui-shadow-card)]",
           stageClassName
         )}
       >

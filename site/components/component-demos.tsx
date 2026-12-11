@@ -98,6 +98,7 @@ import {
 export function ButtonDemo() {
   const [phase, setPhase] = React.useState<"idle" | "loading" | "done">("idle")
   const [alwaysLoading, setAlwaysLoading] = React.useState(false)
+  const [glassFocused, setGlassFocused] = React.useState(false)
   const timerRef = React.useRef<number | null>(null)
 
   React.useEffect(() => {
@@ -121,7 +122,7 @@ export function ButtonDemo() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2.5">
         <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
-          Variants
+          Capsule Variants
         </span>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary" icon={<Sparkles />}>
@@ -132,8 +133,43 @@ export function ButtonDemo() {
           </Button>
           <Button variant="clean">Clean Chip</Button>
           <Button variant="ghost">Ghost</Button>
+          <Button variant="glass" icon={<Search />}>
+            Glass
+          </Button>
           <Button variant="destructive" icon={<Trash2 />}>
             Delete
+          </Button>
+        </div>
+      </div>
+
+      {/* Glass Translucent Capsule Ambient Backdrop Showcase */}
+      <div className="site-glass-stage flex flex-col gap-3.5 rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-secondary)] uppercase">
+            Glass Translucent Capsule (iOS Search Pill)
+          </span>
+          <span className="font-mono text-[11.5px] text-[var(--lui-fg-secondary)]">
+            variant=&quot;glass&quot; · blur(14px) + 1px inner highlight
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant="glass"
+            size="sm"
+            icon={<Search />}
+            onClick={() => setGlassFocused((prev) => !prev)}
+            data-testid="button-glass-search"
+          >
+            {glassFocused ? "正在搜索组件..." : "搜索"}
+          </Button>
+          <Button variant="glass" size="md" icon={<Sparkles />}>
+            Ask Litchi AI
+          </Button>
+          <Button variant="glass" size="lg" iconRight={<ArrowRight />}>
+            Quick Launch
+          </Button>
+          <Button variant="glass" size="icon" aria-label="Quick search">
+            <Search />
           </Button>
         </div>
       </div>
@@ -334,7 +370,7 @@ export function BadgeDemo() {
 
       <div className="h-px bg-[var(--lui-border)]" />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--lui-radius-menu)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="text-[13px] font-medium text-[var(--lui-fg-secondary)]">
             Live Agent Status:
@@ -381,7 +417,7 @@ export function InputsDemo() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="demo-search-group"
@@ -452,9 +488,9 @@ export function InputsDemo() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="demo-ime-textarea"
               className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
@@ -499,7 +535,7 @@ export function InputsDemo() {
           >
             Recent IME-safe submissions
           </label>
-          <div className="flex flex-col gap-1.5 rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] p-3">
+          <div className="flex flex-col gap-1.5 rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-3">
             {submittedItems.map((item, idx) => (
               <div
                 key={`${idx}-${item}`}
@@ -531,7 +567,7 @@ export function InputsDemo() {
 export function TabsDemo() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
           Pill Gliding Indicator
         </span>
@@ -565,7 +601,7 @@ export function TabsDemo() {
         </Tabs>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
           Underline Gliding Indicator
         </span>
@@ -623,7 +659,7 @@ export function DialogDemo() {
           Current workspace slug
         </span>
         <div className="flex items-center gap-2">
-          <code className="rounded-[var(--lui-radius-sm)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] px-2.5 py-1 text-[13px] font-medium text-[var(--lui-fg)]">
+          <code className="rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] px-3.5 py-1 text-[13px] font-medium text-[var(--lui-fg)]">
             {workspaceName}
           </code>
           <Badge variant="success" dot>
@@ -704,15 +740,15 @@ export function SheetDemo() {
             </SheetDescription>
           </SheetHeader>
           <div className="flex flex-col gap-3 py-2 text-[13.5px]">
-            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Color space</span>
               <span className="font-mono text-[12.5px]">hex + rgba</span>
             </div>
-            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Easing curve</span>
               <span className="font-mono text-[12.5px]">0.25, 1, 0.5, 1</span>
             </div>
-            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Reduced motion</span>
               <Badge variant="success">Supported</Badge>
             </div>

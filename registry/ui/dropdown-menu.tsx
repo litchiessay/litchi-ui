@@ -42,8 +42,8 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          "lui-popover-content z-50 min-w-48 overflow-x-hidden overflow-y-auto rounded-[var(--lui-radius-lg)]",
-          "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-1.5 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
+          "lui-popover-content z-50 min-w-48 overflow-x-hidden overflow-y-auto rounded-[var(--lui-radius-menu)]",
+          "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
           "max-h-[var(--radix-dropdown-menu-content-available-height)]",
           className
         )}
@@ -81,7 +81,7 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-sm)] px-2.5 py-1.5 max-md:min-h-10 text-[13.5px] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 text-[13.5px] outline-none select-none transition-colors duration-100",
         "text-[var(--lui-fg)] focus:bg-[var(--lui-surface-hover)]",
         "data-[variant=destructive]:text-[var(--lui-destructive)] data-[variant=destructive]:focus:bg-[var(--lui-destructive-soft)] data-[variant=destructive]:focus:text-[var(--lui-destructive)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
@@ -107,13 +107,13 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       checked={checked}
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-sm)] py-1.5 pr-2.5 pl-8 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
         "focus:bg-[var(--lui-surface-hover)] data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2.5 flex size-3.5 items-center justify-center">
+      <span className="pointer-events-none absolute left-3 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
           <Check className="size-3.5 text-[var(--lui-accent)]" />
         </DropdownMenuPrimitive.ItemIndicator>
@@ -145,13 +145,13 @@ function DropdownMenuRadioItem({
       ref={ref}
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-sm)] py-1.5 pr-2.5 pl-8 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
         "focus:bg-[var(--lui-surface-hover)] data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2.5 flex size-3.5 items-center justify-center">
+      <span className="pointer-events-none absolute left-3 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
           <Circle className="size-2 fill-current text-[var(--lui-accent)]" />
         </DropdownMenuPrimitive.ItemIndicator>
@@ -175,7 +175,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-2.5 py-1.5 text-[11.5px] font-medium tracking-[0.02em] text-[var(--lui-fg-muted)] uppercase data-[inset]:pl-8",
+        "px-3 py-1.5 text-[11.5px] font-medium tracking-[0.02em] text-[var(--lui-fg-muted)] uppercase data-[inset]:pl-8",
         className
       )}
       {...props}
@@ -192,7 +192,7 @@ function DropdownMenuSeparator({
     <DropdownMenuPrimitive.Separator
       ref={ref}
       data-slot="dropdown-menu-separator"
-      className={cn("-mx-1.5 my-1.5 h-px bg-[var(--lui-border)]", className)}
+      className={cn("-mx-2 my-1.5 h-px bg-[var(--lui-border)]", className)}
       {...props}
     />
   )
@@ -237,7 +237,7 @@ function DropdownMenuSubTrigger({
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-sm)] px-2.5 py-1.5 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none",
+        "flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none",
         "focus:bg-[var(--lui-surface-hover)] data-[state=open]:bg-[var(--lui-surface-hover)] data-[inset]:pl-8",
         "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className
@@ -260,8 +260,8 @@ function DropdownMenuSubContent({
       ref={ref}
       data-slot="dropdown-menu-sub-content"
       className={cn(
-        "lui-popover-content z-50 min-w-40 overflow-hidden rounded-[var(--lui-radius-lg)]",
-        "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-1.5 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
+        "lui-popover-content z-50 min-w-40 overflow-hidden rounded-[var(--lui-radius-menu)]",
+        "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
         className
       )}
       {...props}
