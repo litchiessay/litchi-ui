@@ -127,7 +127,7 @@ export function ChatComposer({
     <div
       data-slot="chat-composer"
       data-streaming={streaming || undefined}
-      className={cn("lui-composer flex w-full min-w-0 flex-col gap-1.5 rounded-[var(--lui-radius-composer)] p-2.5", className)}
+      className={cn("lui-composer flex w-full min-w-0 flex-col gap-1.5 rounded-[var(--lui-radius-composer)] p-3", className)}
     >
       {attachments ? <div data-slot="composer-attachments" className="min-w-0 px-1 pt-1">{attachments}</div> : null}
       <textarea
@@ -144,7 +144,7 @@ export function ChatComposer({
         onCompositionStart={handleCompositionStart}
         onCompositionEnd={handleCompositionEnd}
         onKeyDown={handleKeyDown}
-        className="lui-input-responsive box-border min-h-11 max-h-[200px] w-full min-w-0 resize-none overflow-y-auto bg-transparent px-2.5 py-2 text-[15px] leading-relaxed text-[var(--lui-fg)] placeholder:text-[var(--lui-fg-secondary)] outline-none disabled:cursor-not-allowed disabled:opacity-55"
+        className="lui-input-responsive box-border min-h-11 max-h-[200px] w-full min-w-0 resize-none overflow-y-auto bg-transparent px-2 py-2 text-[14.5px] leading-relaxed tracking-[-0.01em] text-[var(--lui-fg)] placeholder:text-[var(--lui-fg-muted)] outline-none disabled:cursor-not-allowed disabled:opacity-55"
       />
       <div data-slot="composer-toolbar" className="flex min-w-0 items-end justify-between gap-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{toolbarStart}</div>
@@ -152,7 +152,7 @@ export function ChatComposer({
           {toolbarEnd}
           <Button
             size="icon"
-            className="lui-ai-action"
+            className={streaming ? "[&_svg]:size-3" : undefined}
             aria-label={actionLabel}
             title={actionLabel}
             disabled={streaming ? disabled || !onStop : !canSend}

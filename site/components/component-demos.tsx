@@ -30,7 +30,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -142,16 +141,7 @@ export function ButtonDemo() {
         </div>
       </div>
 
-      {/* Glass Translucent Capsule Ambient Backdrop Showcase */}
-      <div className="site-glass-stage flex flex-col gap-3.5 rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-secondary)] uppercase">
-            Glass Translucent Capsule (iOS Search Pill)
-          </span>
-          <span className="font-mono text-[11.5px] text-[var(--lui-fg-secondary)]">
-            variant=&quot;glass&quot; · blur(14px) + 1px inner highlight
-          </span>
-        </div>
+      <div className="site-glass-stage flex flex-col gap-3.5 rounded-[var(--lui-radius-field)] p-4 sm:px-5">
         <div className="flex flex-wrap items-center gap-3">
           <Button
             variant="glass"
@@ -174,9 +164,7 @@ export function ButtonDemo() {
         </div>
       </div>
 
-      <div className="h-px bg-[var(--lui-border)]" />
-
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2.5">
           <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
             Sizes &amp; Icon Controls
@@ -240,105 +228,35 @@ export function ButtonDemo() {
 /* --------------------------------------------------------------------------
  * 02. Card Demo
  * ------------------------------------------------------------------------ */
+const CARD_SURFACES = [
+  { variant: "default", title: "Default", description: "Paper surface for everyday content." },
+  { variant: "elevated", title: "Elevated", description: "A floating surface for focused actions." },
+  { variant: "clean", title: "Clean", description: "A flat surface for quiet grouping." },
+] as const
+
 export function CardDemo() {
   const [selectedTier, setSelectedTier] = React.useState<"default" | "elevated" | "clean">("elevated")
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card variant="default">
-        <CardHeader>
-          <CardTitle>Default Surface</CardTitle>
-          <CardDescription>
-            1px hairline frame with gentle elevation for dashboard modules.
-          </CardDescription>
-          <CardAction>
-            <Badge variant="secondary">default</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-2 text-[13px] text-[var(--lui-fg-secondary)]">
-          <div className="flex items-center justify-between">
-            <span>Latency (p95)</span>
-            <span className="font-mono font-medium text-[var(--lui-fg)]">42 ms</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span>Bundle overhead</span>
-            <span className="font-mono font-medium text-[var(--lui-fg)]">0 KB motion</span>
-          </div>
-        </CardContent>
-        <CardFooter className="border-t border-[var(--lui-border)]">
-          <Button
-            size="sm"
-            variant={selectedTier === "default" ? "primary" : "secondary"}
-            onClick={() => setSelectedTier("default")}
-          >
-            {selectedTier === "default" ? "Selected" : "Inspect"}
-          </Button>
-        </CardFooter>
-      </Card>
-
-      <Card variant="elevated">
-        <CardHeader>
-          <CardTitle>Elevated Surface</CardTitle>
-          <CardDescription>
-            Deeper ambient shadow and luminous top rim for focal cards.
-          </CardDescription>
-          <CardAction>
-            <Badge variant="success" dot pulse>
-              Active
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-2 text-[13px] text-[var(--lui-fg-secondary)]">
-          <div className="flex items-center justify-between">
-            <span>Essays graded</span>
-            <span className="font-mono font-medium text-[var(--lui-fg)]">1,284</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span>H5 WebView ready</span>
-            <span className="font-mono font-medium text-[var(--lui-success)]">Pass</span>
-          </div>
-        </CardContent>
-        <CardFooter className="border-t border-[var(--lui-border)]">
-          <Button
-            size="sm"
-            variant={selectedTier === "elevated" ? "primary" : "secondary"}
-            onClick={() => setSelectedTier("elevated")}
-          >
-            {selectedTier === "elevated" ? "Selected" : "Select"}
-          </Button>
-        </CardFooter>
-      </Card>
-
-      <Card variant="clean">
-        <CardHeader>
-          <CardTitle>Clean Flat</CardTitle>
-          <CardDescription>
-            Zero-shadow minimal container tailored for dense workspaces.
-          </CardDescription>
-          <CardAction>
-            <Badge variant="outline">clean</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-2 text-[13px] text-[var(--lui-fg-secondary)]">
-          <div className="flex items-center justify-between">
-            <span>Theme tokens</span>
-            <span className="font-mono font-medium text-[var(--lui-fg)]">hex / rgba</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span>Brand override</span>
-            <span className="font-mono font-medium text-[var(--lui-fg)]">4 CSS vars</span>
-          </div>
-        </CardContent>
-        <CardFooter className="border-t border-[var(--lui-border)]">
-          <Button
-            size="sm"
-            variant={selectedTier === "clean" ? "primary" : "secondary"}
-            onClick={() => setSelectedTier("clean")}
-          >
-            {selectedTier === "clean" ? "Selected" : "Inspect"}
-          </Button>
-        </CardFooter>
-      </Card>
+    <div className="grid gap-4 sm:grid-cols-3">
+      {CARD_SURFACES.map(({ variant, title, description }) => (
+        <Card key={variant} variant={variant}>
+          <CardHeader>
+            <CardTitle>{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </CardHeader>
+          <CardFooter className="mt-auto">
+            <Button
+              size="sm"
+              variant={selectedTier === variant ? "primary" : "secondary"}
+              aria-pressed={selectedTier === variant}
+              onClick={() => setSelectedTier(variant)}
+            >
+              {selectedTier === variant ? "Selected" : "Select"}
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
     </div>
   )
 }
@@ -971,7 +889,7 @@ export function TooltipDemo() {
           </span>
         </TooltipTrigger>
         <TooltipContent side="top">
-          Standard hex/rgba tokens · no oklch() · no @layer lock-in
+          Standard hex and rgba color tokens
         </TooltipContent>
       </Tooltip>
     </div>

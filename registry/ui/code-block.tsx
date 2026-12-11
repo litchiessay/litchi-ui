@@ -161,7 +161,7 @@ function CodeBlock({
       ref={ref}
       data-slot="code-block"
       className={cn(
-        "overflow-hidden rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] text-[var(--lui-code-fg)] [box-shadow:var(--lui-shadow-card)]",
+        "overflow-hidden rounded-[var(--lui-radius-field)] bg-[var(--lui-code-bg)] text-[var(--lui-code-fg)] [box-shadow:var(--lui-shadow-card)]",
         className
       )}
       {...props}
@@ -169,7 +169,7 @@ function CodeBlock({
       {showHeader ? (
         <div
           data-slot="code-block-header"
-          className="flex items-center justify-between gap-3 border-b border-[var(--lui-border)] bg-[var(--lui-code-header)] px-4 py-2.5"
+          className="flex items-center justify-between gap-3 border-b border-[var(--lui-border-subtle)] px-4 py-2.5"
         >
           <div className="flex min-w-0 items-center gap-2">
             <Terminal className="size-3.5 shrink-0 text-[var(--lui-fg-muted)]" />

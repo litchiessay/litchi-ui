@@ -179,7 +179,7 @@ function TabsList({
             className={cn(
               "pointer-events-none absolute left-0",
               resolvedVariant === "pill" &&
-                "top-1 bottom-1 z-0 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-tab-pill-bg)] [box-shadow:var(--lui-shadow-tab-pill)]",
+                "top-1 bottom-1 z-0 rounded-[var(--lui-radius-pill)] bg-[var(--lui-tab-pill-bg)] [box-shadow:var(--lui-shadow-tab-pill)]",
               resolvedVariant === "underline" &&
                 "-bottom-[1px] z-10 h-[2px] rounded-full bg-[var(--lui-accent)]"
             )}

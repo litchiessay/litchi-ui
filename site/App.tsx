@@ -8,10 +8,8 @@ import {
   Search,
   Sparkles,
   Sun,
-  Zap,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -129,7 +127,7 @@ export function Example() {
     <Card variant="elevated">
       <CardHeader>
         <CardTitle>Elevated Surface</CardTitle>
-        <CardDescription>Layered shadow + 1px hairline border.</CardDescription>
+        <CardDescription>A floating surface for a focused action.</CardDescription>
       </CardHeader>
       <CardContent>Ready for React 19 & Tailwind v4.</CardContent>
     </Card>
@@ -311,7 +309,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-[var(--lui-bg)] text-[var(--lui-fg)]">
       <header className="sticky top-0 z-40 border-b border-[var(--lui-border)] bg-[var(--lui-bg)]">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 sm:px-6 md:grid-cols-[auto_1fr_auto] md:gap-x-3">
+        <div className="mx-auto grid max-w-[928px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 sm:px-6 md:grid-cols-[auto_1fr_auto] md:gap-x-3">
           <div className="flex min-w-0 items-center gap-3 py-2.5 md:h-15">
             <a
               href="#top"
@@ -324,9 +322,6 @@ export function App() {
                 Litchi UI
               </span>
             </a>
-            <Badge variant="secondary" className="hidden sm:inline-flex">
-              v0.1
-            </Badge>
           </div>
 
           <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 border-t border-[var(--lui-border)] py-0.5 md:order-none md:col-span-1 md:justify-center md:border-0">
@@ -339,7 +334,7 @@ export function App() {
             <div
               role="group"
               aria-label="Brand preset"
-              className="inline-flex items-center rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] p-0.5"
+              className="inline-flex items-center rounded-[var(--lui-radius-pill)] bg-[var(--lui-subtle)] p-0.5"
             >
               <button
                 type="button"
@@ -350,7 +345,7 @@ export function App() {
                 className={cn(
                   "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
                   brand === "neutral"
-                    ? "bg-[var(--lui-surface-elevated)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-xs)]"
+                    ? "bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
                 )}
               >
@@ -366,7 +361,7 @@ export function App() {
                 className={cn(
                   "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
                   brand === "litchi-blue"
-                    ? "bg-[var(--lui-surface-elevated)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-xs)]"
+                    ? "bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
                 )}
               >
@@ -377,7 +372,7 @@ export function App() {
 
             {/* Light / Dark Toggle */}
             <Button
-              variant="secondary"
+              variant="ghost"
               size="icon"
               onClick={() =>
                 setTheme((prev) => (prev === "light" ? "dark" : "light"))
@@ -395,141 +390,61 @@ export function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto flex max-w-6xl flex-col gap-16 px-4 pt-12 pb-24 sm:px-6 sm:pt-16">
-        {/* Hero Section */}
-        <section className="flex flex-col gap-8">
+      <main id="top" className="mx-auto flex max-w-[928px] flex-col gap-14 px-4 pt-12 pb-24 sm:gap-16 sm:px-6 sm:pt-16">
+        <section aria-labelledby="hero-title" className="flex flex-col items-start gap-7">
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" dot pulse>
-                React 19 · Tailwind v4 · Radix UI
-              </Badge>
-              <Badge variant="secondary">shadcn Registry</Badge>
-              <Badge variant="secondary">WeChat WebView Safe</Badge>
-            </div>
-
-            <h1 className="max-w-3xl text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] text-[var(--lui-fg)] sm:text-[48px]">
-              Tactile UI primitives crafted for quiet precision.
+            <h1 id="hero-title" className="max-w-[680px] text-[40px] leading-[1.05] font-semibold tracking-[-0.05em] text-balance sm:text-[58px]">
+              Interface components for AI workflows
             </h1>
-
-            <p className="max-w-2xl text-[15.5px] leading-relaxed text-[var(--lui-fg-muted)] sm:text-[16.5px]">
-              An affectUI-inspired shadcn component registry shared across{" "}
-              <span className="font-medium text-[var(--lui-fg-secondary)]">codemdr</span>{" "}
-              and{" "}
-              <span className="font-medium text-[var(--lui-fg-secondary)]">oh-my-essay</span>.
-              Layered micro-highlights, native Web Animations API morphing, and strict H5 compatibility—zero Framer Motion overhead.
+            <p className="max-w-lg text-[15.5px] leading-relaxed text-[var(--lui-fg-muted)] sm:text-[16.5px]">
+              Build conversations, tool activity, and approval flows with React 19 components you can install through shadcn.
             </p>
           </div>
 
-          {/* Interactive Hero Micro-Interaction Strip */}
-          <div className="rounded-[var(--lui-radius-card)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-5 sm:p-6 [box-shadow:var(--lui-shadow-elevated)]">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap items-center gap-3">
-                <Button
-                  variant="primary"
-                  loading={heroState === "running"}
-                  loadingText="Morphing width..."
-                  icon={heroState === "ready" ? <Check /> : <Sparkles />}
-                  onClick={runHeroMorph}
-                  data-testid="hero-morph-btn"
-                >
-                  {heroState === "ready" ? "Ready to ship" : "Try width morph"}
-                </Button>
+          <div className="flex w-fit min-w-0 max-w-full items-center gap-2 rounded-[var(--lui-radius-pill)] bg-[var(--lui-subtle)] py-1.5 pr-1.5 pl-4">
+            <code title={HERO_INSTALL_CMD} className="min-w-0 truncate font-mono text-[12px] text-[var(--lui-fg-secondary)]">{HERO_INSTALL_CMD}</code>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={copyInstallCommand}
+              icon={cliCopied ? <Check className="text-[var(--lui-accent-signal)]" /> : <Copy />}
+              className="shrink-0 max-md:min-h-10"
+              data-testid="hero-copy-btn"
+            >
+              {cliCopied ? "Copied" : "Copy"}
+            </Button>
+          </div>
 
-                <Badge
-                  variant={heroState === "running" ? "warning" : "success"}
-                  dot
-                  pulse
-                >
-                  {heroState === "running" ? "Animating via WAAPI" : "60fps Native"}
-                </Badge>
-
-                <Tabs
-                  value={heroTab}
-                  onValueChange={setHeroTab}
-                  variant="pill"
-                  className="gap-0"
-                >
-                  <TabsList>
-                    <TabsTrigger value="tactile">Tactile</TabsTrigger>
-                    <TabsTrigger value="clean">Clean</TabsTrigger>
-                    <TabsTrigger value="h5">H5 Safe</TabsTrigger>
-                  </TabsList>
-                </Tabs>
-              </div>
-
-              <div className="flex min-w-0 items-center gap-2 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-code-bg)] py-1.5 pr-1.5 pl-4 lg:max-w-[440px]">
-                <code className="truncate font-mono text-[12px] text-[var(--lui-fg-secondary)]">
-                  {HERO_INSTALL_CMD}
-                </code>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={copyInstallCommand}
-                  icon={
-                    cliCopied ? (
-                      <Check className="text-[var(--lui-success-dot)]" />
-                    ) : (
-                      <Copy />
-                    )
-                  }
-                  className="h-7 min-h-7 shrink-0 px-3 text-[12px]"
-                  data-testid="hero-copy-btn"
-                >
-                  {cliCopied ? "Copied" : "Copy"}
-                </Button>
-              </div>
+          <div className="flex w-full flex-col gap-3 border-t border-[var(--lui-border-subtle)] pt-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button loading={heroState === "running"} loadingText="Morphing width…" icon={heroState === "ready" ? <Check /> : <Sparkles />} onClick={runHeroMorph} data-testid="hero-morph-btn">
+                {heroState === "ready" ? "Ready to ship" : "Try width morph"}
+              </Button>
+              <Button variant="glass" icon={<Search />} onClick={() => setHeroGlassOpen((prev) => !prev)} data-testid="hero-glass-btn">
+                {heroGlassOpen ? "搜索组件 · ⌘K" : "搜索"}
+              </Button>
+              <Tabs value={heroTab} onValueChange={setHeroTab} variant="pill" className="gap-0">
+                <TabsList>
+                  <TabsTrigger value="tactile">Tactile</TabsTrigger>
+                  <TabsTrigger value="clean">Clean</TabsTrigger>
+                  <TabsTrigger value="h5">H5 Safe</TabsTrigger>
+                </TabsList>
+              </Tabs>
             </div>
-
-            {/* Frosted Glass Capsule Spotlight */}
-            <div className="site-glass-stage mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--lui-radius-menu)] border border-[var(--lui-border)] px-4 py-3.5 sm:px-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Button
-                  variant="glass"
-                  size="sm"
-                  icon={<Search />}
-                  onClick={() => setHeroGlassOpen((prev) => !prev)}
-                  data-testid="hero-glass-btn"
-                >
-                  {heroGlassOpen ? "搜索组件 · ⌘K" : "搜索"}
-                </Button>
-                <Button
-                  variant="glass"
-                  size="sm"
-                  icon={<Sparkles />}
-                  onClick={() => setHeroTab((prev) => (prev === "tactile" ? "clean" : "tactile"))}
-                >
-                  Glass Highlight
-                </Button>
-              </div>
-              <span className="text-[12px] font-medium text-[var(--lui-fg-secondary)]">
-                Apple iOS concentric radii · Translucent glass capsule with 14px blur &amp; rgba fallback
-              </span>
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--lui-border-subtle)] pt-3.5 text-[12.5px] text-[var(--lui-fg-muted)]">
-              <span>
-                {heroTab === "tactile" &&
-                  "Micro-gradient primary surfaces, 1px hairline borders, and subtle top inner highlights."}
-                {heroTab === "clean" &&
-                  "Switch any Button or Card to variant=\"clean\" when a workflow demands flat quiet density."}
-                {heroTab === "h5" &&
-                  "Standard hex/rgba variables, 16px mobile input font sizing, 85vh/85svh bounds, and CJK IME Enter protection."}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--lui-fg-subtle)]">
-                <Zap className="size-3" />
-                Active brand: {brand === "neutral" ? "Neutral (#18181b)" : "Litchi Blue (#0075de)"}
-              </span>
-            </div>
+            <p className="text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)]">
+              {heroTab === "tactile" && "Micro-gradients and soft elevation on interactive surfaces."}
+              {heroTab === "clean" && "Use the clean variant for low-emphasis actions and surfaces."}
+              {heroTab === "h5" && "Mobile inputs support CJK IME, with safe-area padding on drawers."}
+            </p>
           </div>
         </section>
 
         {/* 10 Core Component Showcases */}
-        <div id="core-primitives" className="flex min-w-0 flex-col gap-14">
+        <div id="core-primitives" className="flex min-w-0 flex-col gap-12 sm:gap-14">
           <ShowcaseSection
             id="button"
-            index="01"
             title="Button"
-            description="Six full-pill capsule variants—including translucent glass highlight—with micro-gradient depth, shimmer loading, and WAAPI width morphing."
+            description="Six capsule styles with loading shimmer and animated label widths."
             registryItem="button"
             usageCode={USAGE_SNIPPETS.button}
           >
@@ -538,9 +453,8 @@ export function App() {
 
           <ShowcaseSection
             id="card"
-            index="02"
             title="Card"
-            description="Three surface elevations—default, elevated, and clean—with full header, action, content, and footer composition."
+            description="Paper, floating, and flat surfaces with composable headers and actions."
             registryItem="card"
             usageCode={USAGE_SNIPPETS.card}
           >
@@ -549,7 +463,6 @@ export function App() {
 
           <ShowcaseSection
             id="badge"
-            index="03"
             title="Badge"
             description="Compact semantic status pills with optional dot and breathing pulse animation for live AI and background jobs."
             registryItem="badge"
@@ -560,7 +473,6 @@ export function App() {
 
           <ShowcaseSection
             id="inputs"
-            index="04"
             title="Input, Textarea & InputGroup"
             description="Hairline form controls with subtle inset depth, 16px mobile anti-zoom sizing, addon slots, and built-in CJK IME Enter protection."
             registryItem="input-group"
@@ -571,7 +483,6 @@ export function App() {
 
           <ShowcaseSection
             id="tabs"
-            index="05"
             title="Tabs"
             description="Radix Tabs enhanced with a useLayoutEffect-measured active indicator that glides cleanly across pill and underline styles."
             registryItem="tabs"
@@ -582,9 +493,8 @@ export function App() {
 
           <ShowcaseSection
             id="dialog"
-            index="06"
             title="Dialog"
-            description="Accessible modal overlay with frosted backdrop, deep layered elevation, and safe 85vh/85svh viewport bounding."
+            description="Accessible modal with a frosted backdrop and mobile-safe height."
             registryItem="dialog"
             usageCode={USAGE_SNIPPETS.dialog}
           >
@@ -593,7 +503,6 @@ export function App() {
 
           <ShowcaseSection
             id="sheet"
-            index="07"
             title="Sheet"
             description="Four-directional drawer built on Radix Dialog, featuring safe-area-inset-bottom padding and handle ergonomics for mobile H5."
             registryItem="sheet"
@@ -604,7 +513,6 @@ export function App() {
 
           <ShowcaseSection
             id="dropdown-menu"
-            index="08"
             title="DropdownMenu"
             description="Floating action menu with hairline popover framing, keyboard shortcuts, checkbox & radio groups, submenus, and destructive items."
             registryItem="dropdown-menu"
@@ -615,7 +523,6 @@ export function App() {
 
           <ShowcaseSection
             id="tooltip"
-            index="09"
             title="Tooltip"
             description="High-contrast compact tooltip capsules built on Radix Tooltip with crisp directional micro-motion."
             registryItem="tooltip"
@@ -626,7 +533,6 @@ export function App() {
 
           <ShowcaseSection
             id="code-block"
-            index="10"
             title="CodeBlock"
             description="Structured monospace surface with header bar, optional line numbers, gradient-masked collapse toggle, and morphing Copy button."
             registryItem="code-block"
@@ -640,7 +546,7 @@ export function App() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--lui-border)] bg-[var(--lui-surface)]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-[13px] text-[var(--lui-fg-muted)] sm:flex-row sm:items-center sm:px-6">
+        <div className="mx-auto flex max-w-[928px] flex-col items-start justify-between gap-4 px-4 py-8 text-[13px] text-[var(--lui-fg-muted)] sm:flex-row sm:items-center sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[var(--lui-fg)]">Litchi UI</span>
             <span>·</span>

@@ -45,12 +45,12 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Component | What you can try |
 | --- | --- |
 | ThinkingLoader | Run a phased thought, check its duration, and open the summary. |
-| ToolCallCard & ToolCallGroup | Watch a timer, copy or expand tool JSON, retry errors, and open a grouped history. |
+| ToolCallCard & ToolCallGroup | Expand a group, watch live timing, copy tool JSON, and retry failed calls. |
 | ChatComposer | Submit a CJK-safe draft, select a model, add an attachment, and stop a simulated stream. |
 | Message & Attachment | Compose user, assistant, and system messages with previews, upload status, and copy actions. |
 | CitationPill | Preview a source path or essay excerpt and click to highlight the cited text. |
 | ModelPicker | Browse grouped models and compare capability tags. |
-| ApprovalCard | Review parameters and a command preview, then approve, reject, or reset the action. |
+| ApprovalCard | Read the risk level, reveal the command and parameters, then approve or reject the action. |
 
 Every AI showcase includes copyable installation and usage examples. [Try the AI playgrounds.](https://litchiessay.github.io/litchi-ui/#ai-components)
 

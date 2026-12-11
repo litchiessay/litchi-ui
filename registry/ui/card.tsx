@@ -8,10 +8,9 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "border border-[var(--lui-border)] [box-shadow:var(--lui-shadow-card)]",
+        default: "[box-shadow:var(--lui-shadow-card)]",
         elevated:
-          "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] [box-shadow:var(--lui-shadow-elevated)]",
+          "bg-[var(--lui-surface-elevated)] [box-shadow:var(--lui-shadow-elevated)]",
         clean: "border border-[var(--lui-border)] shadow-none",
       },
     },
@@ -65,7 +64,7 @@ function CardTitle({
       ref={ref}
       data-slot="card-title"
       className={cn(
-        "text-[15px] leading-snug font-semibold tracking-[-0.015em] text-[var(--lui-fg)]",
+        "text-base leading-snug font-semibold tracking-[-0.01em] text-[var(--lui-fg)]",
         className
       )}
       {...props}

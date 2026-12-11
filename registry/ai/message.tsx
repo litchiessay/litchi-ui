@@ -52,14 +52,15 @@ export function MessageAvatar({ src, alt = "", className, children, ...props }: 
     <Avatar.Root
       data-slot="message-avatar"
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[var(--lui-radius-pill)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] text-[var(--lui-fg-secondary)]",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--lui-radius-pill)] text-[var(--lui-fg-muted)]",
+        src || children != null ? "size-8" : "size-4",
         className
       )}
       {...props}
     >
       {src ? <Avatar.Image src={src} alt={alt} className="size-full object-cover" /> : null}
       <Avatar.Fallback className="flex size-full items-center justify-center text-xs font-medium">
-        {children ?? <Icon aria-hidden="true" className="size-4" />}
+        {children ?? <Icon aria-hidden="true" className="size-4" strokeWidth={1.6} />}
       </Avatar.Fallback>
     </Avatar.Root>
   )
@@ -69,7 +70,7 @@ export function MessageHeader({ className, ...props }: React.ComponentProps<"hea
   return (
     <header
       data-slot="message-header"
-      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13px] font-medium text-[var(--lui-fg-secondary)] [overflow-wrap:anywhere]", className)}
+      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]", className)}
       {...props}
     />
   )
@@ -87,10 +88,10 @@ export function MessageContent({ streaming = false, children, className, ...prop
       data-slot="message-content"
       data-streaming={streaming || undefined}
       className={cn(
-        "min-w-0 max-w-full text-[15px] leading-relaxed text-[var(--lui-fg)] [overflow-wrap:anywhere]",
+        "min-w-0 max-w-full text-[14.5px] leading-relaxed tracking-[-0.01em] text-[var(--lui-fg)] [overflow-wrap:anywhere]",
         typeof children === "string" && "whitespace-pre-wrap",
-        role === "user" && "max-w-[min(92%,40rem)] rounded-[var(--lui-radius-field)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] px-4 py-2.5",
-        role === "system" && "rounded-[var(--lui-radius-item)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-3 py-2 text-[13px] text-[var(--lui-fg-secondary)]",
+        role === "user" && "max-w-[min(92%,40rem)] rounded-[var(--lui-radius-field)] bg-[var(--lui-subtle)] px-4 py-2.5",
+        role === "system" && "text-[13px] text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}
@@ -107,7 +108,7 @@ export function MessageFooter({ className, ...props }: React.ComponentProps<"foo
   return (
     <footer
       data-slot="message-footer"
-      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13px] text-[var(--lui-fg-secondary)]", className)}
+      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13px] text-[var(--lui-fg-muted)]", className)}
       {...props}
     />
   )

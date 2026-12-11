@@ -396,12 +396,11 @@
       "name": "approval-card",
       "type": "registry:ui",
       "title": "Approval Card",
-      "description": "Human approval surface with risk level, action details, command preview, and pending, approved, and rejected states.",
+      "description": "Human approval card with risk metadata, a collapsible command preview, and pending, approved, and rejected states.",
       "dependencies": ["lucide-react", "radix-ui"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
         "https://litchiessay.github.io/litchi-ui/r/utils.json",
-        "https://litchiessay.github.io/litchi-ui/r/badge.json",
         "https://litchiessay.github.io/litchi-ui/r/button.json",
         "https://litchiessay.github.io/litchi-ui/r/card.json",
         "https://litchiessay.github.io/litchi-ui/r/code-block.json"

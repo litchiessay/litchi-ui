@@ -66,7 +66,7 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "lui-dialog-content fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto",
-          "rounded-[var(--lui-radius-dialog)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-6 sm:p-7 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
+          "rounded-[var(--lui-radius-dialog)] bg-[var(--lui-surface-elevated)] p-6 sm:p-7 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           className
         )}
         {...props}

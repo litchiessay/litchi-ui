@@ -43,7 +43,7 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
         className={cn(
           "lui-popover-content z-50 min-w-48 overflow-x-hidden overflow-y-auto rounded-[var(--lui-radius-menu)]",
-          "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
+          "bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
           "max-h-[var(--radix-dropdown-menu-content-available-height)]",
           className
         )}
@@ -262,7 +262,7 @@ function DropdownMenuSubContent({
       data-slot="dropdown-menu-sub-content"
       className={cn(
         "lui-popover-content z-50 min-w-40 overflow-hidden rounded-[var(--lui-radius-menu)]",
-        "border border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
+        "bg-[var(--lui-surface-elevated)] p-2 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-popover)] outline-none",
         className
       )}
       {...props}

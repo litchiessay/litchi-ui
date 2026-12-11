@@ -36,4 +36,4 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 4. `message` and `attachment` — `MessageGroup`, `Message` (`role`), `MessageAvatar`, `MessageHeader`, `MessageContent` (`streaming`), `MessageFooter`, and `MessageActions` (`copyText`, `visibility`). `AttachmentGroup` lays out `Attachment` items with `name`, `size`, `previewUrl`, `status`, `error`, `onRemove`, and `onRetry`.
 5. `citation-pill` — `CitationPill` with `index`, `label`, `snippet`, and `onSelect` for file paths or essay evidence.
 6. `model-picker` — `ModelPicker` with `groups`, `value` / `defaultValue`, `onValueChange`, and `variant` (secondary/glass/ghost). Models accept `description`, `capabilities`, `icon`, and `disabled`.
-7. `approval-card` — `ApprovalCard` with `title`, `description`, `risk`, `details`, `code`, `status`, `loading`, `onApprove`, and `onReject`. The host owns action execution.
+7. `approval-card` — `ApprovalCard` with `title`, `description`, inline `metadata` and `risk`, and collapsible `details` and `code` (`defaultDetailsOpen` defaults to false). The host owns `status`, `loading`, and action execution through `onApprove` and `onReject`.

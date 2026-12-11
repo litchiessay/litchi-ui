@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, ChevronDown, CircleAlert } from "lucide-react"
+import { ChevronDown, CircleAlert } from "lucide-react"
 import { Collapsible } from "radix-ui"
 
 import { useWidthMorph } from "@/lib/motion"
@@ -21,19 +21,20 @@ function ThinkingSpinner() {
   return (
     <svg
       aria-hidden="true"
-      className="lui-spinner size-4"
-      viewBox="0 0 24 24"
+      className="lui-thinking-spinner absolute inset-0 size-4 text-[var(--lui-fg-muted)]"
+      viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
-      strokeWidth="2.5"
+      strokeWidth="1.7"
     >
       {Array.from({ length: 8 }, (_, index) => (
         <path
           key={index}
-          d="M12 3v4"
-          transform={`rotate(${index * 45} 12 12)`}
-          opacity={(index + 1) / 8}
+          className="lui-thinking-ray"
+          d="M8 1.8v2.6"
+          transform={`rotate(${index * 45} 8 8)`}
+          style={{ animationDelay: `${index * 100 - 800}ms` }}
         />
       ))}
     </svg>
@@ -81,37 +82,30 @@ export function ThinkingLoader({
     <span
       ref={capsuleRef}
       className={cn(
-        "inline-flex min-h-8 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-[var(--lui-radius-pill)]",
-        "border border-[var(--lui-border-strong)] bg-[var(--lui-surface)] px-3 py-1 text-[13px] font-medium [box-shadow:var(--lui-shadow-xs)]",
-        canExpand && "group-hover:bg-[var(--lui-surface-hover)] max-md:min-h-10"
+        "inline-flex h-9 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-[var(--lui-radius-pill)]",
+        "bg-[var(--lui-surface)] pr-4 pl-3 text-[14px] font-medium tracking-[-0.01em] [box-shadow:var(--lui-shadow-paper)]",
+        canExpand && "group-hover:bg-[var(--lui-surface-hover)]"
       )}
     >
-      <span
-        key={status}
-        aria-hidden="true"
-        className={cn(
-          "lui-blur-in flex size-4 shrink-0 items-center justify-center",
-          status === "thinking" && "text-[var(--lui-fg-secondary)]",
-          status === "done" && "text-[var(--lui-success)]",
-          status === "error" && "text-[var(--lui-destructive)]"
-        )}
-      >
-        {status === "thinking" ? <ThinkingSpinner /> : null}
-        {status === "done" ? <Check className="size-4" /> : null}
-        {status === "error" ? <CircleAlert className="size-4" /> : null}
+      <span aria-hidden="true" className="relative size-4 shrink-0">
+        <ThinkingSpinner />
+        {status === "done" ? (
+          <svg className="absolute inset-0 size-4 text-[var(--lui-accent-signal)]" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path className="lui-thinking-check" d="m3.5 8 3 3 6-6" pathLength="1" />
+          </svg>
+        ) : null}
+        {status === "error" ? <CircleAlert className="lui-blur-in absolute inset-0 size-4 text-[var(--lui-danger-signal)]" strokeWidth={1.7} /> : null}
       </span>
-      <span role="status" className="min-w-0 text-[var(--lui-fg-secondary)]">
-        <span
-          key={transitionKey}
-          className={cn("lui-blur-in block truncate", status === "thinking" && "lui-thinking-shimmer")}
-        >
-          {text}
+      <span role="status" className={cn("min-w-0", status === "error" ? "text-[var(--lui-danger-signal)]" : "text-[var(--lui-fg)]")}>
+        <span key={transitionKey} className="lui-blur-in block">
+          <span className={cn("block truncate", status === "thinking" && "lui-thinking-shimmer")}>{text}</span>
         </span>
       </span>
       {canExpand ? (
         <ChevronDown
           aria-hidden="true"
-          className="size-3.5 shrink-0 text-[var(--lui-fg-muted)] transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          className="size-3 shrink-0 text-[var(--lui-fg-muted)] transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          strokeWidth={1.6}
         />
       ) : null}
     </span>
@@ -126,11 +120,11 @@ export function ThinkingLoader({
     >
       {canExpand ? (
         <>
-          <Collapsible.Trigger className="lui-focus-ring group flex max-w-full cursor-pointer rounded-[var(--lui-radius-pill)] text-left">
+          <Collapsible.Trigger className="lui-focus-ring group flex max-w-full cursor-pointer items-center rounded-[var(--lui-radius-pill)] text-left max-md:min-h-11">
             {capsule}
           </Collapsible.Trigger>
           <Collapsible.Content className="lui-ai-disclosure">
-            <div className="mt-2 border-l border-[var(--lui-border-strong)] py-1 pl-3 text-sm leading-relaxed text-[var(--lui-fg-secondary)] [overflow-wrap:anywhere]">
+            <div className="mt-3 border-l border-[var(--lui-border)] py-1 pl-3.5 text-sm leading-relaxed tracking-[-0.01em] text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">
               {children}
             </div>
           </Collapsible.Content>

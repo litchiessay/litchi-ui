@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, ChevronDown, CircleAlert, Layers, LoaderCircle, RotateCcw, Wrench } from "lucide-react"
+import { Check, ChevronDown, CircleAlert, RotateCcw, Wrench } from "lucide-react"
 import { Collapsible } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
@@ -50,19 +50,30 @@ function ToolElapsed({ startedAt }: { startedAt?: number }) {
     return () => window.clearInterval(timer)
   }, [startedAt])
 
-  return <span aria-label="Elapsed time" className="tabular-nums">{formatDuration(elapsed)}</span>
+  return <span role="timer" aria-label="Elapsed time" className="font-mono tabular-nums">{formatDuration(elapsed)}</span>
+}
+
+const defaultToolIcon = <Wrench strokeWidth={1.6} />
+
+function ToolRunningIcon(props: React.ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" {...props}>
+      <circle cx="8" cy="8" r="6.1" stroke="var(--lui-border-strong)" />
+      <path d="M8 1.9A6.1 6.1 0 0 1 14.1 8" stroke="currentColor" strokeLinecap="round" />
+    </svg>
+  )
 }
 
 const statusPresentation = {
-  running: { label: "Running", icon: LoaderCircle, className: "lui-spinner text-[var(--lui-fg-secondary)]" },
-  success: { label: "Succeeded", icon: Check, className: "text-[var(--lui-success)]" },
-  error: { label: "Failed", icon: CircleAlert, className: "text-[var(--lui-destructive)]" },
+  running: { label: "Running", icon: ToolRunningIcon, className: "lui-spinner text-[var(--lui-accent-signal)]" },
+  success: { label: "Succeeded", icon: Check, className: "rounded-full bg-[var(--lui-accent-signal)] p-[3px] text-white" },
+  error: { label: "Failed", icon: CircleAlert, className: "text-[var(--lui-danger-signal)]" },
 }
 
 export function ToolCallCard({
   name,
   summary,
-  icon = <Wrench className="size-4" />,
+  icon = defaultToolIcon,
   status,
   args,
   result,
@@ -103,48 +114,50 @@ export function ToolCallCard({
       data-slot="tool-call-card"
       data-status={status}
       className={cn(
-        "min-w-0 rounded-[var(--lui-radius-menu)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-card)]",
+        "min-w-0 rounded-[var(--lui-radius-menu)] bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
         className
       )}
       {...props}
     >
-      <Collapsible.Trigger className="lui-focus-ring group flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--lui-radius-menu)] px-2.5 py-2 text-left transition-colors hover:bg-[var(--lui-surface-hover)] motion-reduce:transition-none sm:gap-2.5 sm:px-3">
-        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[var(--lui-radius-item)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] text-[var(--lui-fg-secondary)]">
+      <Collapsible.Trigger className="lui-focus-ring group flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[var(--lui-radius-menu)] px-3.5 py-2.5 text-left transition-colors hover:text-[var(--lui-fg-secondary)] motion-reduce:transition-none sm:gap-3.5">
+        <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center text-[var(--lui-fg-muted)] [&_svg]:size-4 [&_svg]:[stroke-width:1.6]">
           {icon}
         </span>
         <span className="flex min-w-0 flex-1 items-baseline gap-2">
-          <span className={cn("shrink-0 truncate font-mono text-[12px] font-semibold", summary ? "max-w-[65%]" : "max-w-full")} title={name}>{name}</span>
-          {summary ? <span className="min-w-0 truncate text-[12px] text-[var(--lui-fg-secondary)]" title={summary}>{summary}</span> : null}
+          <span className={cn("shrink-0 truncate font-mono text-[13.5px] font-medium tracking-[-0.01em]", summary ? "max-w-[65%]" : "max-w-full")} title={name}>{name}</span>
+          {summary ? <span className="min-w-0 truncate text-[13.5px] tracking-[-0.01em] text-[var(--lui-fg-muted)]" title={summary}>{summary}</span> : null}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] text-[var(--lui-fg-secondary)]">
-          <StatusIcon aria-hidden="true" className={cn("size-3.5", statusClass)} />
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] text-[var(--lui-fg-muted)] sm:gap-2">
+          <StatusIcon aria-hidden="true" strokeWidth={status === "success" ? 2.5 : 1.7} className={cn("size-4 shrink-0", statusClass)} />
           <span className="sr-only">{label}</span>
           {status === "running" ? <ToolElapsed startedAt={startedAt} /> : null}
           {status !== "running" && durationMs !== undefined ? (
-            <span className="tabular-nums">{formatDuration(durationMs)}</span>
+            <span className="font-mono tabular-nums">{formatDuration(durationMs)}</span>
           ) : null}
         </span>
-        <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 text-[var(--lui-fg-muted)] transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+        <ChevronDown aria-hidden="true" strokeWidth={1.5} className="size-3 shrink-0 text-[var(--lui-fg-muted)] transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
       </Collapsible.Trigger>
 
       <Collapsible.Content className="lui-ai-disclosure">
-        <div className="flex min-w-0 flex-col gap-2.5 border-t border-[var(--lui-border)] p-2.5 sm:p-3">
-          {summary ? <p className="text-[13px] text-[var(--lui-fg-secondary)] [overflow-wrap:anywhere]">{summary}</p> : null}
+        <div className="flex min-w-0 flex-col gap-3 border-t border-[var(--lui-border-subtle)] px-3.5 pt-3 pb-3.5">
+          {status === "error" ? (
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <p className="flex min-w-0 items-start gap-2 text-[13.5px] text-[var(--lui-danger-signal)]">
+                <CircleAlert aria-hidden="true" strokeWidth={1.7} className="mt-0.5 size-4 shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{error || "Tool call failed."}</span>
+              </p>
+              {onRetry ? <Button variant="secondary" size="sm" className="max-md:min-h-11" icon={<RotateCcw aria-hidden="true" />} onClick={onRetry}>Retry</Button> : null}
+            </div>
+          ) : null}
           {args !== undefined ? (
             <CodeBlock filename="Arguments" code={formatPayload(args)} maxCollapsedLines={7} wrapLines />
           ) : null}
           {result !== undefined ? (
             <CodeBlock filename="Result" code={formatPayload(result)} maxCollapsedLines={7} wrapLines />
           ) : null}
-          {status === "error" ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--lui-radius-item)] border border-[var(--lui-destructive-border)] bg-[var(--lui-destructive-soft)] p-2.5">
-              <p className="min-w-0 flex-1 text-[13px] text-[var(--lui-fg)] [overflow-wrap:anywhere]">{error || "Tool call failed."}</p>
-              {onRetry ? <Button variant="secondary" size="sm" icon={<RotateCcw aria-hidden="true" />} onClick={onRetry}>Retry</Button> : null}
-            </div>
-          ) : null}
           {children}
           {status === "running" && result === undefined ? (
-            <p className="text-[13px] text-[var(--lui-fg-secondary)]">Waiting for a result…</p>
+            <p className="text-[13.5px] text-[var(--lui-fg-muted)]">Waiting for a result…</p>
           ) : null}
         </div>
       </Collapsible.Content>
@@ -169,8 +182,8 @@ export function ToolCallGroup({
   className,
   ...props
 }: ToolCallGroupProps) {
-  const running = calls.some((call) => call.status === "running")
-  const label = `${running ? "Using" : "Used"} ${calls.length} ${calls.length === 1 ? "tool" : "tools"}`
+  const runningCall = calls.find((call) => call.status === "running")
+  const label = runningCall ? "Using tools…" : `Used ${calls.length} ${calls.length === 1 ? "tool" : "tools"}`
 
   return (
     <Collapsible.Root
@@ -181,13 +194,29 @@ export function ToolCallGroup({
       className={cn("min-w-0", className)}
       {...props}
     >
-      <Collapsible.Trigger className="lui-focus-ring group inline-flex min-h-9 max-w-full cursor-pointer flex-wrap items-center gap-2 rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-3 py-1.5 text-[13px] font-medium text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] max-md:min-h-10">
-        <Layers aria-hidden="true" className="size-3.5 shrink-0" />
-        <span>{label}{durationMs === undefined ? "" : ` · ${formatDuration(durationMs)}`}</span>
-        <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+      <Collapsible.Trigger className="lui-focus-ring group inline-flex min-h-9 max-w-full cursor-pointer flex-wrap items-center gap-2.5 rounded-[var(--lui-radius-pill)] py-1 pr-2 text-[14px] tracking-[-0.01em] text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] max-md:min-h-11">
+        {calls.length > 0 ? (
+          <span aria-hidden="true" className="flex shrink-0 items-center">
+            {calls.slice(0, 3).map(({ id, icon = defaultToolIcon }) => (
+              <span key={id} className="-ml-1.5 flex size-[26px] items-center justify-center rounded-[9px] bg-[var(--lui-surface)] text-[var(--lui-fg-muted)] first:ml-0 [box-shadow:0_0_0_2px_var(--lui-tool-stack-ring,var(--lui-bg)),var(--lui-shadow-paper)] [&_svg]:size-3.5 [&_svg]:[stroke-width:1.6]">
+                {icon}
+              </span>
+            ))}
+          </span>
+        ) : null}
+        <span className="inline-flex items-center gap-1.5">
+          <span className={runningCall ? "lui-thinking-shimmer" : undefined}>{label}</span>
+          {runningCall || durationMs !== undefined ? (
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <span aria-hidden="true">·</span>
+              {durationMs !== undefined ? formatDuration(durationMs) : <ToolElapsed startedAt={runningCall?.startedAt} />}
+            </span>
+          ) : null}
+        </span>
+        <ChevronDown aria-hidden="true" strokeWidth={1.5} className="size-3 shrink-0 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
       </Collapsible.Trigger>
-      <Collapsible.Content className="lui-ai-disclosure">
-        <div className="flex min-w-0 flex-col gap-2 border-l border-[var(--lui-border-strong)] pb-1 pl-2.5 pt-2.5">
+      <Collapsible.Content className="lui-ai-disclosure -mx-1">
+        <div className="flex min-w-0 flex-col gap-2.5 px-1 pt-2.5 pb-1">
           {calls.map(({ id, ...call }) => <ToolCallCard key={id} {...call} />)}
         </div>
       </Collapsible.Content>

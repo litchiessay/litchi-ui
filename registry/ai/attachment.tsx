@@ -20,10 +20,10 @@ export interface AttachmentProps extends Omit<React.ComponentProps<"div">, "chil
 }
 
 const statusPresentation = {
-  uploading: { label: "Uploading…", icon: LoaderCircle, className: "lui-spinner text-[var(--lui-fg-secondary)]" },
-  processing: { label: "Processing…", icon: LoaderCircle, className: "lui-spinner text-[var(--lui-fg-secondary)]" },
-  done: { label: "Ready", icon: Check, className: "text-[var(--lui-success)]" },
-  error: { label: "Upload failed", icon: CircleAlert, className: "text-[var(--lui-destructive)]" },
+  uploading: { label: "Uploading…", icon: LoaderCircle, className: "lui-spinner text-[var(--lui-accent-signal)]" },
+  processing: { label: "Processing…", icon: LoaderCircle, className: "lui-spinner text-[var(--lui-accent-signal)]" },
+  done: { label: "Ready", icon: Check, className: "text-[var(--lui-accent-signal)]" },
+  error: { label: "Upload failed", icon: CircleAlert, className: "text-[var(--lui-danger-signal)]" },
 }
 
 function formatSize(size: number | string | undefined) {
@@ -55,51 +55,37 @@ export function Attachment({
       data-slot="attachment"
       data-status={status}
       className={cn(
-        "relative inline-flex min-w-0 max-w-full items-center gap-2 rounded-[var(--lui-radius-md)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-subtle)] p-1.5 text-[var(--lui-fg)]",
-        status === "error" && "border-[var(--lui-destructive-border)] bg-[var(--lui-destructive-soft)]",
+        "relative inline-flex min-h-11 min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-2 tracking-[-0.01em] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
+        (onRemove || (status === "error" && onRetry)) && "py-1 pr-1",
         className
       )}
       {...props}
     >
       {status === "uploading" ? <span aria-hidden="true" className="lui-attachment-shimmer pointer-events-none absolute inset-0 rounded-[inherit]" /> : null}
-      <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[var(--lui-radius-item)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] text-[var(--lui-fg-secondary)]">
-        {previewUrl && previewUrl !== failedPreview ? (
-          <img src={previewUrl} alt="" className="size-full object-cover" onError={() => setFailedPreview(previewUrl)} />
-        ) : <FileText aria-hidden="true" className="size-4" />}
-      </span>
-      <div className="relative flex min-w-0 flex-1 flex-col gap-0.5 px-0.5">
-        <span title={name} className="truncate text-[13px] leading-tight font-medium">{name}</span>
-        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[12px] leading-tight text-[var(--lui-fg-secondary)]">
+      {previewUrl && previewUrl !== failedPreview ? (
+        <img src={previewUrl} alt="" className="relative size-9 shrink-0 rounded-[var(--lui-radius-sm)] object-cover" onError={() => setFailedPreview(previewUrl)} />
+      ) : <FileText aria-hidden="true" strokeWidth={1.6} className="relative size-[18px] shrink-0 text-[var(--lui-fg-muted)]" />}
+      <div className="relative flex min-w-0 flex-1 flex-col gap-0.5">
+        <span title={name} className="truncate text-[13.5px] leading-tight font-medium">{name}</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[12px] leading-tight text-[var(--lui-fg-muted)]">
           {sizeLabel ? <span>{sizeLabel}</span> : null}
           {presentation ? (
             <span role="status" className="inline-flex min-w-0 items-center gap-1">
-              <presentation.icon aria-hidden="true" className={cn("size-3 shrink-0", presentation.className)} />
-              <span className="[overflow-wrap:anywhere]">{status === "error" && error ? error : presentation.label}</span>
+              <presentation.icon aria-hidden="true" strokeWidth={1.7} className={cn("size-3 shrink-0", presentation.className)} />
+              <span className={cn("[overflow-wrap:anywhere]", status === "error" && "text-[var(--lui-danger-signal)]")}>{status === "error" && error ? error : presentation.label}</span>
             </span>
           ) : null}
         </div>
       </div>
-      {status === "error" && onRetry ? (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="size-8 max-md:size-10"
-          aria-label={`Retry ${name}`}
-          title="Retry upload"
-          icon={<RotateCcw aria-hidden="true" />}
-          onClick={onRetry}
-        />
-      ) : null}
-      {onRemove ? (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="size-8 max-md:size-10"
-          aria-label={`Remove ${name}`}
-          title="Remove attachment"
-          icon={<X aria-hidden="true" />}
-          onClick={onRemove}
-        />
+      {onRemove || (status === "error" && onRetry) ? (
+        <div className="flex shrink-0 items-center">
+          {status === "error" && onRetry ? (
+            <Button variant="ghost" size="icon" className="size-8" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
+          ) : null}
+          {onRemove ? (
+            <Button variant="ghost" size="icon" className="size-8" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
+          ) : null}
+        </div>
       ) : null}
     </div>
   )

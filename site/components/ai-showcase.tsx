@@ -14,7 +14,6 @@ export const AI_SHOWCASES = [
     id: "thinking-loader",
     label: "ThinkingLoader",
     description: "Follow each phase of a draft review, then open the summary.",
-    columns: "lg:col-span-5",
     Demo: ThinkingLoaderDemo,
     code: `import { ThinkingLoader } from "@/components/ui/thinking-loader"
 
@@ -30,7 +29,6 @@ export function Example() {
     id: "tool-call-card",
     label: "ToolCallCard & ToolCallGroup",
     description: "Inspect a live call, expand its JSON, and retry a failed tool.",
-    columns: "lg:col-span-7",
     Demo: ToolCallDemo,
     code: `import { ToolCallCard, ToolCallGroup } from "@/components/ui/tool-call-card"
 
@@ -54,10 +52,34 @@ export function Example() {
 }`,
   },
   {
+    id: "approval-card",
+    label: "ApprovalCard",
+    description: "Review a file write and approve or reject the request.",
+    Demo: ApprovalCardDemo,
+    code: `import { useState } from "react"
+import { ApprovalCard } from "@/components/ui/approval-card"
+
+export function Example() {
+  const [status, setStatus] =
+    useState<"pending" | "approved" | "rejected">("pending")
+
+  return (
+    <ApprovalCard
+      title="Save the revision notes?"
+      metadata="Writing review · notes/revision.md"
+      risk="medium"
+      details={[{ label: "Destination", value: "notes/revision.md" }]}
+      status={status}
+      onApprove={() => setStatus("approved")}
+      onReject={() => setStatus("rejected")}
+    />
+  )
+}`,
+  },
+  {
     id: "chat-composer",
     label: "ChatComposer",
     description: "Try a writing review with attachments, model selection, and a stoppable response.",
-    columns: "lg:col-span-7",
     Demo: ChatComposerDemo,
     code: `import { useState } from "react"
 import { ChatComposer } from "@/components/ui/chat-composer"
@@ -80,7 +102,6 @@ export function Example() {
     id: "message",
     label: "Message & Attachment",
     description: "Copy an assistant reply and retry or remove the cover scan.",
-    columns: "lg:col-span-5",
     additionalRegistryItems: ["attachment"],
     Demo: MessageDemo,
     code: `import { Attachment, AttachmentGroup } from "@/components/ui/attachment"
@@ -112,7 +133,6 @@ export function Example() {
     id: "citation-pill",
     label: "CitationPill",
     description: "Preview a source or select it to read the cited passage.",
-    columns: "lg:col-span-6",
     Demo: CitationPillDemo,
     code: `import { useState } from "react"
 import { CitationPill } from "@/components/ui/citation-pill"
@@ -139,14 +159,12 @@ export function Example() {
     id: "model-picker",
     label: "ModelPicker",
     description: "Compare model capabilities and select one from the menu.",
-    columns: "lg:col-span-6",
     Demo: ModelPickerDemo,
     code: `import { ModelPicker } from "@/components/ui/model-picker"
 
 export function Example() {
   return (
     <ModelPicker
-      variant="glass"
       defaultValue="fast"
       groups={[{
         label: "Writing",
@@ -159,41 +177,16 @@ export function Example() {
   )
 }`,
   },
-  {
-    id: "approval-card",
-    label: "ApprovalCard",
-    description: "Review a file write and approve or reject the request.",
-    columns: "lg:col-span-12",
-    Demo: ApprovalCardDemo,
-    code: `import { useState } from "react"
-import { ApprovalCard } from "@/components/ui/approval-card"
-
-export function Example() {
-  const [status, setStatus] =
-    useState<"pending" | "approved" | "rejected">("pending")
-
-  return (
-    <ApprovalCard
-      title="Save revision notes"
-      risk="medium"
-      details={[{ label: "Destination", value: "notes/revision.md" }]}
-      status={status}
-      onApprove={() => setStatus("approved")}
-      onReject={() => setStatus("rejected")}
-    />
-  )
-}`,
-  },
 ] as const
 
 export function AiShowcase() {
   return (
-    <section id="ai-components" aria-labelledby="ai-components-title" className="flex min-w-0 flex-col gap-7">
-      <div className="flex flex-col gap-2 border-t border-[var(--lui-border-strong)] pt-8">
-        <h2 id="ai-components-title" className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[32px]">AI components</h2>
-        <p className="text-[15px] text-[var(--lui-fg-secondary)]">Live examples for agent activity, chat, and human approval.</p>
+    <section id="ai-components" aria-labelledby="ai-components-title" className="mx-auto flex w-full max-w-[880px] min-w-0 flex-col gap-9 sm:gap-12">
+      <div className="flex flex-col gap-2 border-t border-[var(--lui-border)] pt-9 sm:pt-12">
+        <h2 id="ai-components-title" className="text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[34px]">AI components</h2>
+        <p className="text-[14.5px] tracking-[-0.01em] text-[var(--lui-fg-muted)]">Agent activity, conversation, and approval in a writing review.</p>
       </div>
-      <div className="grid min-w-0 grid-cols-1 items-start gap-x-5 gap-y-9 lg:grid-cols-12">
+      <div className="flex min-w-0 flex-col gap-10 sm:gap-14">
         {AI_SHOWCASES.map((showcase) => (
           <ShowcaseSection
             key={showcase.id}
@@ -204,8 +197,6 @@ export function AiShowcase() {
             additionalRegistryItems={"additionalRegistryItems" in showcase ? showcase.additionalRegistryItems : undefined}
             usageCode={showcase.code}
             headingLevel={3}
-            className={showcase.columns}
-            stageClassName="bg-[var(--lui-surface-subtle)] p-3 sm:p-4.5"
           >
             <showcase.Demo />
           </ShowcaseSection>

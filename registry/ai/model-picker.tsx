@@ -64,7 +64,7 @@ export function ModelPicker({
           variant={variant}
           size="sm"
           disabled={disabled || models.length === 0}
-          className={cn("max-w-full max-md:min-h-10 [&>span]:min-w-0 [&>span>span]:min-w-0", className)}
+          className={cn("max-w-full text-[14px] max-md:min-h-11 [&>span]:min-w-0 [&>span>span]:min-w-0", className)}
           icon={selected?.icon ?? <Cpu aria-hidden="true" />}
           iconRight={<ChevronDown aria-hidden="true" className="opacity-70" />}
           {...props}
@@ -92,12 +92,12 @@ export function ModelPicker({
                     textValue={model.label}
                     disabled={model.disabled}
                     aria-label={model.label}
-                    indicator={<Check aria-hidden="true" className="size-3.5 text-[var(--lui-accent)]" />}
+                    indicator={<Check aria-hidden="true" className="size-3.5 text-[var(--lui-accent-signal)]" />}
                     className="items-start py-2.5"
                   >
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
                       <span className="font-medium [overflow-wrap:anywhere]">{model.label}</span>
-                      {model.description ? <span className="text-[12px] leading-relaxed text-[var(--lui-fg-secondary)] [overflow-wrap:anywhere]">{model.description}</span> : null}
+                      {model.description ? <span className="text-[13px] leading-relaxed text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{model.description}</span> : null}
                       {model.capabilities?.length ? (
                         <span className="flex flex-wrap gap-1">
                           {model.capabilities.map((capability) => (

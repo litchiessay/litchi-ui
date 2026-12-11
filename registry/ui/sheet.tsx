@@ -56,12 +56,12 @@ export interface SheetContentProps
 
 const sideClassMap: Record<SheetSide, string> = {
   right:
-    "lui-sheet-right inset-y-0 right-0 h-full w-[min(92vw,420px)] border-l rounded-l-[var(--lui-radius-dialog)]",
+    "lui-sheet-right inset-y-0 right-0 h-full w-[min(92vw,420px)] rounded-l-[var(--lui-radius-dialog)]",
   left:
-    "lui-sheet-left inset-y-0 left-0 h-full w-[min(92vw,420px)] border-r rounded-r-[var(--lui-radius-dialog)]",
+    "lui-sheet-left inset-y-0 left-0 h-full w-[min(92vw,420px)] rounded-r-[var(--lui-radius-dialog)]",
   bottom:
-    "lui-sheet-bottom inset-x-0 bottom-0 w-full border-t rounded-t-[var(--lui-radius-dialog)]",
-  top: "lui-sheet-top inset-x-0 top-0 w-full border-b rounded-b-[var(--lui-radius-dialog)]",
+    "lui-sheet-bottom inset-x-0 bottom-0 w-full rounded-t-[var(--lui-radius-dialog)]",
+  top: "lui-sheet-top inset-x-0 top-0 w-full rounded-b-[var(--lui-radius-dialog)]",
 }
 
 function SheetContent({
@@ -80,7 +80,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 overflow-y-auto border-[var(--lui-border-strong)] bg-[var(--lui-surface-elevated)] p-6 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
+          "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-[var(--lui-surface-elevated)] p-6 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           sideClassMap[side],
           className
         )}

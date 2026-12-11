@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Code2, ChevronDown, ChevronUp } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils"
 
 export interface ShowcaseSectionProps {
   id: string
-  index?: string
   title: string
   description: string
   registryItem: string
@@ -15,13 +14,10 @@ export interface ShowcaseSectionProps {
   usageCode: string
   children: React.ReactNode
   headingLevel?: 2 | 3
-  className?: string
-  stageClassName?: string
 }
 
 export function ShowcaseSection({
   id,
-  index,
   title,
   description,
   registryItem,
@@ -29,8 +25,6 @@ export function ShowcaseSection({
   usageCode,
   children,
   headingLevel = 2,
-  className,
-  stageClassName,
 }: ShowcaseSectionProps) {
   const [showCode, setShowCode] = React.useState(false)
   const panelId = React.useId()
@@ -43,39 +37,26 @@ export function ShowcaseSection({
       id={id}
       tabIndex={-1}
       aria-labelledby={`${id}-title`}
-      className={cn("flex min-w-0 flex-col gap-4 outline-none", className)}
+      className="flex min-w-0 flex-col gap-4 outline-none"
     >
-      <div className={cn(
-        "min-w-0 gap-3",
-        headingLevel === 3
-          ? "grid grid-cols-[minmax(0,1fr)_auto] items-start"
-          : "flex flex-col sm:flex-row sm:items-end sm:justify-between"
-      )}>
-        <div className="flex min-w-0 flex-col gap-1">
-          <div className="flex items-center gap-2.5">
-            {index ? (
-              <span className="font-mono text-[11.5px] font-medium tracking-wider text-[var(--lui-fg-subtle)]">
-                {index}
-              </span>
-            ) : null}
-            <Heading id={`${id}-title`} className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--lui-fg)]">
-              {title}
-            </Heading>
-          </div>
-          <p className="max-w-2xl text-[14px] leading-relaxed text-[var(--lui-fg-muted)]">
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-5 gap-y-1">
+        <div className="flex min-w-0 flex-col gap-1 sm:flex-1">
+          <Heading id={`${id}-title`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--lui-fg)] sm:text-[19px]">
+            {title}
+          </Heading>
+          <p className="max-w-xl text-[14px] leading-relaxed text-[var(--lui-fg-muted)]">
             {description}
           </p>
         </div>
 
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           onClick={() => setShowCode((prev) => !prev)}
           aria-expanded={showCode}
           aria-controls={panelId}
-          icon={<Code2 />}
-          iconRight={showCode ? <ChevronUp /> : <ChevronDown />}
-          className="self-start max-md:min-h-10"
+          iconRight={<ChevronDown aria-hidden="true" className={cn(showCode && "rotate-180")} strokeWidth={1.5} />}
+          className="-ml-2 gap-1.5 px-2 max-md:min-h-11 sm:-mr-2 sm:ml-0"
         >
           {showCode ? "Hide code" : "Install & code"}
         </Button>
@@ -83,30 +64,17 @@ export function ShowcaseSection({
 
       <div
         className={cn(
-          "site-stage-grid rounded-[var(--lui-radius-card)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-5 sm:p-7 [box-shadow:var(--lui-shadow-card)]",
-          stageClassName
+          "min-w-0 rounded-[var(--lui-radius-card)] bg-[var(--lui-surface-subtle)] [--lui-tool-stack-ring:var(--lui-surface-subtle)]",
+          headingLevel === 3 ? "px-6 py-12 sm:px-10" : "px-5 py-7 sm:px-8 sm:py-8"
         )}
       >
         {children}
       </div>
 
       {showCode ? (
-        <div id={panelId} className={cn("lui-blur-in grid min-w-0 gap-3", headingLevel === 2 && "lg:grid-cols-12")}>
-          <div className={cn("min-w-0", headingLevel === 2 && "lg:col-span-5")}>
-            <CodeBlock
-              filename="Install via shadcn CLI"
-              language="bash"
-              code={installCmd}
-            />
-          </div>
-          <div className={cn("min-w-0", headingLevel === 2 && "lg:col-span-7")}>
-            <CodeBlock
-              filename={`${registryItem}.tsx`}
-              language="tsx"
-              code={usageCode}
-              showLineNumbers
-            />
-          </div>
+        <div id={panelId} className="lui-blur-in grid min-w-0 gap-3">
+          <CodeBlock filename="Install via shadcn CLI" language="bash" code={installCmd} wrapLines />
+          <CodeBlock filename={`${registryItem}.tsx`} language="tsx" code={usageCode} showLineNumbers />
         </div>
       ) : null}
     </section>

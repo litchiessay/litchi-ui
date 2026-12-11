@@ -8,8 +8,7 @@ import { CitationPill } from "@/ai/citation-pill"
 import { Message, MessageActions, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "@/ai/message"
 import { ModelPicker, type ModelPickerGroup } from "@/ai/model-picker"
 import { ThinkingLoader, type ThinkingLoaderProps } from "@/ai/thinking-loader"
-import { ToolCallCard, ToolCallGroup, type ToolCallCardProps, type ToolCallGroupProps } from "@/ai/tool-call-card"
-import { Badge } from "@/components/ui/badge"
+import { ToolCallGroup, type ToolCallCardProps, type ToolCallGroupProps } from "@/ai/tool-call-card"
 import { Button } from "@/components/ui/button"
 
 const phases = ["Reading the draft…", "Checking the thesis…", "Finding a revision example…"]
@@ -29,17 +28,20 @@ export function ThinkingLoaderDemo() {
   }, [status])
 
   return (
-    <div className="flex min-w-0 flex-col items-start gap-4">
-      <div className="w-full rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] p-3.5">
+    <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-col gap-6">
+      <Message role="user">
+        <MessageContent>Where could I add more detail to my essay?</MessageContent>
+      </Message>
+      <div className="flex min-w-0 flex-col items-start">
         <ThinkingLoader status={status} phases={phases} phaseIntervalMs={700} durationMs={duration}>
           {status === "error" ? "The draft could not be read. Run the review to try again." : "The review traced the main claim to paragraph 2 and found one place to add a concrete detail."}
         </ThinkingLoader>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setStatus("thinking")} disabled={status === "thinking"}>
+      <div className="-ml-2 flex flex-wrap items-center gap-1">
+        <Button variant="ghost" size="sm" className="px-2 max-md:min-h-11" onClick={() => setStatus("thinking")} disabled={status === "thinking"}>
           Run thinking
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => setStatus("error")}>Simulate failure</Button>
+        <Button variant="ghost" size="sm" className="px-2 max-md:min-h-11" onClick={() => setStatus("error")}>Simulate failure</Button>
       </div>
     </div>
   )
@@ -54,14 +56,8 @@ const passages = {
   ],
 }
 
-const toolHistory = [
-  { id: "outline", name: "read_outline", summary: "Read the section map", status: "success", durationMs: 380, result: { sections: 5 } },
-  { id: "passages", name: "find_passages", summary: "Find thesis evidence", status: "success", durationMs: 1420, result: passages },
-  { id: "rubric", name: "load_rubric", summary: "Load review criteria", status: "success", durationMs: 600, result: { version: "Writing review", criteria: ["Thesis", "Detail", "Structure"] } },
-] satisfies ToolCallGroupProps["calls"]
-
 export function ToolCallDemo() {
-  const [startedAt] = React.useState(Date.now)
+  const [startedAt] = React.useState(() => Date.now() - 800)
   const [scanDuration, setScanDuration] = React.useState<number>()
   const [retry, setRetry] = React.useState<{ status: ToolCallCardProps["status"]; startedAt?: number }>({ status: "error" })
 
@@ -71,46 +67,53 @@ export function ToolCallDemo() {
     return () => window.clearTimeout(timer)
   }, [retry])
 
+  const calls: ToolCallGroupProps["calls"] = [
+    {
+      id: "passages",
+      name: "find_passages",
+      summary: "Found evidence for the main claim",
+      icon: <FileSearch />,
+      status: "success",
+      durationMs: 1500,
+      args: { query: "A change in perspective", maxMatches: 3 },
+      result: passages,
+    },
+    {
+      id: "scan",
+      name: "scan_draft",
+      summary: scanDuration === undefined ? "Reading drafts/river-walk.md" : "Read five paragraphs",
+      icon: <ScanText />,
+      status: scanDuration === undefined ? "running" : "success",
+      startedAt,
+      durationMs: scanDuration,
+      args: { path: "drafts/river-walk.md" },
+      result: scanDuration === undefined ? undefined : { paragraphs: 5 },
+      children: scanDuration === undefined ? (
+        <Button variant="secondary" size="sm" className="self-start" onClick={() => setScanDuration(Date.now() - startedAt)}>
+          Complete scan
+        </Button>
+      ) : null,
+    },
+    {
+      id: "rubric",
+      name: "load_rubric",
+      summary: "Load the writing criteria",
+      icon: <BookOpen />,
+      status: retry.status,
+      startedAt: retry.startedAt,
+      durationMs: retry.status === "success" ? 950 : undefined,
+      error: "The rubric service timed out.",
+      onRetry: () => setRetry({ status: "running", startedAt: Date.now() }),
+      result: retry.status === "success" ? { criteria: ["Thesis", "Detail", "Structure"] } : undefined,
+    },
+  ]
+
   return (
-    <div className="flex min-w-0 flex-col gap-2.5">
-      <ToolCallCard
-        name="scan_draft"
-        summary="Read paragraph structure"
-        icon={<ScanText className="size-4" />}
-        status={scanDuration === undefined ? "running" : "success"}
-        startedAt={startedAt}
-        durationMs={scanDuration}
-        args={{ path: "drafts/river-walk.md" }}
-        result={scanDuration === undefined ? undefined : { paragraphs: 5 }}
-      >
-        {scanDuration === undefined ? (
-          <Button variant="secondary" size="sm" className="self-start" onClick={() => setScanDuration(Date.now() - startedAt)}>
-            Complete scan
-          </Button>
-        ) : null}
-      </ToolCallCard>
-      <ToolCallCard
-        name="find_passages"
-        summary="Find thesis evidence"
-        icon={<FileSearch className="size-4" />}
-        status="success"
-        durationMs={1420}
-        args={{ query: "A change in perspective", maxMatches: 3 }}
-        result={passages}
-      />
-      <ToolCallCard
-        name="load_rubric"
-        summary="Load review criteria"
-        icon={<BookOpen className="size-4" />}
-        status={retry.status}
-        startedAt={retry.startedAt}
-        durationMs={retry.status === "success" ? 950 : undefined}
-        error="The rubric service timed out."
-        openOnError
-        onRetry={() => setRetry({ status: "running", startedAt: Date.now() })}
-        result={retry.status === "success" ? { criteria: ["Thesis", "Detail", "Structure"] } : undefined}
-      />
-      <ToolCallGroup calls={toolHistory} durationMs={2400} className="mt-0.5" />
+    <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-col gap-6">
+      <Message role="user">
+        <MessageContent>Find the passages that support my main claim and check them against the rubric.</MessageContent>
+      </Message>
+      <ToolCallGroup calls={calls} durationMs={scanDuration} defaultOpen />
     </div>
   )
 }
@@ -166,8 +169,8 @@ function SourceExcerpt({ selected }: { selected: SourceId | null }) {
   return (
     <div aria-live="polite" className="min-w-0 max-w-full">
       {source ? (
-        <blockquote className="lui-blur-in flex flex-col gap-1 rounded-[var(--lui-radius-item)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] px-3 py-2.5 text-[13px] text-[var(--lui-fg)]">
-          <span className="text-[12px] font-medium text-[var(--lui-fg-secondary)]">{source.context}</span>
+        <blockquote className="lui-blur-in flex flex-col gap-1 border-l border-[var(--lui-border)] py-1 pl-3.5 text-[14px] leading-relaxed text-[var(--lui-fg)]">
+          <span className="text-[12px] font-medium text-[var(--lui-fg-muted)]">{source.context}</span>
           <span>{source.snippet}</span>
         </blockquote>
       ) : null}
@@ -179,7 +182,7 @@ export function CitationPillDemo() {
   const [selected, setSelected] = React.useState<SourceId>("essay")
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-col gap-4">
       <SourcePills selected={selected} onSelect={setSelected} />
       <SourceExcerpt selected={selected} />
     </div>
@@ -191,9 +194,9 @@ export function ModelPickerDemo() {
   const selected = models.find((option) => option.id === model)
 
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-3">
-      <ModelPicker variant="glass" groups={modelGroups} value={model} onValueChange={setModel} />
-      <div role="status" className="min-w-0 text-[13px] text-[var(--lui-fg-secondary)]">{selected?.description}</div>
+    <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-wrap items-center gap-x-3.5 gap-y-2">
+      <ModelPicker groups={modelGroups} value={model} onValueChange={setModel} />
+      <div role="status" className="min-w-0 text-[14px] text-[var(--lui-fg-muted)]">{selected?.description}</div>
     </div>
   )
 }
@@ -290,14 +293,7 @@ export function ChatComposerDemo() {
   }
 
   return (
-    <div className="mx-auto flex w-full min-w-0 max-w-[44rem] flex-col gap-3.5 rounded-[var(--lui-radius-card)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface)] p-3 [box-shadow:var(--lui-shadow-card)] sm:p-4.5">
-      <header className="flex items-center justify-between gap-2 border-b border-[var(--lui-border)] pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--lui-radius-pill)] bg-[var(--lui-surface-muted)] text-[var(--lui-fg-secondary)]"><BookOpen aria-hidden="true" className="size-4" /></span>
-          <h4 className="text-sm font-semibold">Writing review</h4>
-        </div>
-        <Badge variant="outline" dot={streaming} pulse={streaming} role="status">{streaming ? "Responding" : "Ready"}</Badge>
-      </header>
+    <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-col gap-6">
       <div ref={thread} className="max-h-88 min-w-0 overflow-y-auto px-1 py-1" aria-label="Conversation" tabIndex={0}>
         <MessageGroup>
           <Message role="user">
@@ -321,7 +317,7 @@ export function ChatComposerDemo() {
                 {turn.prompt ? <MessageContent>{turn.prompt}</MessageContent> : null}
               </Message>
               <Message role="assistant">
-                <MessageHeader><MessageAvatar /> Essay assistant <Badge variant="secondary">{turn.model}</Badge></MessageHeader>
+                <MessageHeader><MessageAvatar /> Essay assistant <span className="font-normal">· {turn.model}</span></MessageHeader>
                 <MessageContent streaming={turn.status === "streaming"}>{turn.answer}</MessageContent>
                 {turn.status === "stopped" ? <MessageFooter role="status">Response stopped</MessageFooter> : null}
                 {turn.status !== "streaming" && turn.answer ? <MessageActions copyText={turn.answer} visibility="hover" /> : null}
@@ -347,8 +343,8 @@ export function ChatComposerDemo() {
         ) : null}
         toolbarStart={
           <>
-            <Button size="icon" variant="secondary" aria-label="Add attachment" title="Add attachment" icon={<Paperclip aria-hidden="true" />} onClick={() => fileInput.current?.click()} />
-            <ModelPicker groups={modelGroups} value={model} onValueChange={setModel} />
+            <Button size="icon" variant="ghost" aria-label="Add attachment" title="Add attachment" icon={<Paperclip aria-hidden="true" strokeWidth={1.65} />} onClick={() => fileInput.current?.click()} />
+            <ModelPicker variant="ghost" groups={modelGroups} value={model} onValueChange={setModel} />
           </>
         }
       />
@@ -366,7 +362,7 @@ export function MessageDemo() {
   }, [attachment])
 
   return (
-    <MessageGroup className="rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface)] p-3.5">
+    <MessageGroup className="mx-auto w-full max-w-[600px]">
       <Message role="system">
         <MessageContent>Review started for River Walk</MessageContent>
       </Message>
@@ -413,30 +409,26 @@ export function ApprovalCardDemo() {
   }, [loading])
 
   return (
-    <div className="mx-auto flex w-full min-w-0 max-w-[44rem] flex-col items-start gap-3">
+    <div className="mx-auto flex w-full max-w-[530px] min-w-0 flex-col items-start gap-3">
       <ApprovalCard
         className="w-full"
         status={status}
         loading={loading}
-        title="Save the revision notes"
-        description="The agent will write a Markdown note beside the draft in this workspace."
+        title="Save the revision notes?"
+        metadata="Writing · notes/revision.md"
         risk="medium"
         details={[
-          { label: "Workspace", value: "Writing review" },
-          { label: "Destination", value: <code>notes/revision.md</code> },
+          { label: "Operation", value: "Write a Markdown note" },
         ]}
         code={`printf '%s\\n' 'Add a detail to paragraph 2.' > notes/revision.md`}
         onApprove={() => setLoading("approve")}
         onReject={() => setLoading("reject")}
       />
-      <Button
-        variant="secondary"
-        size="sm"
-        disabled={status === "pending" && !loading}
-        onClick={() => { setLoading(false); setStatus("pending") }}
-      >
-        Reset approval
-      </Button>
+      {status !== "pending" || loading ? (
+        <Button variant="ghost" size="sm" className="max-md:min-h-11" onClick={() => { setLoading(false); setStatus("pending") }}>
+          Reset approval
+        </Button>
+      ) : null}
     </div>
   )
 }
