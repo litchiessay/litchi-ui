@@ -85,7 +85,7 @@ Use `size="sm"` (32px), `size="md"` (38px, default), or `size="lg"` (44px) to al
 
 | Component | What you can try |
 | --- | --- |
-| [AgentPlan](https://litchiessay.github.io/litchi-ui/#agent-plan) | Trace the Enter key through ChatComposer, simulate a failure, and retry the current step. |
+| [AgentPlan](https://litchiessay.github.io/litchi-ui/#agent-plan) | Grade 26 essays or trace the Enter key through ChatComposer. Interrupt a step and resume it. |
 | [CitedAnswer & InlineCitation](https://litchiessay.github.io/litchi-ui/#cited-answer) | Check a Chinese essay or English code explanation against its sources. Copy the answer with numbered references. |
 | [DecisionInbox](https://litchiessay.github.io/litchi-ui/#decision-inbox) | Answer three questions, undo a choice, and watch the next question open. Reset to replay. |
 | ThinkingLoader | Run a phased thought, check its duration, and open the summary. |
@@ -100,7 +100,9 @@ Every AI showcase includes copyable installation and usage examples. [Try the AI
 
 ### M4 workflow components
 
-Give `AgentPlan` a stable ID for each step. The host owns progress and retries. Only completed steps advance the progress bar. Pass `startedAt` in epoch milliseconds for live timing and `durationMs` for finished steps.
+Give each `AgentPlan` step a stable `id`. Update `progress: { current: 12, total: 26, unit: "篇" }` to display `12/26 篇`. The overall bar counts completed steps plus the fraction of each running or waiting step. Keep the same progress on error and retry to resume from the last count.
+
+Use `progressText: "4.2 / 12 MB"` alone for a text label or alongside `progress` to override the counter while keeping both bars. Steps without a counter can show a live timer using `startedAt` in epoch milliseconds. Pass `durationMs` to show elapsed time alongside a completed count.
 
 `CitedAnswer` pairs each `sourceId` in the answer with a `CitedSource.id`. The same source can appear more than once. Use `onOpenSource` to show the original passage or navigate to a file.
 

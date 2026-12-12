@@ -301,7 +301,7 @@
       "name": "agent-plan",
       "type": "registry:ui",
       "title": "Agent Plan",
-      "description": "Collapsible progress timeline with live step timing, input requests, retries and a footer slot.",
+      "description": "Collapsible timeline with per-step counters, overall progress, live timing, input requests, retries and a footer slot.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",

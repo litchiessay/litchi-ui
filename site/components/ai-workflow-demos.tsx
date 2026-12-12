@@ -12,6 +12,14 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import imeCode from "@/lib/use-ime-composition.ts?raw"
 
+const essayCount = 26
+const grading = [
+  { id: "upload", title: "作文上传", durationMs: 1800 },
+  { id: "ocr", title: "OCR 识别与分段", durationMs: 2400 },
+  { id: "score", title: "逐篇评分与批注", durationMs: 3200 },
+  { id: "report", title: "生成班级讲评摘要", durationMs: 2000 },
+]
+
 const trace = [
   { id: "composer", title: "Locate ChatComposer", durationMs: 650 },
   { id: "handler", title: "Find the Enter handler", durationMs: 920 },
@@ -20,33 +28,68 @@ const trace = [
 ]
 
 export function AgentPlanDemo() {
-  const [run, setRun] = React.useState<{ index: number; status: "preview" | "running" | "error" | "done"; startedAt?: number }>({
-    index: 2, status: "preview",
-  })
+  return (
+    <Tabs defaultValue="essay" className="mx-auto w-full max-w-[560px] gap-5">
+      <TabsList aria-label="Plan example">
+        <TabsTrigger value="essay">作文批改</TabsTrigger>
+        <TabsTrigger value="code">Code trace</TabsTrigger>
+      </TabsList>
+      <TabsContent value="essay"><PlanExample scenario="essay" /></TabsContent>
+      <TabsContent value="code"><PlanExample scenario="code" /></TabsContent>
+    </Tabs>
+  )
+}
 
-  function start(index: number) {
-    setRun({ index, status: "running", startedAt: Date.now() })
+function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
+  const batch = scenario === "essay"
+  const plan = batch ? grading : trace
+  const preview = batch ? { index: 0, current: 12 } : { index: 2, current: 0 }
+  const [run, setRun] = React.useState<{
+    index: number
+    current: number
+    status: "preview" | "running" | "error" | "done"
+    startedAt?: number
+  }>({ ...preview, status: "preview" })
+
+  function start(index: number, current = 0) {
+    setRun({ index, current, status: "running", startedAt: Date.now() })
   }
 
   React.useEffect(() => {
     if (run.status !== "running") return
+    const duration = plan[run.index].durationMs
+    const counting = batch && run.current < essayCount
+    // Let the final fill reach 26/26 before moving to the next step.
+    const delay = counting ? duration / essayCount : batch ? 180 : duration
     const timer = window.setTimeout(() => {
+      if (counting) {
+        setRun({ ...run, current: run.current + 1 })
+        return
+      }
       const next = run.index + 1
-      if (next < trace.length) start(next)
-      else setRun({ index: next, status: "done" })
-    }, trace[run.index].durationMs)
+      if (next < plan.length) start(next)
+      else setRun({ index: next, current: 0, status: "done" })
+    }, delay)
     return () => window.clearTimeout(timer)
-  }, [run])
+  }, [batch, plan, run])
 
-  const steps = trace.map<AgentPlanStep>((step, index) => {
-    if (index < run.index) return { ...step, status: "completed" }
+  const steps = plan.map<AgentPlanStep>((step, index) => {
     if (index > run.index) return { ...step, status: "pending" }
+    const progress = batch ? { current: index < run.index ? essayCount : run.current, total: essayCount } : undefined
+    if (index < run.index) return { ...step, status: "completed", progress }
     if (run.status === "error") {
-      return { ...step, status: "error", error: "The source file timed out.", onRetry: () => start(index) }
+      return {
+        ...step,
+        status: "error",
+        progress,
+        error: batch ? "连接中断，已保留进度。" : "The source file timed out.",
+        onRetry: () => start(index, run.current),
+      }
     }
     return {
       ...step,
       status: "running",
+      progress,
       startedAt: run.startedAt,
       detail: step.id === "ime" ? "Following the key event through useImeComposition." : undefined,
     }
@@ -54,14 +97,18 @@ export function AgentPlanDemo() {
 
   return (
     <AgentPlan
-      className="mx-auto w-full max-w-[560px]"
-      title="Trace the Enter key"
-      subtitle="codemdr · registry/ai/chat-composer.tsx"
+      title={batch ? "批量批改作文" : "Trace the Enter key"}
+      subtitle={batch ? `七年级（2）班 · 《河边散步》 · ${essayCount} 篇` : "codemdr · registry/ai/chat-composer.tsx"}
       steps={steps}
       footer={
         <ActionBar compact>
           <Button size="sm" variant="secondary" onClick={() => start(0)} disabled={run.status === "running"}>Run plan</Button>
-          <Button size="sm" variant="ghost" onClick={() => setRun({ index: run.status === "done" ? 2 : run.index, status: "error" })} disabled={run.status === "error"}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setRun({ ...(run.status === "done" ? preview : run), status: "error" })}
+            disabled={run.status === "error"}
+          >
             Simulate error
           </Button>
         </ActionBar>

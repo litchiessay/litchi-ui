@@ -15,24 +15,27 @@ export const AI_SHOWCASES = [
   {
     id: "agent-plan",
     label: "AgentPlan",
-    description: "Run a code trace, interrupt a step, and retry it without losing progress.",
+    description: "Grade 26 essays or trace a keypress. Interrupt a step and retry from where it stopped.",
     Demo: AgentPlanDemo,
-    code: `import { useState } from "react"
-import { AgentPlan } from "@/components/ui/agent-plan"
+    code: `import { AgentPlan } from "@/components/ui/agent-plan"
 
-export function Example() {
-  const [ready, setReady] = useState(false)
+export function Example({ recognized = 12 }: { recognized?: number }) {
   return (
     <AgentPlan
-      title="Review the draft"
+      title="批量批改作文"
       steps={[
-        { id: "read", title: "Read the draft", status: "completed", durationMs: 820 },
         {
-          id: "check",
-          title: "Check the rubric",
-          status: ready ? "completed" : "waiting",
-          actionLabel: ready ? undefined : "Confirm rubric",
-          onAction: () => setReady(true),
+          id: "upload",
+          title: "作文上传",
+          status: "completed",
+          progressText: "12 MB",
+          durationMs: 1800,
+        },
+        {
+          id: "ocr",
+          title: "OCR 识别与分段",
+          status: recognized >= 26 ? "completed" : "running",
+          progress: { current: recognized, total: 26, unit: "篇" },
         },
       ]}
     />
