@@ -18,7 +18,7 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
-      "@/components/ui/*": ["./registry/ui/*"],
+      "@/components/ui/*": ["./registry/ui/*", "./registry/ai/*"],
       "@/lib/*": ["./registry/lib/*"],
       "@/theme/*": ["./registry/theme/*"],
       "@site/*": ["./site/*"],

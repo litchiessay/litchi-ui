@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import tailwindcss from "@tailwindcss/vite"
@@ -18,6 +19,13 @@ export default defineConfig({
   },
   resolve: {
     alias: [
+      // shadcn installs both sets of primitives into the consumer's UI alias.
+      ...readdirSync(path.resolve(__dirname, "registry/ai"))
+        .filter((file) => file.endsWith(".tsx"))
+        .map((file) => ({
+          find: "@/components/ui/" + path.basename(file, ".tsx"),
+          replacement: path.resolve(__dirname, "registry/ai", file),
+        })),
       {
         find: "@/components/ui",
         replacement: path.resolve(__dirname, "./registry/ui"),

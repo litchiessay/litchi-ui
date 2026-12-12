@@ -5,8 +5,25 @@
 Install any item with `npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/<name>.json`. The CLI resolves item dependencies and writes UI components to the app's `aliases.ui` directory. Import the installed `src/styles/litchi-theme.css` from the app's root stylesheet after Tailwind. Set `data-brand="litchi-blue"` and optionally `data-theme="dark"` on the document root so portals inherit the same tokens.
 
 - [Interactive preview and AI playgrounds](https://litchiessay.github.io/litchi-ui/#ai-components)
+- [Full-page block previews](https://litchiessay.github.io/litchi-ui/#blocks)
 - [Generated registry manifest](https://litchiessay.github.io/litchi-ui/r/registry.json)
 - [Agent usage and integration skill](https://github.com/litchiessay/litchi-ui/blob/main/skills/litchi-ui/SKILL.md)
+
+## Full-page blocks (4)
+
+```bash
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/app-shell-flat.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/ai-chat-overview.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/ai-chat-progress.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/ai-chat-run.json
+```
+
+1. [app-shell-flat](https://litchiessay.github.io/litchi-ui/r/app-shell-flat.json) — Place children inside `AppShellFlat`. Supply `brand`, `sidebarHeader`, `sidebarFooter`, `headerLeft`, `headerRight`, optional `inspector` and `inspectorTitle`. Pass `navGroups` with `id`, optional `label` and `items`. An item has `id`, `label`, optional `icon`, `badge`, `meta`, `status` (idle/running/attention/done), `active` and `onSelect`. Use `defaultSidebarOpen` / `defaultInspectorOpen` for docked defaults or control each with `sidebarOpen` / `onSidebarOpenChange` and `inspectorOpen` / `onInspectorOpenChange`.
+2. [ai-chat-overview](https://litchiessay.github.io/litchi-ui/r/ai-chat-overview.json) — Give `AiChatOverview` a `title`, `description`, `modelPicker`, `composer`, `onAttach` and `onSubmit(text)`. A starter has `id`, `label`, `prompt`, optional `icon`. Use `recentRuns` with `id`, `title`, `status` and optional `meta`, plus `onSelectRun(run)`.
+3. [ai-chat-progress](https://litchiessay.github.io/litchi-ui/r/ai-chat-progress.json) — Give `AiChatProgress` the user `prompt` and `onSubmit`. Pass ThinkingLoader, AgentPlan, ToolCallGroup and CitedAnswer props as `thinking`, `plan`, `tools` and `answer`. Add `history` above or children below. `stage` and `controls` appear above the scroll area. `streaming` and `onStop` control the pinned ChatComposer.
+4. [ai-chat-run](https://litchiessay.github.io/litchi-ui/r/ai-chat-run.json) — `AiChatRun` includes AppShellFlat and AiChatProgress. Provide `title`, Badge props via `status`, ModelPicker props via `modelPicker`, and `progress`. Use `inbox` or `approval` for decisions. Numbered citations select the matching `progress.answer.sources` entry by ID and open the source tab. Pass `onSelectSource(source)` for notifications and `renderExcerpt(source)` for document text or code.
+
+Use `embedded` to fit a bounded parent, e.g. `<AppShellFlat><AiChatOverview embedded title="Start" onSubmit={send} /></AppShellFlat>`. Standalone blocks use 100vh with a 100dvh enhancement. The 248px navigation becomes a Sheet below 768px and the 352px inspector below 1000px of frame width. The host owns execution, storage and approval results.
 
 ## Theme and libraries
 

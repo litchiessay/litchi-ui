@@ -22,6 +22,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Heading, Text } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { AI_SHOWCASES, AiShowcase } from "@site/components/ai-showcase"
+import { BLOCKS, BlockShowcase } from "@site/components/block-showcase"
 import {
   ActionBarDemo,
   BadgeDemo,
@@ -71,7 +72,8 @@ function ComponentNavGroup({ id, label, items }: {
         href={`#${id}`}
         className="lui-focus-ring lui-text-meta inline-flex min-h-8 items-center whitespace-nowrap rounded-[var(--lui-radius-pill)] px-2 text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] max-md:min-h-10 sm:px-3"
       >
-        {label}
+        <span className="hidden sm:inline">{label}</span>
+        <span className="sm:hidden">{label.split(" ")[0]}{id === "blocks" && " (" + items.length + ")"}</span>
       </a>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
@@ -267,8 +269,10 @@ export function Example() {
 }
 
 export function App() {
-  const [theme, setTheme] = React.useState<ThemeMode>("light")
-  const [brand, setBrand] = React.useState<BrandPreset>("neutral")
+  const params = new URLSearchParams(window.location.search)
+  const preview = BLOCKS.find(({ id }) => id === params.get("block"))
+  const [theme, setTheme] = React.useState<ThemeMode>(params.get("theme") === "dark" ? "dark" : "light")
+  const [brand, setBrand] = React.useState<BrandPreset>(params.get("brand") === "litchi-blue" ? "litchi-blue" : "neutral")
   const [heroState, setHeroState] = React.useState<"idle" | "running" | "ready">("idle")
   const [heroTab, setHeroTab] = React.useState("tactile")
   const [heroGlassOpen, setHeroGlassOpen] = React.useState(false)
@@ -337,10 +341,12 @@ export function App() {
     window.setTimeout(() => setCliCopied(false), 1800)
   }
 
+  if (preview) return <preview.Demo embedded={false} />
+
   return (
     <div className="min-h-screen bg-[var(--lui-bg)] text-[var(--lui-fg)]">
       <header className="sticky top-0 z-40 border-b border-[var(--lui-border)] bg-[var(--lui-bg)]">
-        <div className="mx-auto grid max-w-[928px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 sm:px-6 md:grid-cols-[auto_1fr_auto] md:gap-x-3">
+        <div className="mx-auto grid max-w-[1248px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-x-3">
           <div className="flex min-w-0 items-center gap-3 py-2.5 md:h-15">
             <a
               href="#top"
@@ -355,9 +361,10 @@ export function App() {
             </a>
           </div>
 
-          <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 border-t border-[var(--lui-border)] py-0.5 md:order-none md:col-span-1 md:justify-center md:border-0">
+          <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-2 border-t border-[var(--lui-border)] py-0.5 lg:order-none lg:col-span-1 lg:justify-center lg:border-0">
             <ComponentNavGroup id="core-primitives" label="Core primitives" items={CORE_ITEMS} />
             <ComponentNavGroup id="ai-components" label="AI components" items={AI_SHOWCASES} />
+            <ComponentNavGroup id="blocks" label={`Blocks (${BLOCKS.length})`} items={BLOCKS} />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -420,8 +427,8 @@ export function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto flex max-w-[928px] flex-col gap-14 px-4 pt-12 pb-24 sm:gap-16 sm:px-6 sm:pt-16">
-        <section aria-labelledby="hero-title" className="flex flex-col items-start gap-7">
+      <main id="top" className="mx-auto flex max-w-[1248px] flex-col gap-14 px-4 pt-12 pb-24 sm:gap-16 sm:px-6 sm:pt-16">
+        <section aria-labelledby="hero-title" className="mx-auto flex w-full max-w-[880px] flex-col items-start gap-7">
           <div className="flex flex-col gap-4">
             <Heading level="display" id="hero-title" className="max-w-[680px] text-balance">
               Interface components for AI workflows
@@ -468,7 +475,7 @@ export function App() {
           </div>
         </section>
 
-        <div id="core-primitives" className="flex min-w-0 flex-col gap-12 sm:gap-14">
+        <div id="core-primitives" className="mx-auto flex w-full max-w-[880px] min-w-0 flex-col gap-12 sm:gap-14">
           <ShowcaseSection
             id="typography"
             title="Typography"
@@ -597,6 +604,7 @@ export function App() {
           </ShowcaseSection>
         </div>
         <AiShowcase />
+        <BlockShowcase theme={theme} brand={brand} />
       </main>
 
       {/* Footer */}
@@ -605,7 +613,7 @@ export function App() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[var(--lui-fg)]">Litchi UI</span>
             <span>·</span>
-            <span>{CORE_ITEMS.length} core groups · {AI_SHOWCASES.length} AI groups</span>
+            <span>{CORE_ITEMS.length} core groups · {AI_SHOWCASES.length} AI groups · {BLOCKS.length} blocks</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a

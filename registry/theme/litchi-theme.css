@@ -41,6 +41,7 @@
 
   /* Surface & Canvas */
   --lui-bg: #fafafa;
+  --lui-canvas: var(--lui-surface);
   --lui-surface: #ffffff;
   --lui-surface-elevated: #ffffff;
   --lui-subtle: #f3f3f4;
@@ -265,6 +266,7 @@
 .dark,
 [data-theme="dark"] {
   --lui-bg: #0b0b0d;
+  --lui-canvas: #111114;
   --lui-surface: #141417;
   --lui-surface-elevated: #19191c;
   --lui-subtle: #202024;
@@ -851,6 +853,24 @@
 
 .lui-popover-content[data-state="closed"] {
   animation: lui-popover-out 120ms var(--lui-ease-out) forwards;
+}
+
+/* Only full-page blocks own viewport height. Embedded previews inherit it. */
+.lui-block {
+  --lui-surface: var(--lui-canvas);
+  --lui-tool-stack-ring: var(--lui-surface);
+  background-color: var(--lui-surface);
+  color: var(--lui-fg);
+}
+
+.lui-block-viewport {
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .lui-block-viewport {
+    height: 100dvh;
+  }
 }
 
 .lui-sheet-right[data-state="open"] {

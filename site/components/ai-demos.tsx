@@ -120,7 +120,7 @@ export function ToolCallDemo() {
   )
 }
 
-const modelGroups: readonly ModelPickerGroup[] = [
+export const modelGroups: readonly ModelPickerGroup[] = [
   {
     label: "Writing",
     models: [

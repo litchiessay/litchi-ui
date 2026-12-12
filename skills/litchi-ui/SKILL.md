@@ -1,6 +1,6 @@
 ---
 name: litchi-ui
-description: Install and compose the Litchi UI shadcn registry in React 19 and Tailwind v4 apps. Use for codemdr or oh-my-essay Web interfaces that need searchable selects, tables, date pickers, chat, tool activity, citations, model selection, attachments, or human approvals with WeChat WebView compatibility.
+description: Install and compose the Litchi UI shadcn registry in React 19 and Tailwind v4 apps. Use for codemdr or oh-my-essay Web interfaces that need full-page chat blocks, responsive workspaces, searchable selects, tables, date pickers, tool activity, citations, model selection, attachments, or human approvals with WeChat WebView compatibility.
 ---
 
 # Litchi UI
@@ -29,6 +29,7 @@ For repeated installs, merge the namespace into the app's existing `components.j
 npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
 npx shadcn@latest add @litchi/agent-plan @litchi/cited-answer @litchi/decision-inbox
 npx shadcn@latest add @litchi/combobox @litchi/data-table @litchi/date-picker @litchi/date-range-picker
+npx shadcn@latest add @litchi/app-shell-flat @litchi/ai-chat-overview @litchi/ai-chat-progress @litchi/ai-chat-run
 ```
 
 ### Adopt in an existing shadcn project
@@ -101,6 +102,32 @@ import { Button } from "@/components/ui/button"
 - Give rows a stable `id` or provide `getRowId`. The index fallback suits static lists only. Enable `searchable`, add filters to `toolbarExtra` and set `pageSize` for client-side pagination. With `selectable`, the header selects the current page. `selectionActions(rows, clear)` includes selected rows across pages and searches. Call `clear()` after a successful operation. The table ref targets the native table.
 - Both date pickers install `@litchi/calendar`. Use local `Date` objects and day-level inclusive `min` and `max` bounds. Set `isDateDisabled` to rule out individual endpoints. Pass `locale="zh-CN"` and `weekStartsOn={1}` for Chinese labels and Monday-first weeks. Set `showToday={false}` to remove the single-date shortcut.
 - For a range, store `{ from: Date, to: Date } | null`. The second click commits both dates in order. Escape discards the pending start. Use `presets={[{ label, range: { from, to } }]}` for application periods or `presets={[]}` to hide shortcuts. Keep the six-week grid and the one-month mobile layout. Apply the brand and dark mode to the document root for Radix portals.
+
+## Build a full-page workspace
+
+Choose a [block](https://litchiessay.github.io/litchi-ui/#blocks) or compose a home screen from two. Import each file from your configured UI alias. For example, install the shell and overview together.
+
+```bash
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/app-shell-flat.json https://litchiessay.github.io/litchi-ui/r/ai-chat-overview.json
+```
+
+```tsx
+import { AppShellFlat } from "@/components/ui/app-shell-flat"
+import { AiChatOverview } from "@/components/ui/ai-chat-overview"
+
+export function Workspace({ send }: { send: (draft: string) => void }) {
+  return (
+    <AppShellFlat brand="Writing" headerLeft="Reviews">
+      <AiChatOverview embedded title="Start a review" onSubmit={send} />
+    </AppShellFlat>
+  )
+}
+```
+
+- Only the outermost block needs viewport height. Set `embedded` on blocks inside a shell or bounded preview. `AppShellFlat` accepts grouped navigation as `navGroups={[{ id, label, items }]}`. Items use `id`, `label`, `onSelect`, optional `active`, `icon`, `badge`, `meta` and `status` (idle/running/attention/done). Use controlled open props with their callbacks or `defaultSidebarOpen` and `defaultInspectorOpen` for desktop. The inspector uses a Sheet below 1000px of frame width, and navigation does so below 768px.
+- `AiChatOverview` fills the composer from `starters` with `id`, `label` and `prompt`. Provide `modelPicker`, `onAttach`, `composer.attachments`, `recentRuns` and `onSelectRun(run)`. If you control `composer.value`, update it in `composer.onValueChange` and clear it on submit.
+- `AiChatProgress` takes `prompt`, `onSubmit`, `streaming` and `onStop`. Pass primitive props to `thinking`, `plan`, `tools`, `answer` and `composer`. Add `stage` and `controls` for optional playback. Update the same steps from your stream and leave the composer outside the scrolling conversation.
+- `AiChatRun` already contains the shell and progress block. Pass the conversation as `progress`, plus `title`, `status` (Badge props), `modelPicker` and `inbox` or `approval`. Set `key` to the run ID. Store completed decisions and per-run drafts in the app so closing a Sheet or switching runs preserves them. Inline citations automatically select the source tab. Supply `renderExcerpt(source)` for full text or code and `onSelectSource` to track selection. With a separate custom inspector, use `CitedAnswer.sourcePanel` with `selectedId` and `onSelect(source)`.
 
 ## Compose AI workflows
 

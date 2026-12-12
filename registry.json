@@ -621,6 +621,107 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "app-shell-flat",
+      "type": "registry:block",
+      "title": "App Shell Flat",
+      "description": "Flat workspace with collapsible navigation, an optional inspector and responsive sheets.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/sheet.json",
+        "https://litchiessay.github.io/litchi-ui/r/tooltip.json",
+        "https://litchiessay.github.io/litchi-ui/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/app-shell-flat.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/blocks/run-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat-overview",
+      "type": "registry:block",
+      "title": "AI Chat Overview",
+      "description": "Welcome screen with model selection, starter prompts, attachments and recent runs.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/chat-composer.json",
+        "https://litchiessay.github.io/litchi-ui/r/model-picker.json",
+        "https://litchiessay.github.io/litchi-ui/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/ai-chat-overview.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/blocks/run-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat-progress",
+      "type": "registry:block",
+      "title": "AI Chat Progress",
+      "description": "Scrollable agent response with a live plan, grouped tools, citations and a pinned composer.",
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+        "https://litchiessay.github.io/litchi-ui/r/agent-plan.json",
+        "https://litchiessay.github.io/litchi-ui/r/chat-composer.json",
+        "https://litchiessay.github.io/litchi-ui/r/cited-answer.json",
+        "https://litchiessay.github.io/litchi-ui/r/message.json",
+        "https://litchiessay.github.io/litchi-ui/r/thinking-loader.json",
+        "https://litchiessay.github.io/litchi-ui/r/tool-call-card.json",
+        "https://litchiessay.github.io/litchi-ui/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/ai-chat-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat-run",
+      "type": "registry:block",
+      "title": "AI Chat Run",
+      "description": "Three-pane agent workspace with inline citations linked to a source inspector and approval inbox.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/app-shell-flat.json",
+        "https://litchiessay.github.io/litchi-ui/r/ai-chat-progress.json",
+        "https://litchiessay.github.io/litchi-ui/r/approval-card.json",
+        "https://litchiessay.github.io/litchi-ui/r/badge.json",
+        "https://litchiessay.github.io/litchi-ui/r/citation-pill.json",
+        "https://litchiessay.github.io/litchi-ui/r/cited-answer.json",
+        "https://litchiessay.github.io/litchi-ui/r/decision-inbox.json",
+        "https://litchiessay.github.io/litchi-ui/r/model-picker.json",
+        "https://litchiessay.github.io/litchi-ui/r/tabs.json",
+        "https://litchiessay.github.io/litchi-ui/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/ai-chat-run.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

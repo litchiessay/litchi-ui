@@ -129,13 +129,13 @@ function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
   )
 }
 
-const essaySources: CitedSource[] = [
+export const essaySources: CitedSource[] = [
   { id: "start", index: 1, label: "第1段", title: "《河边散步》第1段 · 开头", excerpt: "我三步并作两步跑上桥，连书包带滑到胳膊上也顾不上拉。" },
   { id: "pause", index: 2, label: "第3段", title: "《河边散步》第3段 · 转折", excerpt: "我停在桥边，数着一圈圈波纹，看它们慢慢碰到岸边的石头。" },
   { id: "end", index: 3, label: "第5段", title: "《河边散步》第5段 · 照应", excerpt: "回去的路还是那么长，我却一步一步慢慢地走。" },
 ]
 
-const codeSources = [
+export const codeSources = [
   { id: "shift", index: 1, label: "Newline", start: 72, end: 74, excerpt: "if (allowShiftNewline && event.shiftKey) { … }" },
   { id: "ime", index: 2, label: "IME", start: 76, end: 90, excerpt: "isComposingRef.current || nativeEvent.isComposing || nativeEvent.keyCode === 229 || justEndedComposition" },
   { id: "submit", index: 3, label: "Submit", start: 94, end: 98, excerpt: "onSubmit(trimmed)" },
@@ -146,7 +146,7 @@ const codeSources = [
   return { ...source, title: `${path}:${start}–${end}`, code: lines.join("\n") }
 })
 
-const passages: Record<string, string> = {
+export const passages: Record<string, string> = {
   start: "放学铃一响，我就冲出了校门。我三步并作两步跑上桥，连书包带滑到胳膊上也顾不上拉。外婆又要等急了。",
   pause: "一颗小石子落进了水里。我停在桥边，数着一圈圈波纹，看它们慢慢碰到岸边的石头。最后一圈消失的时候，外婆也走到了我身边。",
   end: "外婆牵起我的手。回去的路还是那么长，我却一步一步慢慢地走。走到巷口，她的手心已经暖和了。",

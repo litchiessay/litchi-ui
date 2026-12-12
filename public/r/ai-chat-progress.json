@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chat-progress",
+  "title": "AI Chat Progress",
+  "description": "Scrollable agent response with a live plan, grouped tools, citations and a pinned composer.",
+  "registryDependencies": [
+    "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+    "https://litchiessay.github.io/litchi-ui/r/utils.json",
+    "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+    "https://litchiessay.github.io/litchi-ui/r/agent-plan.json",
+    "https://litchiessay.github.io/litchi-ui/r/chat-composer.json",
+    "https://litchiessay.github.io/litchi-ui/r/cited-answer.json",
+    "https://litchiessay.github.io/litchi-ui/r/message.json",
+    "https://litchiessay.github.io/litchi-ui/r/thinking-loader.json",
+    "https://litchiessay.github.io/litchi-ui/r/tool-call-card.json",
+    "https://litchiessay.github.io/litchi-ui/r/typography.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/ai-chat-progress.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ActionBar } from \"@/components/ui/action-bar\"\nimport { AgentPlan, type AgentPlanProps } from \"@/components/ui/agent-plan\"\nimport { ChatComposer, type ChatComposerProps } from \"@/components/ui/chat-composer\"\nimport { CitedAnswer, type CitedAnswerProps } from \"@/components/ui/cited-answer\"\nimport { Message, MessageContent, MessageGroup } from \"@/components/ui/message\"\nimport { ThinkingLoader, type ThinkingLoaderProps } from \"@/components/ui/thinking-loader\"\nimport { ToolCallGroup, type ToolCallGroupProps } from \"@/components/ui/tool-call-card\"\nimport { Text } from \"@/components/ui/typography\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AiChatProgressProps {\n  prompt: React.ReactNode\n  thinking?: ThinkingLoaderProps\n  plan?: AgentPlanProps\n  tools?: ToolCallGroupProps\n  answer?: CitedAnswerProps\n  stage?: React.ReactNode\n  controls?: React.ReactNode\n  history?: React.ReactNode\n  children?: React.ReactNode\n  composer?: Omit<ChatComposerProps, \"onSubmit\" | \"streaming\" | \"onStop\">\n  onSubmit: ChatComposerProps[\"onSubmit\"]\n  streaming?: boolean\n  onStop?: () => void\n  embedded?: boolean\n}\n\nexport function AiChatProgress({\n  prompt, thinking, plan, tools, answer, stage, controls, history, children,\n  composer, onSubmit, streaming, onStop, embedded = false,\n}: AiChatProgressProps) {\n  const feed = React.useRef<HTMLDivElement>(null)\n  const follow = React.useRef(true)\n\n  // Only follow a live response while the reader stays near its end.\n  React.useLayoutEffect(() => {\n    const node = feed.current\n    if (node && streaming && follow.current) node.scrollTop = node.scrollHeight\n  }, [streaming, thinking, plan, tools, answer, children])\n\n  return (\n    <div\n      data-slot=\"ai-chat-progress\"\n      className={cn(\"lui-block flex min-h-0 min-w-0 flex-col\", embedded ? \"h-full\" : \"lui-block-viewport\")}\n    >\n      {(stage || controls) && (\n        <header className=\"flex min-h-14 shrink-0 items-center justify-between gap-2 px-4 md:px-6\">\n          <Text as=\"div\" variant=\"meta\" tone=\"secondary\" role=\"status\" className=\"min-w-0 truncate\">{stage}</Text>\n          {controls && <ActionBar compact>{controls}</ActionBar>}\n        </header>\n      )}\n      <div\n        ref={feed}\n        data-slot=\"progress-feed\"\n        className=\"min-h-0 flex-1 overflow-y-auto px-4 md:px-6\"\n        onScroll={({ currentTarget: node }) => {\n          follow.current = node.scrollHeight - node.scrollTop - node.clientHeight < 40\n        }}\n      >\n        <MessageGroup className=\"mx-auto max-w-[740px] pt-4 pb-6\">\n          {history}\n          <Message role=\"user\"><MessageContent>{prompt}</MessageContent></Message>\n          {(thinking || plan || tools || answer) && (\n            <Message role=\"assistant\" className=\"items-stretch gap-4\">\n              {thinking && <ThinkingLoader {...thinking} />}\n              {plan && <AgentPlan {...plan} />}\n              {tools && <ToolCallGroup {...tools} />}\n              {answer && <CitedAnswer {...answer} />}\n            </Message>\n          )}\n          {children}\n        </MessageGroup>\n      </div>\n      <div className=\"shrink-0 px-4 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:px-6\">\n        <div className=\"mx-auto max-w-[740px]\">\n          <ChatComposer {...composer} streaming={streaming} onStop={onStop} onSubmit={onSubmit} />\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:block"
+}

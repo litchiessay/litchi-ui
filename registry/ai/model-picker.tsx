@@ -34,6 +34,8 @@ export interface ModelPickerGroup {
 export interface ModelPickerProps extends Pick<ButtonProps, "id" | "className" | "disabled" | "ref"> {
   groups: readonly ModelPickerGroup[]
   variant?: "secondary" | "glass" | "ghost"
+  /** Keep the selected model's accessible name on an icon-only trigger. */
+  compact?: boolean
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -43,6 +45,7 @@ export interface ModelPickerProps extends Pick<ButtonProps, "id" | "className" |
 export function ModelPicker({
   groups,
   variant = "secondary",
+  compact = false,
   value,
   defaultValue,
   onValueChange,
@@ -66,10 +69,10 @@ export function ModelPicker({
           disabled={disabled || models.length === 0}
           className={cn("max-w-full [&>span]:min-w-0 [&>span>span]:min-w-0", className)}
           icon={selected?.icon ?? <Cpu aria-hidden="true" />}
-          iconRight={<ChevronDown aria-hidden="true" className="opacity-70" />}
+          iconRight={compact ? undefined : <ChevronDown aria-hidden="true" className="opacity-70" />}
           {...props}
         >
-          <span className="truncate">{label}</span>
+          {compact ? null : <span className="truncate">{label}</span>}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" sideOffset={8} collisionPadding={12} className="w-72 max-w-[calc(100vw-1.5rem)]">

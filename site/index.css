@@ -48,7 +48,7 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   html {
     scroll-padding-top: 5rem;
   }
@@ -57,7 +57,6 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
   background-color: var(--lui-bg);
   color: var(--lui-fg);
   font-family:
@@ -75,6 +74,13 @@ body {
   transition:
     background-color 200ms var(--lui-ease-out),
     color 200ms var(--lui-ease-out);
+}
+
+/* Keep the vh fallback when the production CSS optimizer merges declarations. */
+@supports (min-height: 100svh) {
+  body {
+    min-height: 100svh;
+  }
 }
 
 code,

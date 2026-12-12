@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, Maximize2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
@@ -15,6 +15,7 @@ export interface ShowcaseSectionProps {
   usageCode: string
   children: React.ReactNode
   headingLevel?: 2 | 3
+  previewUrl?: string
 }
 
 export function ShowcaseSection({
@@ -26,6 +27,7 @@ export function ShowcaseSection({
   usageCode,
   children,
   headingLevel = 2,
+  previewUrl,
 }: ShowcaseSectionProps) {
   const [showCode, setShowCode] = React.useState(false)
   const panelId = React.useId()
@@ -49,6 +51,13 @@ export function ShowcaseSection({
           </Text>
         </div>
 
+        {previewUrl && (
+          <Button asChild variant="ghost" size="sm">
+            <a href={previewUrl} target="_blank" rel="noreferrer">
+              <Maximize2 aria-hidden="true" /> Full page
+            </a>
+          </Button>
+        )}
         <Button
           variant="ghost"
           size="sm"
@@ -62,14 +71,14 @@ export function ShowcaseSection({
         </Button>
       </div>
 
-      <div
+      {previewUrl ? children : <div
         className={cn(
           "min-w-0 rounded-[var(--lui-radius-card)] bg-[var(--lui-surface-subtle)] [--lui-tool-stack-ring:var(--lui-surface-subtle)]",
           headingLevel === 3 ? "px-6 py-12 sm:px-10" : "px-5 py-7 sm:px-8 sm:py-8"
         )}
       >
         {children}
-      </div>
+      </div>}
 
       {showCode ? (
         <div id={panelId} className="lui-blur-in grid min-w-0 gap-3">

@@ -57,6 +57,8 @@ export interface CitedAnswerProps extends Omit<React.ComponentProps<"div">, "chi
   defaultOpen?: boolean
   streaming?: boolean
   onOpenSource?: (source: CitedSource) => void
+  /** Delegate the source list and selection to an external inspector. */
+  sourcePanel?: { selectedId?: string; onSelect: (source: CitedSource) => void }
 }
 
 export function CitedAnswer({
@@ -65,6 +67,7 @@ export function CitedAnswer({
   defaultOpen = false,
   streaming = false,
   onOpenSource,
+  sourcePanel,
   className,
   ...props
 }: CitedAnswerProps) {
@@ -73,7 +76,7 @@ export function CitedAnswer({
   const panelId = React.useId()
   const panel = React.useRef<HTMLDivElement>(null)
   const byId = new Map(sources.map((source) => [source.id, source]))
-  const selected = (selectedId && byId.get(selectedId)) || sources[0]
+  const selected = byId.get(sourcePanel?.selectedId ?? selectedId ?? "") ?? sources[0]
   const content = segments.map((part) => typeof part === "string" ? part : byId.get(part.sourceId))
   const answer = content.map((part) => typeof part === "string" ? part : part ? `[${part.index}]` : "").join("")
   const { copied, copy } = useClipboard(answer)
@@ -97,9 +100,9 @@ export function CitedAnswer({
           <InlineCitation
             key={index}
             source={part}
-            aria-controls={panelId}
-            aria-pressed={open && selected.id === part.id}
-            onClick={() => selectSource(part.id)}
+            aria-controls={sourcePanel ? undefined : panelId}
+            aria-pressed={sourcePanel ? sourcePanel.selectedId === part.id : open && selected.id === part.id}
+            onClick={() => sourcePanel ? sourcePanel.onSelect(part) : selectSource(part.id)}
           />
         ) : null)}
         {streaming ? <span aria-hidden="true" className="lui-stream-cursor ml-1 inline-block h-[0.9em] w-0.5 rounded-full bg-[var(--lui-accent)] align-[-0.08em]" /> : null}
@@ -108,13 +111,15 @@ export function CitedAnswer({
         {selected ? (
           <button
             type="button"
-            aria-controls={panelId}
-            aria-expanded={open}
+            aria-controls={sourcePanel ? undefined : panelId}
+            aria-expanded={sourcePanel ? undefined : open}
             className="lui-focus-ring lui-text-meta inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full hover:text-[var(--lui-fg)]"
-            onClick={() => setOpen(!open)}
+            onClick={() => sourcePanel ? sourcePanel.onSelect(selected) : setOpen(!open)}
           >
             {sources.length} {sources.length === 1 ? "source" : "sources"}
-            <ChevronDown aria-hidden="true" strokeWidth={1.6} className={cn("size-3.5 transition-transform motion-reduce:transition-none", open && "rotate-180")} />
+            {sourcePanel ? <ArrowUpRight aria-hidden="true" className="size-3.5" /> : (
+              <ChevronDown aria-hidden="true" strokeWidth={1.6} className={cn("size-3.5 transition-transform motion-reduce:transition-none", open && "rotate-180")} />
+            )}
           </button>
         ) : null}
         <button
@@ -130,7 +135,7 @@ export function CitedAnswer({
         </button>
         <span role="status" className="sr-only">{copied ? copyLabel : ""}</span>
       </div>
-      {selected ? (
+      {selected && !sourcePanel ? (
         <div
           ref={panel}
           id={panelId}

@@ -48,6 +48,48 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
 | Core UI (16 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `combobox`, `data-table`, `date-picker`, `date-range-picker`, shared `calendar`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
 | AI UI (10 groups) | `agent-plan`, `cited-answer`, `decision-inbox`, `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
+| [Blocks (4)](https://litchiessay.github.io/litchi-ui/#blocks) | `app-shell-flat`, `ai-chat-overview`, `ai-chat-progress`, `ai-chat-run` |
+
+## Full-page blocks
+
+Install a single block or all four. Each registry entry includes its dependencies. The source files land in the same UI alias as the primitives.
+
+```bash
+npx shadcn@latest add \
+  https://litchiessay.github.io/litchi-ui/r/app-shell-flat.json \
+  https://litchiessay.github.io/litchi-ui/r/ai-chat-overview.json \
+  https://litchiessay.github.io/litchi-ui/r/ai-chat-progress.json \
+  https://litchiessay.github.io/litchi-ui/r/ai-chat-run.json
+```
+
+| Preview | Composition |
+| --- | --- |
+| [AppShellFlat](https://litchiessay.github.io/litchi-ui/#app-shell-flat) | Add `brand`, `sidebarHeader`, `navGroups`, `sidebarFooter`, `headerLeft`, `headerRight` and an optional `inspector`. Each group contains an `id`, optional `label` and `items`. |
+| [AiChatOverview](https://litchiessay.github.io/litchi-ui/#ai-chat-overview) | Set `title`, `description`, `starters`, `modelPicker` and `recentRuns`. Starters fill the composer. Use `onAttach` for the file chooser and `onSelectRun` to resume a job. |
+| [AiChatProgress](https://litchiessay.github.io/litchi-ui/#ai-chat-progress) | Pass `prompt`, then update `thinking`, `plan`, `tools` and `answer` with the corresponding primitive props. The composer stays below the scrolling thread. Use `streaming`, `onStop` and `onSubmit` for execution, and `stage` and `controls` for the optional toolbar. |
+| [AiChatRun](https://litchiessay.github.io/litchi-ui/#ai-chat-run) | Supply shell props, `title`, `status` (Badge props), `modelPicker` and `progress`. Provide `inbox` for DecisionInbox or `approval` for ApprovalCard. Click a citation to open the inspector at its source. Use `renderExcerpt` to render the full passage or code. |
+
+```tsx
+import { AppShellFlat } from "@/components/ui/app-shell-flat"
+import { AiChatOverview } from "@/components/ui/ai-chat-overview"
+
+export function Home({ send }: { send: (draft: string) => void }) {
+  return (
+    <AppShellFlat brand="Writing" headerLeft="Workspace">
+      <AiChatOverview
+        embedded
+        title="What would you like to review?"
+        starters={[{ id: "compare", label: "Compare drafts", prompt: "Compare these drafts." }]}
+        onSubmit={send}
+      />
+    </AppShellFlat>
+  )
+}
+```
+
+All four blocks fill the viewport by default. Set `embedded` inside a fixed-height parent or shell. The 248px navigation and 352px inspector collapse independently. Below 1000px of available width the inspector becomes a right Sheet. Below 768px the navigation becomes a left Sheet. Drawers start closed. For controlled layouts pair `sidebarOpen` and `inspectorOpen` with their respective change callbacks.
+
+The previews use local data. Keep uploads, run history, progress, and approval results in your application. Use a stable run ID as the React `key` when changing conversations. [Open the full writing and code workspace](https://litchiessay.github.io/litchi-ui/?block=ai-chat-run) and use the navigation tabs to switch examples.
 
 ## Responsive typography
 
