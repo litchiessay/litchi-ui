@@ -27,6 +27,7 @@ For repeated installs, merge the namespace into the app's existing `components.j
 
 ```bash
 npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
+npx shadcn@latest add @litchi/agent-plan @litchi/cited-answer @litchi/decision-inbox
 ```
 
 ### Adopt in an existing shadcn project
@@ -93,6 +94,9 @@ import { Button } from "@/components/ui/button"
 
 ## Compose AI workflows
 
+- Show user-facing milestones with `AgentPlan`. Keep a stable `AgentPlanStep.id` while changing `status` from `pending` to `running` and `completed`. Use epoch milliseconds for `startedAt` and elapsed milliseconds for `durationMs`. Supply `actionLabel` and `onAction` for a waiting step, or `error` and `onRetry` for a failed step. Pass an `ActionBar` through `footer` for whole-plan actions. Use `open` and `onOpenChange` together for controlled disclosure.
+- Give `CitedAnswer` a `sources` array of `CitedSource` objects with `id`, numeric `index`, `label`, `excerpt`, optional `title` and `meta`. Interleave text and references in `segments`, for example `["Keep the line break.", { sourceId: "shift" }]`. Match by ID and preserve numbering as `streaming` text arrives. Use `onOpenSource` for the full passage or file. For custom prose, render `InlineCitation` with `source`, `aria-pressed` and `onClick`. Keep the 12px caption size.
+- For multiple two-choice questions, give `DecisionInbox` stable `DecisionItem` IDs and set `collapsed` on later items. Wire `onDecide(item, choice)` and `onUndo(item)` to reversible application state. Keep rows mounted for the 1100ms undo window. Set `autoDismissMs={0}` for persistent confirmations and use a new React `key` for a fresh batch. Localize `pendingLabel` and `emptyTitle` when needed.
 - Feed actual status and timing into `ThinkingLoader` and `ToolCallCard`. Supply stable IDs and an overall wall-clock duration for `ToolCallGroup`.
 - Use `ChatComposer` with `ModelPicker` in `toolbarStart` and `AttachmentGroup` in `attachments`. Clear a controlled draft through `onValueChange` state after send. Wire `onStop` to the host's stream cancellation.
 - Render roles with `Message` and put text or rich content in `MessageContent`. Use `MessageActions copyText` for accessible copy feedback. Use `CitationPill onSelect` to focus the supplied source, such as `web/Composer.tsx:42–58` or `第2段 · 立意扣题`.

@@ -8,9 +8,82 @@ import {
   ThinkingLoaderDemo,
   ToolCallDemo,
 } from "@site/components/ai-demos"
+import { AgentPlanDemo, CitedAnswerDemo, DecisionInboxDemo } from "@site/components/ai-workflow-demos"
 import { ShowcaseSection } from "@site/components/showcase-card"
 
 export const AI_SHOWCASES = [
+  {
+    id: "agent-plan",
+    label: "AgentPlan",
+    description: "Run a code trace, interrupt a step, and retry it without losing progress.",
+    Demo: AgentPlanDemo,
+    code: `import { useState } from "react"
+import { AgentPlan } from "@/components/ui/agent-plan"
+
+export function Example() {
+  const [ready, setReady] = useState(false)
+  return (
+    <AgentPlan
+      title="Review the draft"
+      steps={[
+        { id: "read", title: "Read the draft", status: "completed", durationMs: 820 },
+        {
+          id: "check",
+          title: "Check the rubric",
+          status: ready ? "completed" : "waiting",
+          actionLabel: ready ? undefined : "Confirm rubric",
+          onAction: () => setReady(true),
+        },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    id: "cited-answer",
+    label: "CitedAnswer",
+    description: "Select a citation to read the passage or inspect the original lines of code.",
+    Demo: CitedAnswerDemo,
+    code: `import { CitedAnswer } from "@/components/ui/cited-answer"
+
+export function Example() {
+  return (
+    <CitedAnswer
+      segments={["开头的动作写出了赶路时的急切。", { sourceId: "start" }]}
+      sources={[{
+        id: "start", index: 1, label: "第1段 · 开头",
+        excerpt: "我三步并作两步跑上桥。",
+      }]}
+    />
+  )
+}`,
+  },
+  {
+    id: "decision-inbox",
+    label: "DecisionInbox",
+    description: "Make a choice, undo it, or let the next question open automatically.",
+    Demo: DecisionInboxDemo,
+    code: `import { DecisionInbox } from "@/components/ui/decision-inbox"
+
+export function Example() {
+  return (
+    <DecisionInbox
+      decisions={[
+        {
+          id: "notes", title: "Save the revision notes?",
+          primaryLabel: "Save notes", secondaryLabel: "Skip",
+        },
+        {
+          id: "feedback", title: "Send feedback to the student?",
+          primaryLabel: "Send", secondaryLabel: "Keep draft", collapsed: true,
+        },
+      ]}
+      onDecide={(item, choice) => console.log(item.id, choice)}
+      onUndo={(item) => console.log("Undo", item.id)}
+    />
+  )
+}`,
+  },
   {
     id: "thinking-loader",
     label: "ThinkingLoader",
@@ -185,7 +258,7 @@ export function AiShowcase() {
     <section id="ai-components" aria-labelledby="ai-components-title" className="mx-auto flex w-full max-w-[880px] min-w-0 flex-col gap-9 sm:gap-12">
       <div className="flex flex-col gap-2 border-t border-[var(--lui-border)] pt-9 sm:pt-12">
         <Heading as="h2" level="display" id="ai-components-title">AI components</Heading>
-        <Text tone="muted">Agent activity, conversation, and approval in a writing review.</Text>
+        <Text tone="muted">Follow a plan, check the evidence, and review decisions in writing and code.</Text>
       </div>
       <div className="flex min-w-0 flex-col gap-10 sm:gap-14">
         {AI_SHOWCASES.map((showcase) => (

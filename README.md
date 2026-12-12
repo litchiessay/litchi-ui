@@ -30,6 +30,9 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/action-bar.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/card.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/tabs.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/agent-plan.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/cited-answer.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/decision-inbox.json
 ```
 
 Import the installed `src/styles/litchi-theme.css` from your root stylesheet after Tailwind. The CLI places components in the UI directory configured by `aliases.ui` in `components.json`.
@@ -40,7 +43,7 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
 | Core UI (12 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
-| AI UI (7 groups) | `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
+| AI UI (10 groups) | `agent-plan`, `cited-answer`, `decision-inbox`, `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
 
 ## Responsive typography
 
@@ -78,10 +81,13 @@ Use `size="sm"` (32px), `size="md"` (38px, default), or `size="lg"` (44px) to al
 
 `ActionBar` keeps actions aligned and wraps when space runs out. Choose `align="start"`, `"end"`, or `"between"`, enable `compact` for an 8px gap, and use `stackOnMobile` to stack full-width actions below `sm`. [Try the ActionBar preview.](https://litchiessay.github.io/litchi-ui/#action-bar)
 
-## M3 AI Components
+## AI Components
 
 | Component | What you can try |
 | --- | --- |
+| [AgentPlan](https://litchiessay.github.io/litchi-ui/#agent-plan) | Trace the Enter key through ChatComposer, simulate a failure, and retry the current step. |
+| [CitedAnswer & InlineCitation](https://litchiessay.github.io/litchi-ui/#cited-answer) | Check a Chinese essay or English code explanation against its sources. Copy the answer with numbered references. |
+| [DecisionInbox](https://litchiessay.github.io/litchi-ui/#decision-inbox) | Answer three questions, undo a choice, and watch the next question open. Reset to replay. |
 | ThinkingLoader | Run a phased thought, check its duration, and open the summary. |
 | ToolCallCard & ToolCallGroup | Expand a group, watch live timing, copy tool JSON, and retry failed calls. |
 | ChatComposer | Submit a CJK-safe draft, select a model, add an attachment, and stop a simulated stream. |
@@ -91,6 +97,24 @@ Use `size="sm"` (32px), `size="md"` (38px, default), or `size="lg"` (44px) to al
 | ApprovalCard | Read the risk level, reveal the command and parameters, then approve or reject the action. |
 
 Every AI showcase includes copyable installation and usage examples. [Try the AI playgrounds.](https://litchiessay.github.io/litchi-ui/#ai-components)
+
+### M4 workflow components
+
+Give `AgentPlan` a stable ID for each step. The host owns progress and retries. Only completed steps advance the progress bar. Pass `startedAt` in epoch milliseconds for live timing and `durationMs` for finished steps.
+
+`CitedAnswer` pairs each `sourceId` in the answer with a `CitedSource.id`. The same source can appear more than once. Use `onOpenSource` to show the original passage or navigate to a file.
+
+```tsx
+import { CitedAnswer } from "@/components/ui/cited-answer"
+
+<CitedAnswer
+  segments={["开头的动作写出了赶路时的急切。", { sourceId: "start" }]}
+  sources={[{ id: "start", index: 1, label: "第1段", excerpt: "我三步并作两步跑上桥。" }]}
+  defaultOpen
+/>
+```
+
+`DecisionInbox` calls `onDecide(item, choice)` immediately. Keep the item mounted during the 1100ms confirmation window so `onUndo(item)` can reverse the choice. Set `autoDismissMs={0}` to leave confirmations visible. Use a new React `key` to reset a batch.
 
 ## Agent Skill
 

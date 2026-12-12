@@ -57,7 +57,7 @@ Use the [typography preview](https://litchiessay.github.io/litchi-ui/#typography
 - For gradual shadcn adoption, set `aliases.ui` to `@/components/litchi-ui` and load the Litchi theme after Tailwind and before legacy variables. For a site-wide upgrade, install with `--overwrite` at the existing UI alias and load Litchi after legacy variables.
 - Preserve WeChat WebView compatibility with hex/rgba colors, native WAAPI and CSS motion, IME-safe Enter handlers, and 16px input text below 768px. Avoid OKLCH, CSS color mixing and Framer Motion.
 
-## AI components (7 groups)
+## AI components (10 groups)
 
 1. `thinking-loader` — `ThinkingLoader` with `status` (thinking/done/error), `phases`, `label`, `durationMs`, and optional expandable `children`.
 2. `tool-call-card` — `ToolCallCard` with `name`, `summary`, `status`, `args`, `result`, `startedAt`, `durationMs`, `error`, `onRetry`, and `open` / `defaultOpen` / `onOpenChange` / `openOnError`. `ToolCallGroup` takes `calls` with stable IDs and optional wall-clock `durationMs`.
@@ -66,3 +66,6 @@ Use the [typography preview](https://litchiessay.github.io/litchi-ui/#typography
 5. `citation-pill` — `CitationPill` with `index`, `label`, `snippet`, and `onSelect` for file paths or essay evidence.
 6. `model-picker` — `ModelPicker` with `groups`, `value` / `defaultValue`, `onValueChange`, and `variant` (secondary/glass/ghost). Models accept `description`, `capabilities`, `icon`, and `disabled`.
 7. `approval-card` — `ApprovalCard` with `title`, `description`, inline `metadata` and `risk`, and collapsible `details` and `code` (`defaultDetailsOpen` defaults to false). The host owns `status`, `loading`, and action execution through `onApprove` and `onReject`.
+8. [agent-plan](https://litchiessay.github.io/litchi-ui/r/agent-plan.json) — `AgentPlan` takes `title`, optional `subtitle`, `steps`, `footer`, `collapsible`, `open`, `defaultOpen` and `onOpenChange`. Each `AgentPlanStep` has a stable `id`, `title` and `status` (pending/running/completed/waiting/error). Supply `startedAt` in epoch milliseconds, `durationMs`, `detail`, `error`, `actionLabel`, `onAction` and `onRetry` as needed.
+9. [cited-answer](https://litchiessay.github.io/litchi-ui/r/cited-answer.json) — `CitedAnswer` renders `segments` containing strings and `{ sourceId }` references. Each `CitedSource` in `sources` has `id`, `index`, `label`, `excerpt`, optional `title` and `meta`. `defaultOpen` reveals sources, `streaming` adds the cursor and `onOpenSource(source)` opens the original. Use `InlineCitation source={source}` with `aria-pressed` and `onClick` for custom layouts.
+10. [decision-inbox](https://litchiessay.github.io/litchi-ui/r/decision-inbox.json) — `DecisionInbox` takes `decisions` with `id`, `title`, `primaryLabel`, `secondaryLabel`, optional `detail` and `collapsed`. `onDecide(item, choice)` receives primary or secondary. `onUndo(item)` reverses a choice. `autoDismissMs` defaults to 1100, and zero keeps confirmations open. Customize `pendingLabel(count)` and `emptyTitle`.

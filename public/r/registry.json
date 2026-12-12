@@ -298,6 +298,69 @@
       ]
     },
     {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent Plan",
+      "description": "Collapsible progress timeline with live step timing, input requests, retries and a footer slot.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-plan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cited-answer",
+      "type": "registry:ui",
+      "title": "Cited Answer",
+      "description": "Answer text with numbered inline citations, synchronized source pills, excerpt previews and copy feedback.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/motion.json",
+        "https://litchiessay.github.io/litchi-ui/r/tooltip.json",
+        "https://litchiessay.github.io/litchi-ui/r/citation-pill.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/cited-answer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/clipboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "decision-inbox",
+      "type": "registry:ui",
+      "title": "Decision Inbox",
+      "description": "Batched two-choice questions with per-row undo, timed dismissal and automatic expansion of the next question.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/decision-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "thinking-loader",
       "type": "registry:ui",
       "title": "Thinking Loader",
