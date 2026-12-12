@@ -100,9 +100,9 @@ Every AI showcase includes copyable installation and usage examples. [Try the AI
 
 ### M4 workflow components
 
-Give each `AgentPlan` step a stable `id`. Update `progress: { current: 12, total: 26, unit: "篇" }` to display `12/26 篇`. The overall bar counts completed steps plus the fraction of each running or waiting step. Keep the same progress on error and retry to resume from the last count.
+Give each `AgentPlan` step a stable `id`. Your app owns the work, state changes and retries. With `progress: { current: 12, total: 26 }`, a running step shows a counter and elapsed time like `12/26 · 1.4s`. The timer starts when the step runs or at the supplied `startedAt` timestamp in epoch milliseconds. Pass `durationMs` to display a fixed time, including when a step finishes or pauses.
 
-Use `progressText: "4.2 / 12 MB"` alone for a text label or alongside `progress` to override the counter while keeping both bars. Steps without a counter can show a live timer using `startedAt` in epoch milliseconds. Pass `durationMs` to show elapsed time alongside a completed count.
+Add a `unit` to `progress` or use `progressText: "4.2 / 12 MB"` to customize the counter. Set a step's `meta` to replace the entire right-hand side, or use `meta: null` to hide it. The top bar gives each step equal weight and includes fractional progress for running and waiting steps. If your app computes its own total, pass `overallProgress={{ current: 64, total: 100 }}` to `AgentPlan`.
 
 `CitedAnswer` pairs each `sourceId` in the answer with a `CitedSource.id`. The same source can appear more than once. Use `onOpenSource` to show the original passage or navigate to a file.
 

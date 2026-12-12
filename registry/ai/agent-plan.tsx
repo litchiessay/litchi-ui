@@ -14,8 +14,11 @@ export interface AgentPlanStep {
   status: "pending" | "running" | "completed" | "waiting" | "error"
   /** A positive total enables determinate progress. */
   progress?: { current: number; total: number; unit?: string }
-  /** Overrides the counter without changing either progress bar. */
+  /** Overrides the counter without changing overall progress or timing. */
   progressText?: string
+  /** Replaces the entire counter and timer. Pass null to leave the space empty. */
+  meta?: React.ReactNode
+  /** Supplied elapsed time takes precedence over the live timer. */
   durationMs?: number
   /** Start time in epoch milliseconds. */
   startedAt?: number
@@ -29,6 +32,8 @@ export interface AgentPlanProps extends Omit<React.ComponentProps<"div">, "title
   title: string
   subtitle?: string
   steps: readonly AgentPlanStep[]
+  /** App-reported progress for the top bar. Defaults to equally weighted steps. */
+  overallProgress?: { current: number; total: number }
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
@@ -46,30 +51,19 @@ function normalizeProgress(progress: AgentPlanStep["progress"]) {
   return { ...progress, current }
 }
 
-function ProgressBar({ label, value, max, text, status }: {
-  label: string
-  value: number
-  max: number
-  text?: string
-  status?: AgentPlanStep["status"]
-}) {
+function ProgressBar({ label, value, max }: { label: string; value: number; max: number }) {
   return (
     <div
       role="progressbar"
       aria-label={label}
       aria-valuenow={value}
       aria-valuemax={max}
-      aria-valuetext={text}
-      className={cn(
-        "h-[2px] overflow-hidden rounded-full",
-        status ? "mt-2 bg-[var(--lui-border-subtle)]" : "mt-4 bg-[var(--lui-subtle)]"
-      )}
+      className="mt-4 h-[2px] overflow-hidden rounded-full bg-[var(--lui-subtle)]"
     >
       <div
         className={cn(
-          "h-full rounded-full transition-[width] ease-linear motion-reduce:transition-none",
-          value === 0 ? "duration-0" : "duration-100",
-          status === "error" ? "bg-[var(--lui-danger-signal)]" : "bg-[var(--lui-accent-signal)]"
+          "h-full rounded-full bg-[var(--lui-accent-signal)] transition-[width] ease-linear motion-reduce:transition-none",
+          value === 0 ? "duration-0" : "duration-100"
         )}
         style={{ width: `${value / max * 100}%` }}
       />
@@ -77,19 +71,33 @@ function ProgressBar({ label, value, max, text, status }: {
   )
 }
 
-function StepTimer({ startedAt, active }: { startedAt?: number; active: boolean }) {
-  const [start] = React.useState(Date.now)
-  const [elapsed, setElapsed] = React.useState(0)
+function StepTimer({ step, open, separator }: { step: AgentPlanStep; open: boolean; separator: boolean }) {
+  const { startedAt, durationMs } = step
+  const live = step.status === "running" && durationMs === undefined
+  const active = live && open
+  const start = React.useRef<number>(undefined)
+  const [elapsed, setElapsed] = React.useState<number>()
 
-  React.useEffect(() => {
-    if (!active) return
-    const update = () => setElapsed(Date.now() - (startedAt ?? start))
+  // Sync before paint so a retry never flashes 0.0s.
+  React.useLayoutEffect(() => {
+    const since = startedAt ?? start.current ?? (live ? Date.now() : undefined)
+    start.current = live ? since : undefined
+    if (durationMs !== undefined || since === undefined) return
+    const update = () => setElapsed(Date.now() - since)
     update()
+    if (!active) return
     const timer = window.setInterval(update, 100)
     return () => window.clearInterval(timer)
-  }, [active, start, startedAt])
+  }, [active, live, startedAt, durationMs])
 
-  return <span role="timer" aria-label="Elapsed time">{duration(elapsed)}</span>
+  const time = durationMs ?? elapsed ?? (live ? 0 : undefined)
+  if (time === undefined) return null
+  return (
+    <>
+      {separator ? <span aria-hidden="true" className="shrink-0 whitespace-pre text-[var(--lui-fg-subtle)]"> · </span> : null}
+      <span role="timer" aria-label="Elapsed time" className="shrink-0 text-[var(--lui-fg-muted)]">{duration(time)}</span>
+    </>
+  )
 }
 
 function StepIcon({ status }: Pick<AgentPlanStep, "status">) {
@@ -112,9 +120,9 @@ function StepIcon({ status }: Pick<AgentPlanStep, "status">) {
   }
 }
 
-function PlanStep({ step, open }: { step: AgentPlanStep; open: boolean }) {
-  const running = step.status === "running"
-  const failed = step.status === "error"
+function StepMeta({ step, open }: { step: AgentPlanStep; open: boolean }) {
+  if (step.meta !== undefined) return <span className="truncate">{step.meta}</span>
+
   const { progress } = step
   const counter = step.progressText ?? (progress
     ? `${progress.current}/${progress.total}${progress.unit ? ` ${progress.unit}` : ""}`
@@ -123,8 +131,25 @@ function PlanStep({ step, open }: { step: AgentPlanStep; open: boolean }) {
   const padding = progress && step.progressText === undefined
     ? String(progress.total).length - String(progress.current).length
     : 0
-  const elapsed = step.status === "completed" && step.durationMs !== undefined ? duration(step.durationMs) : undefined
-  const summary = [counter, elapsed].filter(Boolean).join(" · ")
+  return (
+    <>
+      {counter ? (
+        <span
+          className="truncate"
+          style={padding > 0 ? { paddingInlineStart: `${padding}ch` } : undefined}
+          title={counter}
+        >
+          {counter}
+        </span>
+      ) : null}
+      {step.status !== "pending" ? <StepTimer step={step} open={open} separator={!!counter} /> : null}
+    </>
+  )
+}
+
+function PlanStep({ step, open }: { step: AgentPlanStep; open: boolean }) {
+  const running = step.status === "running"
+  const failed = step.status === "error"
   return (
     <li data-slot="agent-plan-step" data-status={step.status} className="relative flex gap-3 pb-4 last:pb-0 before:absolute before:top-6 before:bottom-0 before:left-[7.5px] before:w-px before:bg-[var(--lui-border-subtle)] last:before:hidden">
       <span aria-hidden="true" className="mt-1 flex size-4 shrink-0">
@@ -140,23 +165,11 @@ function PlanStep({ step, open }: { step: AgentPlanStep; open: boolean }) {
             {step.title}
           </span>
           <span className="sr-only">{step.status}</span>
-          <span
-            className={cn(
-              "lui-text-caption max-w-[50%] shrink-0 truncate text-right font-mono tabular-nums",
-              running && counter ? "text-[var(--lui-fg-secondary)]" : "text-[var(--lui-fg-muted)]"
-            )}
-            style={padding > 0 ? { paddingInlineStart: `${padding}ch` } : undefined}
-            title={summary || undefined}
-          >
-            {summary || (running && (step.startedAt !== undefined || !step.detail)
-              ? <StepTimer startedAt={step.startedAt} active={open} />
-              : null)}
+          <span className="lui-text-caption inline-flex max-w-[50%] shrink-0 items-baseline whitespace-nowrap font-mono tabular-nums text-[var(--lui-fg-secondary)]">
+            <StepMeta step={step} open={open} />
           </span>
         </div>
         {step.detail ? <p className="mt-0.5 lui-text-meta text-[var(--lui-fg-muted)]">{step.detail}</p> : null}
-        {progress && (running || step.status === "waiting" || failed) ? (
-          <ProgressBar label={step.title} value={progress.current} max={progress.total} text={counter} status={step.status} />
-        ) : null}
         {failed ? (
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
             <p role="alert" className="lui-text-meta text-[var(--lui-danger-signal)]">{step.error || "This step failed."}</p>
@@ -177,6 +190,7 @@ export function AgentPlan({
   title,
   subtitle,
   steps,
+  overallProgress,
   defaultOpen = true,
   open: controlledOpen,
   onOpenChange,
@@ -190,10 +204,13 @@ export function AgentPlan({
   const stepsId = React.useId()
   const rows = steps.map((step) => ({ ...step, progress: normalizeProgress(step.progress) }))
   const completed = steps.filter((step) => step.status === "completed").length
-  const partial = rows.reduce((sum, { status, progress }) => {
-    if (!progress || (status !== "running" && status !== "waiting")) return sum
-    return sum + progress.current / progress.total
-  }, 0)
+  const overall = normalizeProgress(overallProgress) ?? {
+    current: rows.reduce((sum, { status, progress }) => {
+      if (!progress || (status !== "running" && status !== "waiting")) return sum
+      return sum + progress.current / progress.total
+    }, completed),
+    total: steps.length || 1,
+  }
   const Header = collapsible ? "button" : "div"
 
   function toggle() {
@@ -221,7 +238,7 @@ export function AgentPlan({
         </span>
         {subtitle ? <span className="lui-text-meta w-full text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{subtitle}</span> : null}
       </Header>
-      <ProgressBar label={title} value={completed + partial} max={steps.length || 1} />
+      <ProgressBar label={title} value={overall.current} max={overall.total} />
       <div id={stepsId} className="lui-grid-disclosure" data-state={open ? "open" : "closed"} inert={!open} aria-hidden={!open}>
         <div>
           <ol className="mt-5">

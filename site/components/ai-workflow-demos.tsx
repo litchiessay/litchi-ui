@@ -18,13 +18,13 @@ const grading = [
   { id: "ocr", title: "OCR 识别与分段", durationMs: 2400 },
   { id: "score", title: "逐篇评分与批注", durationMs: 3200 },
   { id: "report", title: "生成班级讲评摘要", durationMs: 2000 },
-]
+].map((step) => ({ ...step, total: essayCount }))
 
 const trace = [
-  { id: "composer", title: "Locate ChatComposer", durationMs: 650 },
-  { id: "handler", title: "Find the Enter handler", durationMs: 920 },
-  { id: "ime", title: "Check Chinese input", durationMs: 1650 },
-  { id: "summary", title: "Summarize when a draft is sent", durationMs: 850 },
+  { id: "composer", title: "Locate composer", total: 6, durationMs: 650 },
+  { id: "handler", title: "Find Enter handler", total: 9, durationMs: 920 },
+  { id: "ime", title: "Check IME input", total: 16, durationMs: 1650 },
+  { id: "summary", title: "Explain send logic", total: 8, durationMs: 850 },
 ]
 
 export function AgentPlanDemo() {
@@ -43,26 +43,36 @@ export function AgentPlanDemo() {
 function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
   const batch = scenario === "essay"
   const plan = batch ? grading : trace
-  const preview = batch ? { index: 0, current: 12 } : { index: 2, current: 0 }
+  const preview = batch
+    ? { index: 0, current: 12, durationMs: 1400 }
+    : { index: 2, current: 8, durationMs: 800 }
   const [run, setRun] = React.useState<{
     index: number
     current: number
     status: "preview" | "running" | "error" | "done"
     startedAt?: number
+    durationMs?: number
   }>({ ...preview, status: "preview" })
 
-  function start(index: number, current = 0) {
-    setRun({ index, current, status: "running", startedAt: Date.now() })
+  function start(index: number, current = 0, elapsed = 0) {
+    setRun({ index, current, status: "running", startedAt: Date.now() - elapsed })
+  }
+
+  function interrupt() {
+    const durationMs = run.startedAt === undefined
+      ? preview.durationMs
+      : Math.min(Date.now() - run.startedAt, plan[run.index].durationMs)
+    setRun({ ...(run.status === "done" ? preview : run), status: "error", durationMs })
   }
 
   React.useEffect(() => {
-    if (run.status !== "running") return
-    const duration = plan[run.index].durationMs
-    const counting = batch && run.current < essayCount
-    // Let the final fill reach 26/26 before moving to the next step.
-    const delay = counting ? duration / essayCount : batch ? 180 : duration
+    if (run.status !== "running" || run.startedAt === undefined) return
+    const { total, durationMs } = plan[run.index]
+    const remaining = total - run.current
+    // Pace the remaining counts against the live clock, then let the final fill settle.
+    const delay = remaining ? (run.startedAt + durationMs - Date.now()) / remaining : 180
     const timer = window.setTimeout(() => {
-      if (counting) {
+      if (remaining) {
         setRun({ ...run, current: run.current + 1 })
         return
       }
@@ -71,19 +81,20 @@ function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
       else setRun({ index: next, current: 0, status: "done" })
     }, delay)
     return () => window.clearTimeout(timer)
-  }, [batch, plan, run])
+  }, [plan, run])
 
-  const steps = plan.map<AgentPlanStep>((step, index) => {
+  const steps = plan.map<AgentPlanStep>(({ total, ...step }, index) => {
     if (index > run.index) return { ...step, status: "pending" }
-    const progress = batch ? { current: index < run.index ? essayCount : run.current, total: essayCount } : undefined
+    const progress = { current: index < run.index ? total : run.current, total }
     if (index < run.index) return { ...step, status: "completed", progress }
     if (run.status === "error") {
       return {
         ...step,
         status: "error",
         progress,
+        durationMs: run.durationMs,
         error: batch ? "连接中断，已保留进度。" : "The source file timed out.",
-        onRetry: () => start(index, run.current),
+        onRetry: () => start(index, run.current, run.durationMs),
       }
     }
     return {
@@ -91,6 +102,7 @@ function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
       status: "running",
       progress,
       startedAt: run.startedAt,
+      durationMs: run.current === total ? step.durationMs : run.durationMs,
       detail: step.id === "ime" ? "Following the key event through useImeComposition." : undefined,
     }
   })
@@ -106,7 +118,7 @@ function PlanExample({ scenario }: { scenario: "essay" | "code" }) {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setRun({ ...(run.status === "done" ? preview : run), status: "error" })}
+            onClick={interrupt}
             disabled={run.status === "error"}
           >
             Simulate error

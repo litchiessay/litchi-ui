@@ -19,24 +19,26 @@ export const AI_SHOWCASES = [
     Demo: AgentPlanDemo,
     code: `import { AgentPlan } from "@/components/ui/agent-plan"
 
-export function Example({ recognized = 12 }: { recognized?: number }) {
+export function Example({ current = 12, total = 26 }: { current?: number; total?: number }) {
   return (
     <AgentPlan
-      title="批量批改作文"
+      title="导入文件"
       steps={[
         {
           id: "upload",
-          title: "作文上传",
+          title: "上传压缩包",
           status: "completed",
           progressText: "12 MB",
           durationMs: 1800,
         },
         {
-          id: "ocr",
-          title: "OCR 识别与分段",
-          status: recognized >= 26 ? "completed" : "running",
-          progress: { current: recognized, total: 26, unit: "篇" },
+          id: "extract",
+          title: "解压文件",
+          status: current >= total ? "completed" : "running",
+          progress: { current, total },
+          durationMs: current >= total ? 2400 : undefined,
         },
+        { id: "review", title: "核对清单", status: "pending", meta: "可选" },
       ]}
     />
   )
