@@ -34,6 +34,37 @@ npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
 1. For gradual adoption, set `"ui": "@/components/litchi-ui"` inside `aliases` in `components.json`, then install the Litchi items. The CLI writes UI files there and rewrites their mutual imports. Import new primitives from that alias while existing `@/components/ui/button` and `@/components/ui/dropdown-menu` callers keep their original imports. For a site-wide migration, use the existing UI alias and pass `--overwrite` to upgrade matching primitives.
 2. In the root stylesheet, import `./styles/litchi-theme.css` after Tailwind and before the project's existing `:root` and dark theme variables during gradual adoption. This preserves the 19 shared shadcn variable values in codemdr. For a site-wide migration, load the legacy variables first and Litchi's theme after them. When the old variables are inline, move them into a stylesheet imported before Litchi so all `@import` statements stay at the top. Load any deliberate product `--lui-*` overrides after the theme.
 
+## Responsive typography
+
+Use the [typography preview](https://litchiessay.github.io/litchi-ui/#typography) to compare all seven styles. Install `@litchi/typography` or [typography.json](https://litchiessay.github.io/litchi-ui/r/typography.json). Update the installed `litchi-theme.css` alongside the components.
+
+| Style | Desktop (≥768px) | Mobile (<768px) | Use |
+| --- | ---: | ---: | --- |
+| `display` | 28px | 24px | Hero titles |
+| `page` | 20px | 18px | Page titles |
+| `section` | 16px | 16px | Card, dialog and sheet titles |
+| `body` | 14px | 15px | Paragraphs and chat messages |
+| `control` | 14px | 15px | Medium buttons and control labels |
+| `meta` | 13px | 13px | Descriptions, tool names and summaries |
+| `caption` | 12px | 12px | Badges, tooltips, shortcuts, line numbers and timestamps |
+
+- Use `<Heading>`, `<Text>` or a `.lui-text-*` class for every title, paragraph and description. Each style maps to a class and token, for example `.lui-text-page` and `--lui-text-page`. Let `litchi-theme.css` switch sizes at 768px. Never assemble responsive sizes such as `text-xs md:text-sm`.
+- Never hard-code pixel font sizes in app code, including `text-[11px]`, `text-[13.5px]`, inline styles or CSS. No text may render below 12px, including metadata, code and floating menus.
+- Never pass `text-*` classes to `<Button>`, `<Input>` or `<Badge>`. Choose the control's `size` and `variant` where supported. Small and large buttons use 13px and 15px on both screens. Editable fields use 13/14/15px on desktop and stay at 16px on mobile through `.lui-input-responsive`.
+- `Heading` uses `level="section"` (h2) by default. `page` and `display` use h1. Choose `tone="default"` or `"muted"`. `Text` defaults to `variant="body"` (p) and accepts `meta` and `caption`. Its tones are `default`, `secondary`, `muted` and `danger`. Use `as` to change the HTML element while keeping the type style.
+
+```tsx
+import { Heading, Text } from "@/components/ui/typography"
+
+<article>
+  <Heading level="page">作文批改</Heading>
+  <Text variant="meta" tone="muted">还有两条修改建议</Text>
+  <Heading>第二段</Heading>
+  <Text>写一写在桥边停下时，你听见了什么。</Text>
+  <Text as="span" variant="caption" tone="secondary">09:41 已保存</Text>
+</article>
+```
+
 ## Anti-Drift Rules
 
 - Never override `h-*`, `min-h-*`, `py-*`, `px-*`, `text-*`, `rounded-*`, or `leading-*` in `className` on `Button`, `Input`, or `Badge`. Apply the same rule to single-line `InputGroup` and its input. This also applies to responsive overrides, `size-*`, and arbitrary CSS equivalents. Use `className` for placement such as `flex-1` on an input beside a button.
@@ -100,5 +131,5 @@ Tune `--lui-primary-hover-top`, `--lui-primary-hover-bottom`, `--lui-primary-bor
 
 - Use the radius tokens for geometry. Controls use `--lui-radius-pill`, inner items use `--lui-radius-item` or `--lui-radius-md`, menus use `--lui-radius-menu`, multiline fields use `--lui-radius-field`, the composer uses `--lui-radius-composer`, and panels use `--lui-radius-card`.
 - Use `useImeComposition` for Enter handlers outside Composer. Preserve Shift+Enter for line breaks and at least 16px editable text below 768px to prevent iOS and WeChat H5 auto-zoom.
-- Use hex/rgba theme colors and plain CSS for critical surfaces. Avoid `oklch()` and `color-mix()` in WebView-facing styles. Place the `vh` fallback before `svh` when bounding an overlay. Use native WAAPI and shared CSS keyframes with `prefers-reduced-motion`. Keep `framer-motion` out of the dependency tree.
+- Use hex/rgba theme colors and plain CSS for critical surfaces. Avoid OKLCH and CSS color mixing in WebView-facing styles. Place the `vh` fallback before `svh` when bounding an overlay. Use native WAAPI and shared CSS keyframes with `prefers-reduced-motion`. Keep Framer Motion out of the dependency tree.
 - Verify on Chromium at desktop and mobile widths. Exercise composition confirmation, long code and filenames, keyboard focus, tooltips and menus, stream cancellation, and approval transitions.

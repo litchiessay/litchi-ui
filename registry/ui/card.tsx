@@ -64,7 +64,7 @@ function CardTitle({
       ref={ref}
       data-slot="card-title"
       className={cn(
-        "text-base leading-snug font-semibold tracking-[-0.01em] text-[var(--lui-fg)]",
+        "lui-text-section text-[var(--lui-fg)]",
         className
       )}
       {...props}
@@ -81,7 +81,7 @@ function CardDescription({
     <div
       ref={ref}
       data-slot="card-description"
-      className={cn("text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)]", className)}
+      className={cn("lui-text-meta text-[var(--lui-fg-muted)]", className)}
       {...props}
     />
   )
@@ -114,7 +114,7 @@ function CardContent({
     <div
       ref={ref}
       data-slot="card-content"
-      className={cn("px-6", className)}
+      className={cn("lui-text-body px-6", className)}
       {...props}
     />
   )

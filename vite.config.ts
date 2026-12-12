@@ -9,6 +9,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: { react: ["react", "react-dom/client"] },
+      },
+    },
+  },
   resolve: {
     alias: [
       {

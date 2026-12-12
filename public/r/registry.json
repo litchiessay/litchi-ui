@@ -55,6 +55,22 @@
       ]
     },
     {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Heading and Text with native refs, semantic HTML tags and tones on the responsive seven-step type scale.",
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/typography.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

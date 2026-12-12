@@ -80,7 +80,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-[var(--lui-surface-elevated)] p-6 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
+          "lui-text-body fixed z-50 flex flex-col gap-4 overflow-y-auto bg-[var(--lui-surface-elevated)] p-6 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           sideClassMap[side],
           className
         )}
@@ -154,7 +154,7 @@ function SheetTitle({
       ref={ref}
       data-slot="sheet-title"
       className={cn(
-        "text-[16px] leading-snug font-semibold tracking-[-0.015em] text-[var(--lui-fg)]",
+        "lui-text-section text-[var(--lui-fg)]",
         className
       )}
       {...props}
@@ -172,7 +172,7 @@ function SheetDescription({
       ref={ref}
       data-slot="sheet-description"
       className={cn(
-        "text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)]",
+        "lui-text-meta text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}

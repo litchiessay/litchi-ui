@@ -27,7 +27,7 @@ function InputGroup({
       data-slot="input-group"
       data-size={size}
       className={cn(
-        "lui-field-surface relative box-border flex h-(--lui-input-group-height) min-h-(--lui-input-group-height) w-full min-w-0 items-center rounded-[var(--lui-radius-pill)]",
+        "lui-field-surface lui-input-responsive relative box-border flex h-(--lui-input-group-height) min-h-(--lui-input-group-height) w-full min-w-0 items-center rounded-[var(--lui-radius-pill)]",
         "has-[>[data-align^=block-]]:h-auto has-[>[data-align^=block-]]:flex-col has-[>[data-align^=block-]]:items-stretch has-[>[data-align^=block-]]:rounded-[var(--lui-radius-field)]",
         "has-[textarea]:h-auto has-[textarea]:items-stretch has-[textarea]:rounded-[var(--lui-radius-field)]",
         "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55",
@@ -40,7 +40,7 @@ function InputGroup({
 }
 
 const inputGroupAddonVariants = cva(
-  "flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-[var(--lui-fg-muted)] select-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "flex shrink-0 items-center gap-1.5 lui-text-meta text-[var(--lui-fg-muted)] select-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       align: {
@@ -110,7 +110,7 @@ function InputGroupInput({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-input-responsive box-border h-[var(--lui-input-group-height,2.375rem)] max-h-full w-full min-w-0 flex-auto bg-transparent px-3.5 first:pl-4 last:pr-4 text-sm text-[var(--lui-fg)] outline-none",
+        "lui-input-responsive box-border h-[var(--lui-input-group-height,2.375rem)] max-h-full w-full min-w-0 flex-auto bg-transparent px-3.5 first:pl-4 last:pr-4 text-[var(--lui-fg)] outline-none",
         "placeholder:text-[var(--lui-fg-subtle)] disabled:cursor-not-allowed",
         className
       )}
@@ -152,7 +152,7 @@ function InputGroupTextarea({
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-input-responsive min-h-20 w-full flex-1 resize-none bg-transparent px-4 py-3 text-sm leading-relaxed text-[var(--lui-fg)] outline-none",
+        "lui-input-responsive min-h-20 w-full flex-1 resize-none bg-transparent px-4 py-3 text-[var(--lui-fg)] outline-none",
         "placeholder:text-[var(--lui-fg-subtle)] disabled:cursor-not-allowed",
         className
       )}
@@ -171,7 +171,7 @@ function InputGroupText({
       ref={ref}
       data-slot="input-group-text"
       className={cn(
-        "inline-flex items-center gap-1 text-[13px] text-[var(--lui-fg-muted)]",
+        "inline-flex items-center gap-1 lui-text-meta text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}
@@ -189,7 +189,7 @@ function InputGroupKbd({
       ref={ref}
       data-slot="input-group-kbd"
       className={cn(
-        "inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[var(--lui-radius-pill)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] px-2 font-mono text-[11px] font-medium text-[var(--lui-fg-muted)]",
+        "inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[var(--lui-radius-pill)] border border-[var(--lui-border-strong)] bg-[var(--lui-surface-muted)] px-2 font-mono lui-text-caption text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}
@@ -209,7 +209,7 @@ function InputGroupButton({
       type={type}
       data-slot="input-group-button"
       className={cn(
-        "lui-focus-ring inline-flex h-7 max-h-full max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-pill)] px-3 text-[12.5px] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
+        "lui-focus-ring inline-flex h-7 max-h-full max-md:h-8 cursor-pointer items-center justify-center gap-1 rounded-[var(--lui-radius-pill)] px-3 text-[length:var(--lui-text-control-sm)] font-medium text-[var(--lui-fg-secondary)] transition-colors duration-150",
         "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]",
         "disabled:pointer-events-none disabled:opacity-50",
         className

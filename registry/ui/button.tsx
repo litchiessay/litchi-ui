@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 const buttonVariants = cva(
   [
     "relative box-border inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--lui-radius-pill)]",
-    "overflow-hidden whitespace-nowrap leading-none font-medium tracking-[-0.01em] select-none",
+    "overflow-hidden whitespace-nowrap select-none",
     "transition-[background,background-color,border-color,color,box-shadow,transform,opacity] duration-150",
     "lui-btn lui-focus-ring motion-reduce:transition-none",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
@@ -25,10 +25,10 @@ const buttonVariants = cva(
         glass: "lui-btn-glass",
       },
       size: {
-        sm: "h-8 px-3.5 text-[13px] [&_svg]:size-3.5",
-        md: "h-9.5 px-4.5 text-sm [&_svg]:size-4",
-        lg: "h-11 px-6 text-[15px] [&_svg]:size-4.5",
-        icon: "size-9.5 p-0 [&_svg]:size-4",
+        sm: "lui-btn-sm h-8 px-3.5 [&_svg]:size-3.5",
+        md: "lui-text-control h-9.5 px-4.5 [&_svg]:size-4",
+        lg: "lui-btn-lg h-11 px-6 [&_svg]:size-4.5",
+        icon: "lui-text-control size-9.5 p-0 [&_svg]:size-4",
       },
     },
     defaultVariants: {

@@ -4,6 +4,8 @@ import { useImeComposition } from "@/lib/use-ime-composition"
 import { cn } from "@/lib/utils"
 
 export interface TextareaProps extends React.ComponentProps<"textarea"> {
+  /** Desktop text size. The field stays multiline at every size. */
+  size?: "sm" | "md" | "lg"
   /**
    * Fires when Enter is pressed outside of an active CJK IME composition session.
    * Shift+Enter inserts a newline unless `allowShiftNewline` is set to false.
@@ -15,6 +17,7 @@ export interface TextareaProps extends React.ComponentProps<"textarea"> {
 
 function Textarea({
   className,
+  size = "md",
   onCompositionStart,
   onCompositionEnd,
   onKeyDown,
@@ -36,11 +39,12 @@ function Textarea({
     <textarea
       ref={ref}
       data-slot="textarea"
+      data-size={size}
       onCompositionStart={handleCompositionStart}
       onCompositionEnd={handleCompositionEnd}
       onKeyDown={handleKeyDown}
       className={cn(
-        "lui-field-surface lui-input-responsive flex min-h-22 w-full rounded-[var(--lui-radius-field)] px-4 py-3 text-sm leading-relaxed",
+        "lui-field-surface lui-input-responsive flex min-h-22 w-full rounded-[var(--lui-radius-field)] px-4 py-3",
         "placeholder:text-[var(--lui-fg-subtle)]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className

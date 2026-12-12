@@ -11,7 +11,7 @@ An **affectUI-inspired** tactile React 19 + Tailwind CSS v4 shadcn component reg
 - **React 19 Native**: Uses native `ref` props across all primitives without `forwardRef` boilerplate.
 - **Zero Framer Motion**: Tactile micro-interactions powered by native **Web Animations API (`element.animate`)** and CSS keyframes (`cubic-bezier(0.25, 1, 0.5, 1)`), with full `prefers-reduced-motion` support.
 - **WeChat WebView & H5 Safe**:
-  - Standard `hex` / `rgba(...)` color tokens (no bare `oklch()` or `color-mix()`).
+  - Standard `hex` / `rgba(...)` color tokens (avoid OKLCH and CSS color mixing).
   - No critical CSS `@layer` priority lock-in.
   - `85vh` fallback before `85svh` and `env(safe-area-inset-bottom)` for mobile drawers.
   - `16px` mobile input sizing (`< 768px`) to prevent iOS / WeChat auto-zoom, plus built-in CJK IME composition Enter guards (`useImeComposition`).
@@ -24,6 +24,7 @@ An **affectUI-inspired** tactile React 19 + Tailwind CSS v4 shadcn component reg
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/litchi-theme.json
 
 # Install individual components
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/typography.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/action-bar.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/card.json
@@ -38,8 +39,38 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Category | Registry Items |
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
-| Core UI (11 groups) | `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
+| Core UI (12 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
 | AI UI (7 groups) | `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
+
+## Responsive typography
+
+[Compare the seven styles](https://litchiessay.github.io/litchi-ui/#typography) in the preview. `Heading` and `Text` accept native React 19 refs. Use `as` to choose an HTML element independently of its visual style. The default heading is a section h2. Page and display headings default to h1.
+
+| Style | Desktop (≥768px) | Mobile (<768px) | Use |
+| --- | ---: | ---: | --- |
+| `display` | 28px | 24px | Hero titles |
+| `page` | 20px | 18px | Page titles |
+| `section` | 16px | 16px | Card, dialog and sheet titles |
+| `body` | 14px | 15px | Paragraphs and chat messages |
+| `control` | 14px | 15px | Medium buttons and control labels |
+| `meta` | 13px | 13px | Descriptions, tool names and summaries |
+| `caption` | 12px | 12px | Badges, tooltips, shortcuts, line numbers and timestamps |
+
+```tsx
+import { Heading, Text } from "@/components/ui/typography"
+
+<article>
+  <Heading level="page">作文批改</Heading>
+  <Text variant="meta" tone="muted">还有两条修改建议</Text>
+  <Heading>第二段</Heading>
+  <Text>写一写在桥边停下时，你听见了什么。</Text>
+  <Text as="span" variant="caption" tone="secondary">09:41 已保存</Text>
+</article>
+```
+
+Use `.lui-text-*` classes for plain HTML, including `.lui-text-control` for a control label. The theme sets size, weight, line height and letter spacing together. Keep `litchi-theme.css` up to date when upgrading components. Never hard-code pixel sizes, render text below 12px or pass `text-*` classes to `Button`, `Input` or `Badge`.
+
+Small and large buttons use 13px and 15px. `Input`, `Textarea` and `InputGroup` use 13/14/15px for `sm/md/lg` on desktop. All editable fields stay at 16px on mobile. Multiline fields keep their row-based height.
 
 ## Control sizing and action groups
 

@@ -11,6 +11,7 @@ import {
   Globe,
   KeyRound,
   Layers,
+  Monitor,
   MoreHorizontal,
   PanelBottom,
   PanelRight,
@@ -21,6 +22,7 @@ import {
   Settings,
   ShieldCheck,
   SlidersHorizontal,
+  Smartphone,
   Sparkles,
   Trash2,
   Zap,
@@ -91,6 +93,62 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { Heading, Text } from "@/components/ui/typography"
+
+const typeSpecimens = [
+  { style: "Display", use: "Hero titles", desktop: 28, mobile: 24, sample: <Heading as="div" level="display">Writing studio</Heading> },
+  { style: "Page", use: "Page titles", desktop: 20, mobile: 18, sample: <Heading as="div" level="page">Draft review</Heading> },
+  { style: "Section", use: "Card titles", desktop: 16, mobile: 16, sample: <Heading as="div">Revision notes</Heading> },
+  { style: "Body", use: "Messages", desktop: 14, mobile: 15, sample: <Text>Keep the last line.</Text> },
+  { style: "Control", use: "Buttons", desktop: 14, mobile: 15, sample: <span className="lui-text-control">Save changes</span> },
+  { style: "Meta", use: "Descriptions", desktop: 13, mobile: 13, sample: <Text variant="meta">2 suggestions left</Text> },
+  { style: "Caption", use: "Timestamps", desktop: 12, mobile: 12, sample: <Text variant="caption">Saved at 09:41</Text> },
+]
+
+export function TypographyDemo() {
+  return (
+    <Card className="px-4 py-1 sm:px-6 sm:py-2">
+      <table aria-label="Responsive type scale" className="w-full border-collapse text-left">
+        <thead>
+          <tr className="text-[var(--lui-fg-muted)]">
+            <th scope="col" className="lui-text-caption py-3">
+              <div className="grid sm:grid-cols-2">
+                <span>Specimen</span>
+                <span className="hidden sm:block">Style and usage</span>
+              </div>
+            </th>
+            <th scope="col" className="lui-text-caption w-14 text-right md:text-[var(--lui-accent-signal)] sm:w-26">
+              <span className="flex items-center justify-end gap-1.5">
+                <Monitor aria-hidden="true" className="hidden size-3.5 sm:block" />Desktop
+              </span>
+            </th>
+            <th scope="col" className="lui-text-caption w-13 text-right max-md:text-[var(--lui-accent-signal)] sm:w-26">
+              <span className="flex items-center justify-end gap-1.5">
+                <Smartphone aria-hidden="true" className="hidden size-3.5 sm:block" />Mobile
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {typeSpecimens.map(({ style, use, desktop, mobile, sample }) => (
+            <tr key={style} className="border-t border-[var(--lui-border-subtle)]">
+              <th scope="row" className="py-3 sm:py-3.5">
+                <div className="grid items-center gap-y-1 sm:grid-cols-2">
+                  {sample}
+                  <Text as="span" variant="caption" tone="muted">
+                    <span className="text-[var(--lui-fg-secondary)]">{style}</span> · {use}
+                  </Text>
+                </div>
+              </th>
+              <td className="lui-text-meta text-right text-[var(--lui-fg-muted)] tabular-nums md:text-[var(--lui-fg)]">{desktop}px</td>
+              <td className="lui-text-meta text-right text-[var(--lui-fg-muted)] tabular-nums max-md:text-[var(--lui-fg)]">{mobile}px</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  )
+}
 
 /* --------------------------------------------------------------------------
  * 01. Button Demo
@@ -121,7 +179,7 @@ export function ButtonDemo() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2.5">
-        <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
+        <span className="lui-text-caption text-[var(--lui-fg-muted)] uppercase">
           Capsule Variants
         </span>
         <div className="flex flex-wrap items-center gap-3">
@@ -167,7 +225,7 @@ export function ButtonDemo() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2.5">
-          <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
+          <span className="lui-text-caption text-[var(--lui-fg-muted)] uppercase">
             Sizes &amp; Icon Controls
           </span>
           <div className="flex flex-wrap items-center gap-3">
@@ -187,7 +245,7 @@ export function ButtonDemo() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
+          <span className="lui-text-caption text-[var(--lui-fg-muted)] uppercase">
             WAAPI Width Morph &amp; Shimmer Loading
           </span>
           <div className="flex flex-wrap items-center gap-3">
@@ -228,7 +286,7 @@ export function ButtonDemo() {
 
 export function ActionBarDemo() {
   return (
-    <dl className="grid items-center gap-x-6 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] [&>dt]:text-[13px] [&>dt]:text-[var(--lui-fg-muted)]">
+    <dl className="grid items-center gap-x-6 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] lui-text-meta [&>dt]:text-[var(--lui-fg-muted)]">
       <dt>Start · compact</dt>
       <dd>
         <ActionBar align="start" compact>
@@ -326,7 +384,7 @@ export function BadgeDemo() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--lui-radius-menu)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-[13px] font-medium text-[var(--lui-fg-secondary)]">
+          <span className="lui-text-meta text-[var(--lui-fg-secondary)]">
             Live Agent Status:
           </span>
           <Badge variant={current.variant} dot pulse={current.pulse}>
@@ -375,7 +433,7 @@ export function InputsDemo() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="demo-search-group"
-            className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
+            className="lui-text-meta text-[var(--lui-fg-secondary)]"
           >
             InputGroup — Prefix icon &amp; shortcut chip
           </label>
@@ -399,7 +457,7 @@ export function InputsDemo() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="demo-domain-group"
-            className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
+            className="lui-text-meta text-[var(--lui-fg-secondary)]"
           >
             InputGroup — Domain prefix &amp; inline action
           </label>
@@ -431,7 +489,7 @@ export function InputsDemo() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="demo-plain-input"
-            className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
+            className="lui-text-meta text-[var(--lui-fg-secondary)]"
           >
             Standalone Input (16px on mobile &lt; 768px)
           </label>
@@ -447,7 +505,7 @@ export function InputsDemo() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="demo-ime-textarea"
-              className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
+              className="lui-text-meta text-[var(--lui-fg-secondary)]"
             >
               Textarea with CJK IME Composition Guard
             </label>
@@ -485,7 +543,7 @@ export function InputsDemo() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="demo-standalone-textarea"
-            className="text-[12.5px] font-medium text-[var(--lui-fg-muted)]"
+            className="lui-text-meta text-[var(--lui-fg-muted)]"
           >
             Recent IME-safe submissions
           </label>
@@ -493,10 +551,10 @@ export function InputsDemo() {
             {submittedItems.map((item, idx) => (
               <div
                 key={`${idx}-${item}`}
-                className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--lui-fg-secondary)]"
+                className="flex items-center justify-between gap-2 lui-text-meta text-[var(--lui-fg-secondary)]"
               >
                 <span className="truncate">{item}</span>
-                <span className="shrink-0 font-mono text-[11px] text-[var(--lui-fg-subtle)]">
+                <span className="shrink-0 font-mono lui-text-caption text-[var(--lui-fg-subtle)]">
                   #{submittedItems.length - idx}
                 </span>
               </div>
@@ -522,7 +580,7 @@ export function TabsDemo() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-3">
-        <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
+        <span className="lui-text-caption text-[var(--lui-fg-muted)] uppercase">
           Pill Gliding Indicator
         </span>
         <Tabs defaultValue="design" variant="pill">
@@ -533,22 +591,22 @@ export function TabsDemo() {
           </TabsList>
           <TabsContent value="design">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
-                Neutral hairline surfaces with standard <code className="font-mono text-[12px] text-[var(--lui-fg)]">hex/rgba</code> variables and zero cascade-layer lock-in.
+              <CardContent className="text-[var(--lui-fg-secondary)]">
+                Neutral hairline surfaces with standard <code className="font-mono lui-text-caption text-[var(--lui-fg)]">hex/rgba</code> variables and zero cascade-layer lock-in.
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="motion">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
-                Native <code className="font-mono text-[12px] text-[var(--lui-fg)]">element.animate()</code> morphs button widths smoothly with automatic <code className="font-mono text-[12px] text-[var(--lui-fg)]">prefers-reduced-motion</code> fallback.
+              <CardContent className="text-[var(--lui-fg-secondary)]">
+                Native <code className="font-mono lui-text-caption text-[var(--lui-fg)]">element.animate()</code> morphs button widths smoothly with automatic <code className="font-mono lui-text-caption text-[var(--lui-fg)]">prefers-reduced-motion</code> fallback.
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="compat">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
-                Mobile 16px input anti-zoom, 44px touch ergonomics, <code className="font-mono text-[12px] text-[var(--lui-fg)]">85vh/85svh</code> drawer bounds, and IME composition guards.
+              <CardContent className="text-[var(--lui-fg-secondary)]">
+                Mobile 16px input anti-zoom, 44px touch ergonomics, <code className="font-mono lui-text-caption text-[var(--lui-fg)]">85vh/85svh</code> drawer bounds, and IME composition guards.
               </CardContent>
             </Card>
           </TabsContent>
@@ -556,7 +614,7 @@ export function TabsDemo() {
       </div>
 
       <div className="flex min-w-0 flex-col gap-3">
-        <span className="text-[12px] font-medium tracking-wide text-[var(--lui-fg-muted)] uppercase">
+        <span className="lui-text-caption text-[var(--lui-fg-muted)] uppercase">
           Underline Gliding Indicator
         </span>
         <Tabs defaultValue="codemdr" variant="underline">
@@ -567,22 +625,22 @@ export function TabsDemo() {
           </TabsList>
           <TabsContent value="codemdr">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
+              <CardContent className="text-[var(--lui-fg-secondary)]">
                 Default restrained neutral charcoal palette engineered for developer workflows and dark/light parity.
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="essay">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
+              <CardContent className="text-[var(--lui-fg-secondary)]">
                 Switch the header preset to <strong>Litchi Blue (#0075de)</strong> to preview teacher H5 and student review accents.
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="registry">
             <Card variant="clean" className="py-4">
-              <CardContent className="text-[13.5px] leading-relaxed text-[var(--lui-fg-secondary)]">
-                Published statically to <code className="font-mono text-[12px] text-[var(--lui-fg)]">/r/*.json</code> via GitHub Pages for instant <code className="font-mono text-[12px] text-[var(--lui-fg)]">npx shadcn add</code> installation.
+              <CardContent className="text-[var(--lui-fg-secondary)]">
+                Published statically to <code className="font-mono lui-text-caption text-[var(--lui-fg)]">/r/*.json</code> via GitHub Pages for instant <code className="font-mono lui-text-caption text-[var(--lui-fg)]">npx shadcn add</code> installation.
               </CardContent>
             </Card>
           </TabsContent>
@@ -609,11 +667,11 @@ export function DialogDemo() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-col gap-1">
-        <span className="text-[13px] text-[var(--lui-fg-muted)]">
+        <span className="lui-text-meta text-[var(--lui-fg-muted)]">
           Current workspace slug
         </span>
         <div className="flex items-center gap-2">
-          <code className="rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] px-3.5 py-1 text-[13px] font-medium text-[var(--lui-fg)]">
+          <code className="rounded-[var(--lui-radius-pill)] border border-[var(--lui-border)] bg-[var(--lui-surface-muted)] px-3.5 py-1 lui-text-meta text-[var(--lui-fg)]">
             {workspaceName}
           </code>
           <Badge variant="success" dot>
@@ -644,7 +702,7 @@ export function DialogDemo() {
           <div className="flex flex-col gap-2 py-1">
             <label
               htmlFor="dialog-workspace-input"
-              className="text-[13px] font-medium text-[var(--lui-fg-secondary)]"
+              className="lui-text-meta text-[var(--lui-fg-secondary)]"
             >
               Workspace slug
             </label>
@@ -693,14 +751,14 @@ export function SheetDemo() {
               Desktop side drawer with hairline border and smooth slide-over motion.
             </SheetDescription>
           </SheetHeader>
-          <div className="flex flex-col gap-3 py-2 text-[13.5px]">
+          <div className="flex flex-col gap-3 py-2 lui-text-body">
             <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Color space</span>
-              <span className="font-mono text-[12.5px]">hex + rgba</span>
+              <span className="font-mono lui-text-meta">hex + rgba</span>
             </div>
             <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Easing curve</span>
-              <span className="font-mono text-[12.5px]">0.25, 1, 0.5, 1</span>
+              <span className="font-mono lui-text-meta">0.25, 1, 0.5, 1</span>
             </div>
             <div className="flex items-center justify-between rounded-[var(--lui-radius-md)] border border-[var(--lui-border)] bg-[var(--lui-surface-subtle)] px-4 py-2.5">
               <span className="text-[var(--lui-fg-muted)]">Reduced motion</span>
@@ -729,7 +787,7 @@ export function SheetDemo() {
           <SheetHeader>
             <SheetTitle>教师端快速批改操作</SheetTitle>
             <SheetDescription>
-              Built-in <code className="font-mono text-[12px]">env(safe-area-inset-bottom)</code> padding and <code className="font-mono text-[12px]">85vh / 85svh</code> height guards for iOS Safari &amp; WeChat WebView.
+              Built-in <code className="font-mono lui-text-caption">env(safe-area-inset-bottom)</code> padding and <code className="font-mono lui-text-caption">85vh / 85svh</code> height guards for iOS Safari &amp; WeChat WebView.
             </SheetDescription>
           </SheetHeader>
           <div className="grid gap-2.5 py-1 sm:grid-cols-2">
@@ -864,7 +922,7 @@ export function DropdownMenuDemo() {
         </DropdownMenu>
       </div>
 
-      <div className="flex items-center gap-2 text-[13px] text-[var(--lui-fg-muted)]">
+      <div className="flex items-center gap-2 lui-text-meta text-[var(--lui-fg-muted)]">
         <span>Last selected:</span>
         <Badge variant="outline" data-testid="dropdown-last-action">
           {lastAction}
@@ -955,7 +1013,7 @@ export function PublishReleaseCard() {
         <CardTitle>Litchi UI Registry</CardTitle>
       </CardHeader>
       <CardContent className="flex items-center justify-between gap-4">
-        <p className="text-sm text-[var(--lui-fg-muted)]">
+        <p className="lui-text-body text-[var(--lui-fg-muted)]">
           Zero-Framer WAAPI width morphing with reduced-motion respect.
         </p>
         <Button
@@ -977,7 +1035,7 @@ export function CodeBlockDemo() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[12.5px] text-[var(--lui-fg-muted)]">
+        <span className="lui-text-meta text-[var(--lui-fg-muted)]">
           Includes soft gradient collapse mask, line numbers, and WAAPI morphing Copy → Copied feedback.
         </span>
         <Button

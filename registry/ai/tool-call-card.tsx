@@ -97,7 +97,7 @@ function ToolPayload({ label, value }: { label: "Arguments" | "Result"; value: u
 
   return (
     <div className="min-w-0">
-      <div className="mb-1 flex items-center justify-between gap-2 text-[12px] text-[var(--lui-fg-muted)]">
+      <div className="mb-1 flex items-center justify-between gap-2 lui-text-caption text-[var(--lui-fg-muted)]">
         <span>{label}</span>
         <button
           type="button"
@@ -117,7 +117,7 @@ function ToolPayload({ label, value }: { label: "Arguments" | "Result"; value: u
           ref={preRef}
           id={codeId}
           style={expanded ? undefined : { maxHeight: collapsedPayloadHeight }}
-          className="overflow-hidden p-3 font-mono text-[12.5px] leading-[1.6] whitespace-pre-wrap tab-size-2"
+          className="overflow-hidden p-3 font-mono lui-text-meta whitespace-pre-wrap tab-size-2"
         >
           <code className="block">{content}</code>
         </pre>
@@ -128,7 +128,7 @@ function ToolPayload({ label, value }: { label: "Arguments" | "Result"; value: u
           aria-expanded={expanded}
           aria-controls={codeId}
           onClick={() => setExpanded((previous) => !previous)}
-          className="lui-focus-ring mt-1 inline-flex cursor-pointer rounded-md px-1.5 py-1 text-[12px] text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] hover:underline"
+          className="lui-focus-ring mt-1 inline-flex cursor-pointer rounded-md px-1.5 py-1 lui-text-caption text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] hover:underline"
         >
           {expanded ? "Show less" : "Show all"}
         </button>
@@ -245,10 +245,10 @@ export function ToolCallCard({
           {icon}
         </span>
         <span className="flex min-w-0 flex-1 items-baseline gap-2">
-          <span className={cn("shrink-0 truncate font-mono text-[13.5px] font-medium tracking-[-0.01em]", summary ? "max-w-[65%]" : "max-w-full")} title={name}>{name}</span>
-          {summary ? <span className="min-w-0 truncate text-[13.5px] tracking-[-0.01em] text-[var(--lui-fg-muted)]" title={summary}>{summary}</span> : null}
+          <span className={cn("shrink-0 truncate font-mono text-[length:var(--lui-text-meta)] font-medium tracking-[var(--lui-tracking-meta)]", summary ? "max-w-[65%]" : "max-w-full")} title={name}>{name}</span>
+          {summary ? <span className="min-w-0 truncate lui-text-meta text-[var(--lui-fg-muted)]" title={summary}>{summary}</span> : null}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] text-[var(--lui-fg-muted)] sm:gap-2">
+        <span className="inline-flex shrink-0 items-center gap-1.5 lui-text-caption text-[var(--lui-fg-muted)] sm:gap-2">
           <StatusIcon aria-hidden="true" strokeWidth={status === "success" ? 2.5 : 1.7} className={cn("size-4 shrink-0", statusClass)} />
           <span className="sr-only">{label}</span>
           {status === "running" ? <ToolElapsed startedAt={startedAt} /> : null}
@@ -263,7 +263,7 @@ export function ToolCallCard({
         <div className="flex min-w-0 flex-col gap-3 border-t border-[var(--lui-border-subtle)] px-3.5 pt-3 pb-3.5">
           {status === "error" ? (
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <p className="flex min-w-0 items-start gap-2 text-[13.5px] text-[var(--lui-danger-signal)]">
+              <p className="flex min-w-0 items-start gap-2 lui-text-meta text-[var(--lui-danger-signal)]">
                 <CircleAlert aria-hidden="true" strokeWidth={1.7} className="mt-0.5 size-4 shrink-0" />
                 <span className="min-w-0 [overflow-wrap:anywhere]">{error || "Tool call failed."}</span>
               </p>
@@ -271,7 +271,7 @@ export function ToolCallCard({
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="lui-tool-retry h-7 px-2.5 text-[12px] [&_svg]:size-3"
+                  className="lui-tool-retry"
                   icon={<RotateCcw aria-hidden="true" className="lui-tool-retry-icon" />}
                   onClick={onRetry}
                 >
@@ -284,7 +284,7 @@ export function ToolCallCard({
           {result !== undefined ? <ToolPayload label="Result" value={result} /> : null}
           {children}
           {status === "running" && result === undefined ? (
-            <p className="text-[13.5px] text-[var(--lui-fg-muted)]">Waiting for a result…</p>
+            <p className="lui-text-meta text-[var(--lui-fg-muted)]">Waiting for a result…</p>
           ) : null}
         </div>
       </ToolDisclosure>
@@ -325,7 +325,7 @@ export function ToolCallGroup({
       className={cn("min-w-0", className)}
       {...props}
     >
-      <Collapsible.Trigger className="lui-focus-ring group inline-flex min-h-9 max-w-full cursor-pointer flex-wrap items-center gap-2.5 rounded-[var(--lui-radius-pill)] py-1 pr-2 text-[14px] tracking-[-0.01em] text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] max-md:min-h-11">
+      <Collapsible.Trigger className="lui-focus-ring group inline-flex min-h-9 max-w-full cursor-pointer flex-wrap items-center gap-2.5 rounded-[var(--lui-radius-pill)] py-1 pr-2 lui-text-body text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] max-md:min-h-11">
         {calls.length > 0 ? (
           <span aria-hidden="true" className="flex shrink-0 items-center">
             {calls.slice(0, 3).map(({ id, icon = defaultToolIcon }) => (
@@ -338,7 +338,7 @@ export function ToolCallGroup({
         <span className="inline-flex items-center gap-1.5">
           <span className="lui-tool-group-label" data-text={runningCall ? label : undefined}>{label}</span>
           {runningCall || durationMs !== undefined ? (
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="lui-text-caption inline-flex items-center gap-1.5 tabular-nums">
               <span aria-hidden="true">·</span>
               {durationMs !== undefined ? formatDuration(durationMs) : <ToolElapsed startedAt={runningCall?.startedAt} />}
             </span>

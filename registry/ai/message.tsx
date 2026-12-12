@@ -26,7 +26,7 @@ export function Message({ role, className, children, ...props }: MessageProps) {
         data-slot="message"
         data-role={role}
         className={cn(
-          "flex min-w-0 flex-col gap-2",
+          "lui-text-body flex min-w-0 flex-col gap-2",
           role === "user" ? "items-end" : "items-start",
           className
         )}
@@ -59,7 +59,7 @@ export function MessageAvatar({ src, alt = "", className, children, ...props }: 
       {...props}
     >
       {src ? <Avatar.Image src={src} alt={alt} className="size-full object-cover" /> : null}
-      <Avatar.Fallback className="flex size-full items-center justify-center text-xs font-medium">
+      <Avatar.Fallback className="flex size-full items-center justify-center lui-text-caption">
         {children ?? <Icon aria-hidden="true" className="size-4" strokeWidth={1.6} />}
       </Avatar.Fallback>
     </Avatar.Root>
@@ -70,7 +70,7 @@ export function MessageHeader({ className, ...props }: React.ComponentProps<"hea
   return (
     <header
       data-slot="message-header"
-      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]", className)}
+      className={cn("flex max-w-full flex-wrap items-center gap-2 lui-text-meta text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]", className)}
       {...props}
     />
   )
@@ -88,10 +88,10 @@ export function MessageContent({ streaming = false, children, className, ...prop
       data-slot="message-content"
       data-streaming={streaming || undefined}
       className={cn(
-        "min-w-0 max-w-full text-[14.5px] leading-relaxed tracking-[-0.01em] text-[var(--lui-fg)] [overflow-wrap:anywhere]",
+        "min-w-0 max-w-full lui-text-body text-[var(--lui-fg)] [overflow-wrap:anywhere]",
         typeof children === "string" && "whitespace-pre-wrap",
         role === "user" && "max-w-[min(92%,40rem)] rounded-[var(--lui-radius-field)] bg-[var(--lui-subtle)] px-4 py-2.5",
-        role === "system" && "text-[13px] text-[var(--lui-fg-muted)]",
+        role === "system" && "text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}
@@ -108,7 +108,7 @@ export function MessageFooter({ className, ...props }: React.ComponentProps<"foo
   return (
     <footer
       data-slot="message-footer"
-      className={cn("flex max-w-full flex-wrap items-center gap-2 text-[13px] text-[var(--lui-fg-muted)]", className)}
+      className={cn("flex max-w-full flex-wrap items-center gap-2 lui-text-caption text-[var(--lui-fg-muted)]", className)}
       {...props}
     />
   )

@@ -68,13 +68,14 @@ function DialogPositioner({
   ref,
   ...props
 }: DialogContentProps) {
+  // Center the fractional line boxes on the wrapper. Content owns the motion transform.
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="pointer-events-none fixed inset-x-0 top-1/2 z-50 flex justify-center p-4 [transform:translateY(-50%)]">
       <DialogPrimitive.Content
         ref={ref}
         data-slot="dialog-content"
         className={cn(
-          "lui-dialog-content pointer-events-auto relative flex w-full max-w-[440px] flex-col gap-4 overflow-y-auto",
+          "lui-dialog-content lui-text-body pointer-events-auto relative flex w-full max-w-[440px] flex-col gap-4 overflow-y-auto",
           "rounded-[var(--lui-radius-dialog)] bg-[var(--lui-surface-elevated)] p-6 sm:p-7 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-dialog)] outline-none",
           className
         )}
@@ -142,7 +143,7 @@ function DialogTitle({
       ref={ref}
       data-slot="dialog-title"
       className={cn(
-        "text-[16px] leading-snug font-semibold tracking-[-0.015em] text-[var(--lui-fg)]",
+        "lui-text-section text-[var(--lui-fg)]",
         className
       )}
       {...props}
@@ -160,7 +161,7 @@ function DialogDescription({
       ref={ref}
       data-slot="dialog-description"
       className={cn(
-        "text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)]",
+        "lui-text-meta text-[var(--lui-fg-muted)]",
         className
       )}
       {...props}

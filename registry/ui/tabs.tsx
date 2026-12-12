@@ -204,14 +204,14 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       data-variant={variant}
       className={cn(
-        "lui-focus-ring relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium tracking-[-0.01em] select-none transition-colors duration-150",
+        "lui-focus-ring relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium tracking-[var(--lui-tracking-control)] select-none transition-colors duration-150",
         "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg-secondary)] data-[state=active]:text-[var(--lui-fg)]",
         "disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
         variant === "pill" &&
-          "h-8 max-md:min-h-9 rounded-[var(--lui-radius-pill)] px-3.5 text-[13px]",
+          "h-8 max-md:min-h-9 rounded-[var(--lui-radius-pill)] px-3.5 text-[length:var(--lui-text-control-sm)]",
         variant === "underline" &&
-          "h-9.5 max-md:min-h-11 rounded-t-[var(--lui-radius-item)] px-3.5 text-[13.5px]",
+          "h-9.5 max-md:min-h-11 rounded-t-[var(--lui-radius-item)] px-3.5 lui-text-control",
         className
       )}
       {...props}
@@ -228,7 +228,7 @@ function TabsContent({
     <TabsPrimitive.Content
       ref={ref}
       data-slot="tabs-content"
-      className={cn("lui-focus-ring outline-none", className)}
+      className={cn("lui-focus-ring lui-text-body outline-none", className)}
       {...props}
     />
   )

@@ -56,7 +56,7 @@ export function Attachment({
       data-slot="attachment"
       data-status={status}
       className={cn(
-        "relative inline-flex min-h-[54px] min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-1 tracking-[-0.01em] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
+        "relative inline-flex min-h-[54px] min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-1 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
         (onRemove || (status === "error" && onRetry)) && "pr-1",
         className
       )}
@@ -67,8 +67,8 @@ export function Attachment({
         <img src={previewUrl} alt="" className="relative size-9 shrink-0 rounded-[var(--lui-radius-sm)] object-cover" onError={() => setFailedPreview(previewUrl)} />
       ) : <FileText aria-hidden="true" strokeWidth={1.6} className="relative size-[18px] shrink-0 text-[var(--lui-fg-muted)]" />}
       <div className="relative flex min-w-0 flex-1 flex-col gap-0.5">
-        <span title={name} className="truncate text-[13.5px] leading-tight font-medium">{name}</span>
-        <div className="flex min-w-0 items-center gap-x-1.5 overflow-hidden text-[12px] leading-tight text-[var(--lui-fg-muted)]">
+        <span title={name} className="truncate text-[length:var(--lui-text-meta)] leading-[var(--lui-leading-meta)] font-medium">{name}</span>
+        <div className="flex min-w-0 items-center gap-x-1.5 overflow-hidden lui-text-caption text-[var(--lui-fg-muted)]">
           {sizeLabel ? <span className="truncate" title={sizeLabel}>{sizeLabel}</span> : null}
           {presentation ? (
             <span role="status" className="inline-flex min-w-0 items-center gap-1">
@@ -81,10 +81,10 @@ export function Attachment({
       {onRemove || (status === "error" && onRetry) ? (
         <div className="flex shrink-0 items-center">
           {status === "error" && onRetry ? (
-            <Button variant="ghost" size="icon" className="size-7 max-md:size-11" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
+            <Button variant="ghost" size="icon" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
           ) : null}
           {onRemove ? (
-            <Button variant="ghost" size="icon" className="size-7 max-md:size-11" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
+            <Button variant="ghost" size="icon" aria-label={`Remove ${name}`} title="Remove attachment" icon={<X aria-hidden="true" strokeWidth={1.6} />} onClick={onRemove} />
           ) : null}
         </div>
       ) : null}

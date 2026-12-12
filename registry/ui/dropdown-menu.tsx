@@ -81,7 +81,7 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 text-[13.5px] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 lui-text-body outline-none select-none transition-colors duration-100",
         "text-[var(--lui-fg)] focus:bg-[var(--lui-surface-hover)]",
         "data-[variant=destructive]:text-[var(--lui-destructive)] data-[variant=destructive]:focus:bg-[var(--lui-destructive-soft)] data-[variant=destructive]:focus:text-[var(--lui-destructive)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
@@ -107,7 +107,7 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       checked={checked}
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 lui-text-body text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
         "focus:bg-[var(--lui-surface-hover)] data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
@@ -146,7 +146,7 @@ function DropdownMenuRadioItem({
       ref={ref}
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
+        "relative flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] py-2 pr-3 pl-8.5 max-md:min-h-10 lui-text-body text-[var(--lui-fg)] outline-none select-none transition-colors duration-100",
         "focus:bg-[var(--lui-surface-hover)] data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
@@ -176,7 +176,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-3 py-1.5 text-[11.5px] font-medium tracking-[0.02em] text-[var(--lui-fg-muted)] uppercase data-[inset]:pl-8",
+        "px-3 py-1.5 lui-text-caption text-[var(--lui-fg-muted)] uppercase data-[inset]:pl-8",
         className
       )}
       {...props}
@@ -209,7 +209,7 @@ function DropdownMenuShortcut({
       ref={ref}
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        "ml-auto font-mono text-[11px] tracking-wider text-[var(--lui-fg-subtle)]",
+        "ml-auto font-mono lui-text-caption text-[var(--lui-fg-subtle)]",
         className
       )}
       {...props}
@@ -238,7 +238,7 @@ function DropdownMenuSubTrigger({
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 text-[13.5px] text-[var(--lui-fg)] outline-none select-none",
+        "flex cursor-pointer items-center gap-2 rounded-[var(--lui-radius-item)] px-3 py-2 max-md:min-h-10 lui-text-body text-[var(--lui-fg)] outline-none select-none",
         "focus:bg-[var(--lui-surface-hover)] data-[state=open]:bg-[var(--lui-surface-hover)] data-[inset]:pl-8",
         "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className

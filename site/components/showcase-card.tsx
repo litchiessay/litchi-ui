@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
+import { Heading, Text } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 
 export interface ShowcaseSectionProps {
@@ -30,7 +31,6 @@ export function ShowcaseSection({
   const panelId = React.useId()
   const itemUrls = [registryItem, ...additionalRegistryItems].map((name) => `https://litchiessay.github.io/litchi-ui/r/${name}.json`)
   const installCmd = `npx shadcn@latest add ${itemUrls.join(" ")}`
-  const Heading = headingLevel === 3 ? "h3" : "h2"
 
   return (
     <section
@@ -41,12 +41,12 @@ export function ShowcaseSection({
     >
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-5 gap-y-1">
         <div className="flex min-w-0 flex-col gap-1 sm:flex-1">
-          <Heading id={`${id}-title`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--lui-fg)] sm:text-[19px]">
+          <Heading as={headingLevel === 3 ? "h3" : "h2"} id={`${id}-title`} level="page">
             {title}
           </Heading>
-          <p className="max-w-xl text-[14px] leading-relaxed text-[var(--lui-fg-muted)]">
+          <Text tone="muted" className="max-w-xl">
             {description}
-          </p>
+          </Text>
         </div>
 
         <Button

@@ -64,7 +64,7 @@ export function ModelPicker({
           variant={variant}
           size="sm"
           disabled={disabled || models.length === 0}
-          className={cn("max-w-full text-[14px] max-md:min-h-11 [&>span]:min-w-0 [&>span>span]:min-w-0", className)}
+          className={cn("max-w-full [&>span]:min-w-0 [&>span>span]:min-w-0", className)}
           icon={selected?.icon ?? <Cpu aria-hidden="true" />}
           iconRight={<ChevronDown aria-hidden="true" className="opacity-70" />}
           {...props}
@@ -97,11 +97,11 @@ export function ModelPicker({
                   >
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
                       <span className="font-medium [overflow-wrap:anywhere]">{model.label}</span>
-                      {model.description ? <span className="text-[13px] leading-relaxed text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{model.description}</span> : null}
+                      {model.description ? <span className="lui-text-meta text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{model.description}</span> : null}
                       {model.capabilities?.length ? (
                         <span className="flex flex-wrap gap-1">
                           {model.capabilities.map((capability) => (
-                            <Badge key={capability} variant="secondary" className="text-[11px]">{capability}</Badge>
+                            <Badge key={capability} variant="secondary">{capability}</Badge>
                           ))}
                         </span>
                       ) : null}

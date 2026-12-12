@@ -28,7 +28,7 @@ export function CitationPill({
       type={type}
       data-slot="citation-pill"
       className={cn(
-        "lui-focus-ring inline-flex min-h-8 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] bg-[var(--lui-surface)] px-3 py-1 text-[13px] font-medium tracking-[-0.01em] text-[var(--lui-fg-secondary)] [box-shadow:var(--lui-shadow-paper)]",
+        "lui-focus-ring inline-flex min-h-8 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] bg-[var(--lui-surface)] px-3 py-1 text-[length:var(--lui-text-meta)] font-medium tracking-[var(--lui-tracking-meta)] text-[var(--lui-fg-secondary)] [box-shadow:var(--lui-shadow-paper)]",
         "hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] aria-pressed:bg-[var(--lui-subtle)] aria-pressed:text-[var(--lui-fg)] max-md:min-h-11 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
@@ -39,7 +39,7 @@ export function CitationPill({
       {...props}
     >
       {index === undefined ? <Link2 aria-hidden="true" className="size-3.5 shrink-0" /> : (
-        <span className="shrink-0 font-mono text-[11.5px] leading-tight text-[var(--lui-fg-muted)] tabular-nums">{index}</span>
+        <span className="shrink-0 font-mono lui-text-caption text-[var(--lui-fg-muted)] tabular-nums">{index}</span>
       )}
       <span className="truncate" title={snippet ? undefined : label}>{label}</span>
     </button>
@@ -50,7 +50,7 @@ export function CitationPill({
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>{button}</TooltipTrigger>
-        <TooltipContent className="rounded-[var(--lui-radius-menu)] px-3.5 py-2 leading-relaxed [overflow-wrap:anywhere]">
+        <TooltipContent className="rounded-[var(--lui-radius-menu)] px-3.5 py-2 [overflow-wrap:anywhere]">
           {snippet}
         </TooltipContent>
       </Tooltip>

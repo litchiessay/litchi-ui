@@ -67,29 +67,29 @@ export function ApprovalCard({
       data-slot="approval-card"
       data-status={status}
       aria-busy={pending && Boolean(loading) || undefined}
-      className={cn("min-w-0 gap-0 py-0 tracking-[-0.01em]", className)}
+      className={cn("min-w-0 gap-0 py-0", className)}
       {...props}
     >
       <div className="flex items-center gap-2.5 border-b border-[var(--lui-border-subtle)] px-5 py-3.5 sm:px-6">
         <span key={status} aria-hidden="true" className="lui-blur-in flex size-4 shrink-0 items-center justify-center">
           <ApprovalStatusIcon status={status} risk={risk} />
         </span>
-        <span role="status" className="text-[14px] font-medium">{statusLabel}</span>
+        <span role="status" className="lui-text-control">{statusLabel}</span>
       </div>
 
       <CardContent className="min-w-0 px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
-        <div className="text-base leading-snug font-semibold [overflow-wrap:anywhere]">{title}</div>
+        <div className="lui-text-section [overflow-wrap:anywhere]">{title}</div>
         {hasMetadata || risk ? (
-          <div className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">
+          <div className="mt-1.5 lui-text-meta text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">
             {metadata}{hasMetadata && risk ? " · " : null}{risk ? <span className="whitespace-nowrap">{riskLabels[risk]}</span> : null}
           </div>
         ) : null}
         {pending ? (
           <>
-            {description ? <div className="mt-2 text-sm leading-relaxed text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{description}</div> : null}
+            {description ? <div className="mt-2 lui-text-body text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">{description}</div> : null}
             {code || details?.length ? (
               <Collapsible.Root defaultOpen={defaultDetailsOpen} className="mt-2">
-                <Collapsible.Trigger className="lui-focus-ring group -ml-2 inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[13.5px] text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] max-md:min-h-11">
+                <Collapsible.Trigger className="lui-focus-ring group -ml-2 inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-2 lui-text-meta text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)] max-md:min-h-11">
                   <span className="group-data-[state=open]:hidden">Show {detailLabel}</span>
                   <span className="hidden group-data-[state=open]:inline">Hide {detailLabel}</span>
                   <ChevronDown aria-hidden="true" strokeWidth={1.5} className="size-3 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
@@ -97,7 +97,7 @@ export function ApprovalCard({
                 <Collapsible.Content className="lui-ai-disclosure">
                   <div className="flex min-w-0 flex-col gap-2.5 pt-2 pb-1">
                     {details?.length ? (
-                      <dl className="flex min-w-0 flex-col gap-1.5 text-[13.5px]">
+                      <dl className="flex min-w-0 flex-col gap-1.5 lui-text-meta">
                         {details.map(({ label, value }) => (
                           <div key={label} className="grid min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 [overflow-wrap:anywhere]">
                             <dt className="text-[var(--lui-fg-muted)]">{label}</dt>

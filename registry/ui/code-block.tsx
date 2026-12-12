@@ -122,11 +122,11 @@ function CodeBlock({
         >
           <div className="flex min-w-0 items-center gap-2">
             <Terminal className="size-3.5 shrink-0 text-[var(--lui-fg-muted)]" />
-            <span className="truncate font-mono text-[12px] font-medium text-[var(--lui-fg-secondary)]">
+            <span className="truncate font-mono lui-text-caption text-[var(--lui-fg-secondary)]">
               {headerLabel}
             </span>
             {filename && language ? (
-              <span className="shrink-0 rounded-full border border-[var(--lui-border)] bg-[var(--lui-surface)] px-2 py-0.5 font-mono text-[10.5px] uppercase text-[var(--lui-fg-muted)]">
+              <span className="shrink-0 rounded-full border border-[var(--lui-border)] bg-[var(--lui-surface)] px-2 py-0.5 font-mono lui-text-caption uppercase text-[var(--lui-fg-muted)]">
                 {language}
               </span>
             ) : null}
@@ -137,7 +137,6 @@ function CodeBlock({
               text={trimmedCode}
               targetLabel="code"
               onCopy={onCopy}
-              className="h-7 min-h-7 px-3 text-[12px]"
             />
           ) : null}
         </div>
@@ -150,22 +149,22 @@ function CodeBlock({
           data-slot="code-block-pre"
           style={
             isCollapsed && maxCollapsedLines
-              ? { maxHeight: `calc(${maxCollapsedLines * 1.65}em + 2rem)` }
+              ? { maxHeight: `calc(${maxCollapsedLines}em * var(--lui-leading-body) + 2rem)` }
               : undefined
           }
           className={cn(
-            "overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.65] tab-size-2",
+            "overflow-x-auto p-4 font-mono text-[length:var(--lui-text-meta)] leading-[var(--lui-leading-body)] tab-size-2",
             wrapLines && "whitespace-pre-wrap [overflow-wrap:anywhere]",
             isCollapsed && "overflow-hidden"
           )}
         >
           <code className={wrapLines ? "block" : undefined}>
             {lines.map((line, index) => (
-              <span key={index} className="block min-h-[1.65em]">
+              <span key={index} className="block min-h-[calc(1em*var(--lui-leading-body))]">
                 {showLineNumbers ? (
                   <span
                     aria-hidden="true"
-                    className="mr-4 inline-block w-6 shrink-0 text-right text-[var(--lui-code-line-number)] select-none"
+                    className="lui-text-caption mr-4 inline-block w-6 shrink-0 text-right text-[var(--lui-code-line-number)] select-none"
                   >
                     {index + 1}
                   </span>
@@ -195,7 +194,7 @@ function CodeBlock({
             aria-expanded={expanded}
             aria-controls={codeId}
             onClick={() => setExpanded((prev) => !prev)}
-            className="lui-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3.5 py-1 text-[12px] font-medium text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
+            className="lui-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3.5 py-1 lui-text-caption text-[var(--lui-fg-secondary)] transition-colors hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
           >
             {expanded ? (
               <>

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 const badgeVariants = cva(
   [
     "box-border inline-flex h-5.5 w-fit shrink-0 items-center justify-center gap-1.5 rounded-[var(--lui-radius-pill)]",
-    "border px-2.5 text-[12px] leading-none font-medium tracking-[-0.005em] whitespace-nowrap",
+    "lui-text-caption border px-2.5 whitespace-nowrap",
     "transition-[background-color,border-color,color] duration-150",
     "[&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
   ].join(" "),

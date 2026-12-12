@@ -44,7 +44,7 @@ function TooltipContent({
         collisionPadding={collisionPadding}
         sideOffset={sideOffset}
         className={cn(
-          "lui-popover-content z-50 w-fit max-w-64 rounded-[var(--lui-radius-pill)] border border-[var(--lui-tooltip-border)] bg-[var(--lui-tooltip-bg)] px-3 py-1.5 text-[12px] leading-snug font-medium text-[var(--lui-tooltip-fg)] [box-shadow:0_4px_14px_rgba(0,0,0,0.18)]",
+          "lui-popover-content z-50 w-fit max-w-64 rounded-[var(--lui-radius-pill)] border border-[var(--lui-tooltip-border)] bg-[var(--lui-tooltip-bg)] px-3 py-1.5 lui-text-caption text-[var(--lui-tooltip-fg)] [box-shadow:0_4px_14px_rgba(0,0,0,0.18)]",
           className
         )}
         {...props}

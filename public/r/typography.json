@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography",
+  "title": "Typography",
+  "description": "Heading and Text with native refs, semantic HTML tags and tones on the responsive seven-step type scale.",
+  "registryDependencies": [
+    "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+    "https://litchiessay.github.io/litchi-ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/typography.tsx",
+      "content": "import { createElement, type ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst tones = {\n  default: \"text-[var(--lui-fg)]\",\n  secondary: \"text-[var(--lui-fg-secondary)]\",\n  muted: \"text-[var(--lui-fg-muted)]\",\n  danger: \"text-[var(--lui-danger-signal)]\",\n}\n\nconst headingTags = { display: \"h1\", page: \"h1\", section: \"h2\" } as const\n\n// Keep native attributes and refs tied to the selected element.\ntype As<Tag extends keyof React.JSX.IntrinsicElements> = {\n  [K in Tag]: { as: K } & ComponentProps<K>\n}[Tag]\n\nexport type HeadingProps = {\n  level?: keyof typeof headingTags\n  tone?: \"default\" | \"muted\"\n} & (({ as?: undefined } & ComponentProps<\"h2\">) | As<\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"div\">)\n\nexport function Heading({ level = \"section\", tone = \"default\", as, className, ref, ...props }: HeadingProps) {\n  return createElement(as ?? headingTags[level], {\n    ...props,\n    ref,\n    \"data-slot\": \"heading\",\n    className: cn(`lui-text-${level}`, tones[tone], className),\n  })\n}\n\nexport type TextProps = {\n  variant?: \"body\" | \"meta\" | \"caption\"\n  tone?: keyof typeof tones\n} & (({ as?: \"p\" } & ComponentProps<\"p\">) | As<\"span\" | \"div\" | \"label\">)\n\nexport function Text({ variant = \"body\", tone = \"default\", as = \"p\", className, ref, ...props }: TextProps) {\n  return createElement(as, {\n    ...props,\n    ref,\n    \"data-slot\": \"text\",\n    className: cn(`lui-text-${variant}`, tones[tone], className),\n  })\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

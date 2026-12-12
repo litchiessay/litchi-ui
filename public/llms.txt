@@ -10,12 +10,12 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 
 ## Theme and libraries
 
-- `litchi-theme` — CSS surface, foreground, status, focus, shadow, and radius tokens. Build brand overrides with hex/rgba and the `--lui-primary-*` and `--lui-accent` variables.
+- `litchi-theme` — CSS typography, surface, foreground, status, focus, shadow, and radius tokens. Build brand overrides with hex/rgba and the `--lui-primary-*` and `--lui-accent` variables.
 - `utils` — `cn` class merging with clsx and tailwind-merge.
 - `motion` — `useWidthMorph` and reduced-motion detection backed by the Web Animations API.
 - `use-ime-composition` — composition-aware keyboard handlers and `onEnterPress` for CJK inputs.
 
-## Core primitives (11 groups)
+## Core primitives (12 groups)
 
 1. `button` — Fixed-height `Button` with `variant`, `size`, `fullWidth`, `loading`, `icon`, and `morphKey`.
 2. `action-bar` — `ActionBar` wraps and centers actions with `align` (start/end/between), `compact` gaps, and optional `stackOnMobile` full-width stacking below `sm`.
@@ -28,6 +28,26 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 9. `dropdown-menu` — Radix menus, radio and checkbox items, groups, and submenus.
 10. `tooltip` — Radix tooltip trigger, content, and provider.
 11. `code-block` — `code`, `language`, `showLineNumbers`, `maxCollapsedLines`, and copy feedback.
+12. `typography` — React 19 `Heading` and `Text` with native refs, `as` and `tone`.
+
+## Responsive typography
+
+Use the [typography preview](https://litchiessay.github.io/litchi-ui/#typography) to compare all seven styles. Install `@litchi/typography` or [typography.json](https://litchiessay.github.io/litchi-ui/r/typography.json). Update the installed `litchi-theme.css` alongside the components.
+
+| Style | Desktop (≥768px) | Mobile (<768px) | Use |
+| --- | ---: | ---: | --- |
+| `display` | 28px | 24px | Hero titles |
+| `page` | 20px | 18px | Page titles |
+| `section` | 16px | 16px | Card, dialog and sheet titles |
+| `body` | 14px | 15px | Paragraphs and chat messages |
+| `control` | 14px | 15px | Medium buttons and control labels |
+| `meta` | 13px | 13px | Descriptions, tool names and summaries |
+| `caption` | 12px | 12px | Badges, tooltips, shortcuts, line numbers and timestamps |
+
+- Use `<Heading>`, `<Text>` or a `.lui-text-*` class for every title, paragraph and description. Each style maps to a class and token, for example `.lui-text-page` and `--lui-text-page`. Let `litchi-theme.css` switch sizes at 768px. Never assemble responsive sizes such as `text-xs md:text-sm`.
+- Never hard-code pixel font sizes in app code, including `text-[11px]`, `text-[13.5px]`, inline styles or CSS. No text may render below 12px, including metadata, code and floating menus.
+- Never pass `text-*` classes to `<Button>`, `<Input>` or `<Badge>`. Choose the control's `size` and `variant` where supported. Small and large buttons use 13px and 15px on both screens. Editable fields use 13/14/15px on desktop and stay at 16px on mobile through `.lui-input-responsive`.
+- `Heading` uses `level="section"` (h2) by default. `page` and `display` use h1. Choose `tone="default"` or `"muted"`. `Text` defaults to `variant="body"` (p) and accepts `meta` and `caption`. Its tones are `default`, `secondary`, `muted` and `danger`. Use `as` to change the HTML element while keeping the type style.
 
 ## Anti-Drift Rules
 
@@ -35,7 +55,7 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 - Use `sm` (32px) for card corners, table rows, top toolbars, and supporting actions. Use `md` (38px) for modal confirms, form submissions, and primary card actions. Use `lg` (44px) with `fullWidth` for hero and full-row mobile H5 primary actions.
 - Use `primary` for confirm, `secondary` or `ghost` for cancel, `destructive` for destructive actions, and `glass` over images or gradients.
 - For gradual shadcn adoption, set `aliases.ui` to `@/components/litchi-ui` and load the Litchi theme after Tailwind and before legacy variables. For a site-wide upgrade, install with `--overwrite` at the existing UI alias and load Litchi after legacy variables.
-- Preserve WeChat WebView compatibility with hex/rgba colors, native WAAPI and CSS motion, IME-safe Enter handlers, and 16px input text below 768px. Avoid `oklch()`, `color-mix()`, and `framer-motion`.
+- Preserve WeChat WebView compatibility with hex/rgba colors, native WAAPI and CSS motion, IME-safe Enter handlers, and 16px input text below 768px. Avoid OKLCH, CSS color mixing and Framer Motion.
 
 ## AI components (7 groups)
 

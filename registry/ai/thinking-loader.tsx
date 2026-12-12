@@ -101,7 +101,7 @@ export function ThinkingLoader({
       ref={capsuleRef}
       className={cn(
         "lui-thinking-capsule inline-flex h-9 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-[var(--lui-radius-pill)]",
-        "bg-[var(--lui-surface)] pr-4 pl-3 text-[14px] [box-shadow:var(--lui-shadow-paper)]",
+        "bg-[var(--lui-surface)] pr-4 pl-3 text-[length:var(--lui-text-body)] [box-shadow:var(--lui-shadow-paper)]",
         canExpand && "group-hover:bg-[var(--lui-surface-hover)]"
       )}
     >
@@ -158,7 +158,7 @@ export function ThinkingLoader({
             {capsule}
           </Collapsible.Trigger>
           <Collapsible.Content className="lui-ai-disclosure">
-            <div className="mt-3 border-l border-[var(--lui-border)] py-1 pl-3.5 text-sm leading-relaxed tracking-[-0.01em] text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">
+            <div className="mt-3 border-l border-[var(--lui-border)] py-1 pl-3.5 lui-text-body text-[var(--lui-fg-muted)] [overflow-wrap:anywhere]">
               {children}
             </div>
           </Collapsible.Content>

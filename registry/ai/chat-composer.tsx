@@ -144,7 +144,7 @@ export function ChatComposer({
         onCompositionStart={handleCompositionStart}
         onCompositionEnd={handleCompositionEnd}
         onKeyDown={handleKeyDown}
-        className="lui-input-responsive box-border min-h-11 max-h-[200px] w-full min-w-0 resize-none overflow-y-auto bg-transparent px-2 py-2 text-[14.5px] leading-relaxed tracking-[-0.01em] text-[var(--lui-fg)] placeholder:text-[var(--lui-fg-muted)] outline-none disabled:cursor-not-allowed disabled:opacity-55"
+        className="lui-input-responsive box-border min-h-11 max-h-[200px] w-full min-w-0 resize-none overflow-y-auto bg-transparent px-2 py-2 text-[var(--lui-fg)] placeholder:text-[var(--lui-fg-muted)] outline-none disabled:cursor-not-allowed disabled:opacity-55"
       />
       <div data-slot="composer-toolbar" className="flex min-w-0 items-end justify-between gap-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{toolbarStart}</div>

@@ -38,10 +38,10 @@ export function ThinkingLoaderDemo() {
         </ThinkingLoader>
       </div>
       <div className="-ml-2 flex flex-wrap items-center gap-1">
-        <Button variant="ghost" size="sm" className="px-2 max-md:min-h-11" onClick={() => setStatus("thinking")} disabled={status === "thinking"}>
+        <Button variant="ghost" size="sm" onClick={() => setStatus("thinking")} disabled={status === "thinking"}>
           Run thinking
         </Button>
-        <Button variant="ghost" size="sm" className="px-2 max-md:min-h-11" onClick={() => setStatus("error")}>Simulate failure</Button>
+        <Button variant="ghost" size="sm" onClick={() => setStatus("error")}>Simulate failure</Button>
       </div>
     </div>
   )
@@ -171,8 +171,8 @@ function SourceExcerpt({ selected }: { selected: SourceId | null }) {
   return (
     <div aria-live="polite" className="min-w-0 max-w-full">
       {source ? (
-        <blockquote className="lui-blur-in flex flex-col gap-1 border-l border-[var(--lui-border)] py-1 pl-3.5 text-[14px] leading-relaxed text-[var(--lui-fg)]">
-          <span className="text-[12px] font-medium text-[var(--lui-fg-muted)]">{source.context}</span>
+        <blockquote className="lui-blur-in flex flex-col gap-1 border-l border-[var(--lui-border)] py-1 pl-3.5 lui-text-body text-[var(--lui-fg)]">
+          <span className="lui-text-caption text-[var(--lui-fg-muted)]">{source.context}</span>
           <span>{source.snippet}</span>
         </blockquote>
       ) : null}
@@ -198,7 +198,7 @@ export function ModelPickerDemo() {
   return (
     <div className="mx-auto flex w-full max-w-[600px] min-w-0 flex-wrap items-center gap-x-3.5 gap-y-2">
       <ModelPicker groups={modelGroups} value={model} onValueChange={setModel} />
-      <div role="status" className="min-w-0 text-[14px] text-[var(--lui-fg-muted)]">{selected?.description}</div>
+      <div role="status" className="min-w-0 lui-text-meta text-[var(--lui-fg-muted)]">{selected?.description}</div>
     </div>
   )
 }
@@ -427,7 +427,7 @@ export function ApprovalCardDemo() {
         onReject={() => setLoading("reject")}
       />
       {status !== "pending" || loading ? (
-        <Button variant="ghost" size="sm" className="max-md:min-h-11" onClick={() => { setLoading(false); setStatus("pending") }}>
+        <Button variant="ghost" size="sm" onClick={() => { setLoading(false); setStatus("pending") }}>
           Reset approval
         </Button>
       ) : null}

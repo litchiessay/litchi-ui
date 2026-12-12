@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Heading, Text } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { AI_SHOWCASES, AiShowcase } from "@site/components/ai-showcase"
 import {
@@ -33,6 +34,7 @@ import {
   SheetDemo,
   TabsDemo,
   TooltipDemo,
+  TypographyDemo,
 } from "@site/components/component-demos"
 import { ShowcaseSection } from "@site/components/showcase-card"
 
@@ -40,6 +42,7 @@ type ThemeMode = "light" | "dark"
 type BrandPreset = "neutral" | "litchi-blue"
 
 const CORE_ITEMS = [
+  { id: "typography", label: "Typography" },
   { id: "button", label: "Button" },
   { id: "action-bar", label: "ActionBar" },
   { id: "card", label: "Card" },
@@ -64,7 +67,7 @@ function ComponentNavGroup({ id, label, items }: {
     <div className="flex items-center">
       <a
         href={`#${id}`}
-        className="lui-focus-ring inline-flex min-h-8 items-center whitespace-nowrap rounded-[var(--lui-radius-pill)] px-2 text-[13px] font-medium text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] max-md:min-h-10 sm:px-3"
+        className="lui-focus-ring lui-text-meta inline-flex min-h-8 items-center whitespace-nowrap rounded-[var(--lui-radius-pill)] px-2 text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] max-md:min-h-10 sm:px-3"
       >
         {label}
       </a>
@@ -106,6 +109,19 @@ const HERO_INSTALL_CMD =
   "npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/button.json"
 
 const USAGE_SNIPPETS = {
+  typography: `import { Heading, Text } from "@/components/ui/typography"
+
+export function Example() {
+  return (
+    <article>
+      <Heading level="page">Draft review</Heading>
+      <Text variant="meta" tone="muted">2 suggestions left</Text>
+      <Heading>Revision notes</Heading>
+      <Text>Keep the last line.</Text>
+      <Text as="span" variant="caption" tone="secondary">Saved at 09:41</Text>
+    </article>
+  )
+}`,
   button: `import { Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -257,6 +273,12 @@ export function App() {
   const [cliCopied, setCliCopied] = React.useState(false)
   const heroTimerRef = React.useRef<number | null>(null)
 
+  // Registry links can arrive before React has mounted the target section.
+  React.useLayoutEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
+  }, [])
+
   React.useEffect(() => {
     const root = document.documentElement
     if (theme === "dark") {
@@ -325,7 +347,7 @@ export function App() {
               <span className="lui-btn-primary inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--lui-radius-pill)]">
                 <span className="size-2.5 rounded-full border-[1.75px] border-current" />
               </span>
-              <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em]">
+              <span className="lui-text-section whitespace-nowrap">
                 Litchi UI
               </span>
             </a>
@@ -350,7 +372,7 @@ export function App() {
                 data-testid="brand-neutral-btn"
                 onClick={() => setBrand("neutral")}
                 className={cn(
-                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
+                  "lui-focus-ring lui-text-caption inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 transition-all duration-150",
                   brand === "neutral"
                     ? "bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
@@ -366,7 +388,7 @@ export function App() {
                 data-testid="brand-litchi-btn"
                 onClick={() => setBrand("litchi-blue")}
                 className={cn(
-                  "lui-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 text-[12px] font-medium transition-all duration-150",
+                  "lui-focus-ring lui-text-caption inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[var(--lui-radius-pill)] px-3 transition-all duration-150",
                   brand === "litchi-blue"
                     ? "bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]"
                     : "text-[var(--lui-fg-muted)] hover:text-[var(--lui-fg)]"
@@ -399,16 +421,16 @@ export function App() {
       <main id="top" className="mx-auto flex max-w-[928px] flex-col gap-14 px-4 pt-12 pb-24 sm:gap-16 sm:px-6 sm:pt-16">
         <section aria-labelledby="hero-title" className="flex flex-col items-start gap-7">
           <div className="flex flex-col gap-4">
-            <h1 id="hero-title" className="max-w-[680px] text-[40px] leading-[1.05] font-semibold tracking-[-0.05em] text-balance sm:text-[58px]">
+            <Heading level="display" id="hero-title" className="max-w-[680px] text-balance">
               Interface components for AI workflows
-            </h1>
-            <p className="max-w-lg text-[15.5px] leading-relaxed text-[var(--lui-fg-muted)] sm:text-[16.5px]">
+            </Heading>
+            <Text tone="muted" className="max-w-lg">
               Build conversations, tool activity, and approval flows with React 19 components you can install through shadcn.
-            </p>
+            </Text>
           </div>
 
           <div className="flex w-fit min-w-0 max-w-full items-center gap-2 rounded-[var(--lui-radius-pill)] bg-[var(--lui-subtle)] py-1.5 pr-1.5 pl-4">
-            <code title={HERO_INSTALL_CMD} className="min-w-0 truncate font-mono text-[12px] text-[var(--lui-fg-secondary)]">{HERO_INSTALL_CMD}</code>
+            <code title={HERO_INSTALL_CMD} className="lui-text-caption min-w-0 truncate font-mono text-[var(--lui-fg-secondary)]">{HERO_INSTALL_CMD}</code>
             <Button
               size="sm"
               variant="secondary"
@@ -436,15 +458,25 @@ export function App() {
                 </TabsList>
               </Tabs>
             </div>
-            <p className="text-[13.5px] leading-relaxed text-[var(--lui-fg-muted)]">
+            <Text variant="meta" tone="muted">
               {heroTab === "tactile" && "Micro-gradients and soft elevation on interactive surfaces."}
               {heroTab === "clean" && "Use the clean variant for low-emphasis actions and surfaces."}
               {heroTab === "h5" && "Mobile inputs support CJK IME, with safe-area padding on drawers."}
-            </p>
+            </Text>
           </div>
         </section>
 
         <div id="core-primitives" className="flex min-w-0 flex-col gap-12 sm:gap-14">
+          <ShowcaseSection
+            id="typography"
+            title="Typography"
+            description="Seven styles adapt at 768px. Mobile inputs stay at 16px to prevent zoom."
+            registryItem="typography"
+            usageCode={USAGE_SNIPPETS.typography}
+          >
+            <TypographyDemo />
+          </ShowcaseSection>
+
           <ShowcaseSection
             id="button"
             title="Button"
@@ -561,11 +593,11 @@ export function App() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--lui-border)] bg-[var(--lui-surface)]">
-        <div className="mx-auto flex max-w-[928px] flex-col items-start justify-between gap-4 px-4 py-8 text-[13px] text-[var(--lui-fg-muted)] sm:flex-row sm:items-center sm:px-6">
+        <div className="lui-text-meta mx-auto flex max-w-[928px] flex-col items-start justify-between gap-4 px-4 py-8 text-[var(--lui-fg-muted)] sm:flex-row sm:items-center sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[var(--lui-fg)]">Litchi UI</span>
             <span>·</span>
-            <span>10 core groups · 7 AI groups</span>
+            <span>{CORE_ITEMS.length} core groups · {AI_SHOWCASES.length} AI groups</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a

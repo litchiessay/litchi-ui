@@ -1,3 +1,4 @@
+import { Heading, Text } from "@/components/ui/typography"
 import {
   ApprovalCardDemo,
   ChatComposerDemo,
@@ -183,8 +184,8 @@ export function AiShowcase() {
   return (
     <section id="ai-components" aria-labelledby="ai-components-title" className="mx-auto flex w-full max-w-[880px] min-w-0 flex-col gap-9 sm:gap-12">
       <div className="flex flex-col gap-2 border-t border-[var(--lui-border)] pt-9 sm:pt-12">
-        <h2 id="ai-components-title" className="text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[34px]">AI components</h2>
-        <p className="text-[14.5px] tracking-[-0.01em] text-[var(--lui-fg-muted)]">Agent activity, conversation, and approval in a writing review.</p>
+        <Heading as="h2" level="display" id="ai-components-title">AI components</Heading>
+        <Text tone="muted">Agent activity, conversation, and approval in a writing review.</Text>
       </div>
       <div className="flex min-w-0 flex-col gap-10 sm:gap-14">
         {AI_SHOWCASES.map((showcase) => (
