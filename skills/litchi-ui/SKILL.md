@@ -1,6 +1,6 @@
 ---
 name: litchi-ui
-description: Install and compose the Litchi UI shadcn registry in React 19 and Tailwind v4 apps. Use for codemdr or oh-my-essay Web interfaces that need tactile primitives, chat, tool activity, citations, model selection, attachments, or human approvals with WeChat WebView compatibility.
+description: Install and compose the Litchi UI shadcn registry in React 19 and Tailwind v4 apps. Use for codemdr or oh-my-essay Web interfaces that need searchable selects, tables, date pickers, chat, tool activity, citations, model selection, attachments, or human approvals with WeChat WebView compatibility.
 ---
 
 # Litchi UI
@@ -28,6 +28,7 @@ For repeated installs, merge the namespace into the app's existing `components.j
 ```bash
 npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
 npx shadcn@latest add @litchi/agent-plan @litchi/cited-answer @litchi/decision-inbox
+npx shadcn@latest add @litchi/combobox @litchi/data-table @litchi/date-picker @litchi/date-range-picker
 ```
 
 ### Adopt in an existing shadcn project
@@ -91,6 +92,15 @@ import { Button } from "@/components/ui/button"
   <Button size="md" variant="primary" type="submit">保存修改</Button>
 </ActionBar>
 ```
+
+## Build filters and task lists
+
+- Match `Combobox`, `DatePicker` and `DateRangePicker` to adjacent controls with `size="sm"`, `"md"` or `"lg"`. The React 19 ref points to the trigger. Use `defaultValue` for uncontrolled input, or `value` and `onValueChange` for controlled input. Set `clearable` and localize `clearLabel` when needed.
+- Give each `Combobox` option a unique nonempty string `value` and a `label`. Add `group`, `icon`, `description` or `disabled` as needed. Use a string for single selection and a string array with `multiple`. Clear with `""` or `[]`. The embedded Input uses `useImeComposition`. Keep selection on its guarded `onEnterPress` path.
+- Supply `DataTable<T>` with `data` and `columns: DataTableColumn<T>[]`. Use `accessorKey` or `accessorFn(row)` for comparable, searchable values. Use `cell(row, value)` for formatted content such as a Badge. Enable `sortable` per column. Use `align="right"` for numbers and `width` for column sizing.
+- Give rows a stable `id` or provide `getRowId`. The index fallback suits static lists only. Enable `searchable`, add filters to `toolbarExtra` and set `pageSize` for client-side pagination. With `selectable`, the header selects the current page. `selectionActions(rows, clear)` includes selected rows across pages and searches. Call `clear()` after a successful operation. The table ref targets the native table.
+- Both date pickers install `@litchi/calendar`. Use local `Date` objects and day-level inclusive `min` and `max` bounds. Set `isDateDisabled` to rule out individual endpoints. Pass `locale="zh-CN"` and `weekStartsOn={1}` for Chinese labels and Monday-first weeks. Set `showToday={false}` to remove the single-date shortcut.
+- For a range, store `{ from: Date, to: Date } | null`. The second click commits both dates in order. Escape discards the pending start. Use `presets={[{ label, range: { from, to } }]}` for application periods or `presets={[]}` to hide shortcuts. Keep the six-week grid and the one-month mobile layout. Apply the brand and dark mode to the document root for Radix portals.
 
 ## Compose AI workflows
 

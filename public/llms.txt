@@ -15,7 +15,7 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 - `motion` — `useWidthMorph` and reduced-motion detection backed by the Web Animations API.
 - `use-ime-composition` — composition-aware keyboard handlers and `onEnterPress` for CJK inputs.
 
-## Core primitives (12 groups)
+## Core primitives (16 groups)
 
 1. `button` — Fixed-height `Button` with `variant`, `size`, `fullWidth`, `loading`, `icon`, and `morphKey`.
 2. `action-bar` — `ActionBar` wraps and centers actions with `align` (start/end/between), `compact` gaps, and optional `stackOnMobile` full-width stacking below `sm`.
@@ -29,6 +29,14 @@ Install any item with `npx shadcn@latest add https://litchiessay.github.io/litch
 10. `tooltip` — Radix tooltip trigger, content, and provider.
 11. `code-block` — `code`, `language`, `showLineNumbers`, `maxCollapsedLines`, and copy feedback.
 12. `typography` — React 19 `Heading` and `Text` with native refs, `as` and `tone`.
+13. [combobox](https://litchiessay.github.io/litchi-ui/r/combobox.json) — `Combobox` searches `options` with unique string `value`, `label`, optional `group`, `icon`, `description` and `disabled`. Use a string for single selection and a string array with `multiple`. The search field guards IME confirmation. Customize `searchPlaceholder` and `emptyText`.
+14. [data-table](https://litchiessay.github.io/litchi-ui/r/data-table.json) — `DataTable<T>` takes `data`, `columns: DataTableColumn<T>[]`, optional `getRowId`, `searchable`, `toolbarExtra`, `selectable`, `selectionActions(rows, clear)`, `pageSize`, `emptyText` and `onRowClick`. Columns have `id`, `header`, `accessorKey` or `accessorFn(row)`, optional `cell(row, value)`, `sortable`, `align` and `width`. The header checkbox selects one page. Selection persists across sorting, search and pagination.
+15. [date-picker](https://litchiessay.github.io/litchi-ui/r/date-picker.json) — `DatePicker` takes a local `Date | null`, inclusive `min` and `max`, `isDateDisabled`, `locale`, `weekStartsOn` (0 = Sunday) and `showToday`.
+16. [date-range-picker](https://litchiessay.github.io/litchi-ui/r/date-range-picker.json) — `DateRangePicker` takes `{ from: Date, to: Date } | null` and the same date limits. Commit on the second selection. Pass `presets={[{ label, range: { from, to } }]}` or `presets={[]}`. Two months collapse to one below 768px.
+
+The two date pickers include [calendar](https://litchiessay.github.io/litchi-ui/r/calendar.json), a six-week local-date grid. Use `Calendar` with `value`, `onSelect` and optional `mode="range"`. Arrows, Home, End and Page Up/Down move the focus. Shift with Page Up/Down changes years. Enter selects and Escape closes the popover.
+
+Combobox and both date pickers accept `size` (sm/md/lg = 32/38/44px), `placeholder`, `clearable`, `clearLabel`, a trigger `ref` and either `value` with `onValueChange` or `defaultValue`. Use `""`, `[]` or `null` to clear single, multiple or date values respectively.
 
 ## Responsive typography
 

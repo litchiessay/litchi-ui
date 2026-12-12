@@ -190,6 +190,115 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Grouped, searchable single and multiple selection with keyboard navigation and CJK IME protection.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/input.json",
+        "https://litchiessay.github.io/litchi-ui/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Generic client-side search, sorting, page selection and pagination with custom cells and batch actions.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Local-date grid with six weeks, locale-aware headings, keyboard navigation and responsive range selection.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Localized single-day picker with limits, custom disabled dates and a Today shortcut.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "Responsive date interval picker with presets, two-month keyboard navigation and hover preview.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/action-bar.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",

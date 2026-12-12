@@ -36,6 +36,7 @@ import {
   TooltipDemo,
   TypographyDemo,
 } from "@site/components/component-demos"
+import { DATA_SHOWCASES } from "@site/components/data-showcase"
 import { ShowcaseSection } from "@site/components/showcase-card"
 
 type ThemeMode = "light" | "dark"
@@ -48,6 +49,7 @@ const CORE_ITEMS = [
   { id: "card", label: "Card" },
   { id: "badge", label: "Badge" },
   { id: "inputs", label: "Inputs" },
+  ...DATA_SHOWCASES,
   { id: "tabs", label: "Tabs" },
   { id: "dialog", label: "Dialog" },
   { id: "sheet", label: "Sheet" },
@@ -527,6 +529,12 @@ export function App() {
           >
             <InputsDemo />
           </ShowcaseSection>
+
+          {DATA_SHOWCASES.map(({ id, label, description, Demo, code }) => (
+            <ShowcaseSection key={id} id={id} title={label} description={description} registryItem={id} usageCode={code}>
+              <Demo />
+            </ShowcaseSection>
+          ))}
 
           <ShowcaseSection
             id="tabs"

@@ -75,6 +75,7 @@
   /* Accent & Focus */
   --lui-accent: #18181b;
   --lui-accent-signal: #2563eb;
+  --lui-accent-range: rgba(37, 99, 235, 0.10);
   --lui-warning-signal: #e5930b;
   --lui-danger-signal: #dc2626;
   --lui-ring: rgba(24, 24, 27, 0.22);
@@ -294,6 +295,7 @@
 
   --lui-accent: #f4f4f6;
   --lui-accent-signal: #3b82f6;
+  --lui-accent-range: rgba(59, 130, 246, 0.20);
   --lui-danger-signal: #f87171;
   --lui-ring: rgba(244, 244, 246, 0.24);
   --lui-ring-border: rgba(244, 244, 246, 0.42);
@@ -376,6 +378,7 @@
   --lui-primary-fg: #ffffff;
   --lui-accent: #0075de;
   --lui-accent-signal: #0075de;
+  --lui-accent-range: rgba(0, 117, 222, 0.10);
   --lui-ring: rgba(0, 117, 222, 0.26);
   --lui-ring-border: rgba(0, 117, 222, 0.56);
   --lui-shimmer-primary: rgba(255, 255, 255, 0.68);
@@ -393,6 +396,7 @@
   --lui-primary-fg: #ffffff;
   --lui-accent: #3ca0fa;
   --lui-accent-signal: #2d8cff;
+  --lui-accent-range: rgba(45, 140, 255, 0.20);
   --lui-ring: rgba(60, 160, 250, 0.34);
   --lui-ring-border: rgba(60, 160, 250, 0.65);
   --lui-shimmer-primary: rgba(255, 255, 255, 0.68);
@@ -1214,6 +1218,7 @@
     stroke-dashoffset: 0;
   }
 
+  .lui-field-surface,
   .lui-composer,
   .lui-thinking-spinner,
   .lui-thinking-check,

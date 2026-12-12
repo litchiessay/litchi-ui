@@ -30,6 +30,10 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/action-bar.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/card.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/tabs.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/combobox.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/data-table.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/date-picker.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/date-range-picker.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/agent-plan.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/cited-answer.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/decision-inbox.json
@@ -42,7 +46,7 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Category | Registry Items |
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
-| Core UI (12 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
+| Core UI (16 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `combobox`, `data-table`, `date-picker`, `date-range-picker`, shared `calendar`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
 | AI UI (10 groups) | `agent-plan`, `cited-answer`, `decision-inbox`, `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
 
 ## Responsive typography
@@ -80,6 +84,39 @@ Small and large buttons use 13px and 15px. `Input`, `Textarea` and `InputGroup` 
 Use `size="sm"` (32px), `size="md"` (38px, default), or `size="lg"` (44px) to align `Button`, `Input`, and single-line `InputGroup`. `Button size="icon"` is 38×38px and `Badge` is 22px tall with or without a dot. Use `Button fullWidth` for a full-row action.
 
 `ActionBar` keeps actions aligned and wraps when space runs out. Choose `align="start"`, `"end"`, or `"between"`, enable `compact` for an 8px gap, and use `stackOnMobile` to stack full-width actions below `sm`. [Try the ActionBar preview.](https://litchiessay.github.io/litchi-ui/#action-bar)
+
+## Search, tables and dates
+
+| Playground | What you can try |
+| --- | --- |
+| [Combobox](https://litchiessay.github.io/litchi-ui/#combobox) | Search grouped classes with a Chinese IME, or use the arrow keys and Enter to select several files. Escape closes the list. |
+| [DataTable](https://litchiessay.github.io/litchi-ui/#data-table) | Sort by submissions, filter assignments, select across pages and mark the selection complete. Scroll horizontally inside the card on mobile. |
+| [DatePicker](https://litchiessay.github.io/litchi-ui/#date-picker) | Choose a deadline, jump to today or clear the date. |
+| [DateRangePicker](https://litchiessay.github.io/litchi-ui/#date-range-picker) | Try a preset or select two dates in either order. A second month appears at 768px. |
+
+The three pickers use the same `sm`, `md` and `lg` sizes as Button. Pass `defaultValue` for an initial selection or pair `value` with `onValueChange` for controlled input. With `clearable`, empty values are `""` for a single option, `[]` for multiple options and `null` for dates. Multi-select enables clearing by default.
+
+```tsx
+import { Combobox } from "@/components/ui/combobox"
+import { DateRangePicker } from "@/components/ui/date-range-picker"
+
+export function Filters() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Combobox
+        multiple
+        placeholder="班级"
+        options={[{ value: "7-1", label: "七年级一班", group: "七年级" }]}
+      />
+      <DateRangePicker locale="zh-CN" weekStartsOn={1} clearable />
+    </div>
+  )
+}
+```
+
+For `DataTable<T>`, supply `data` and `columns`. Use `accessorKey` or `accessorFn(row)` for search and sort values, and `cell(row, value)` for presentation. Give each row a stable `id` or pass `getRowId` when data changes. The header selects the current page. `selectionActions(rows, clear)` receives selected rows across pages, including rows hidden by the search. Call `clear()` after a successful batch action.
+
+Both date pickers install the shared [Calendar](https://litchiessay.github.io/litchi-ui/r/calendar.json). Use local `Date` objects for `min`, `max` and selections. Limits include both endpoints and ignore time of day. `isDateDisabled(day)` can exclude individual dates from selection. Use the arrows to move by day or week, Home and End for week boundaries, Page Up and Page Down for months, and Shift with either page key for years. Enter selects a date. Escape discards an unfinished range. Replace the default presets with `[{ label, range: { from, to } }]` or hide them with `presets={[]}`.
 
 ## AI Components
 
