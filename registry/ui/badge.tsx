@@ -19,7 +19,7 @@ const badgeVariants = cva(
         secondary:
           "border-[var(--lui-border)] bg-[var(--lui-surface-muted)] text-[var(--lui-fg-secondary)]",
         outline:
-          "border-transparent bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
+          "border-[var(--lui-border)] bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-xs)]",
         success:
           "border-[var(--lui-success-border)] bg-[var(--lui-success-soft)] text-[var(--lui-success)]",
         warning:
