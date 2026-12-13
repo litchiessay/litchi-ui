@@ -7,9 +7,10 @@ export const BLOCKS = [
   {
     id: "app-shell-flat",
     label: "AppShellFlat",
-    description: "Switch tasks, fold the navigation or open the inspector. Narrow screens use drawers.",
+    description: "Switch tasks from the full sidebar or 60px icon rail. Open the inspector for details.",
     Demo: ShellDemo,
     code: `import { useState } from "react"
+import { FileText, NotebookPen, PanelLeft } from "lucide-react"
 import { AppShellFlat } from "@/components/ui/app-shell-flat"
 
 export function Example() {
@@ -17,11 +18,12 @@ export function Example() {
   return (
     <AppShellFlat
       brand="Workspace"
+      brandIcon={<PanelLeft aria-hidden="true" size={18} />}
       headerLeft={page}
       navGroups={[{
         id: "work", label: "Library",
-        items: ["Drafts", "Reviews"].map((label) => ({
-          id: label, label, active: page === label, onSelect: () => setPage(label),
+        items: [{ label: "Drafts", icon: <NotebookPen /> }, { label: "Reviews", icon: <FileText /> }].map((item) => ({
+          ...item, id: item.label, active: page === item.label, onSelect: () => setPage(item.label),
         })),
       }]}
       inspector={<p>Details for {page}</p>}

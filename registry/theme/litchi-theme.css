@@ -50,6 +50,7 @@
   --lui-surface-subtle: #f7f7f7;
   --lui-surface-hover: #f5f5f5;
   --lui-surface-active: #ebebec;
+  --lui-sidebar-rail-active: var(--lui-surface-active);
 
   /* Foreground */
   --lui-fg: #171717;
@@ -275,6 +276,7 @@
   --lui-surface-subtle: #101012;
   --lui-surface-hover: #1e1e22;
   --lui-surface-active: #29292d;
+  --lui-sidebar-rail-active: #232327;
 
   --lui-fg: #f4f4f5;
   --lui-fg-secondary: #adadb1;

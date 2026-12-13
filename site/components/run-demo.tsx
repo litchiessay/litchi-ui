@@ -1,21 +1,23 @@
 import * as React from "react"
-import { Braces, FileCode2, FileSearch, ScanText, Terminal } from "lucide-react"
+import { ArrowLeftRight, Braces, FileCode2, FileSearch, Terminal } from "lucide-react"
 
 import type { ApprovalCardProps } from "@/ai/approval-card"
 import type { DecisionItem } from "@/ai/decision-inbox"
 import type { RecentRun } from "@/blocks/ai-chat-overview"
 import type { AiChatProgressProps } from "@/blocks/ai-chat-progress"
 import { AiChatRun } from "@/blocks/ai-chat-run"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { modelGroups } from "@site/components/ai-demos"
 import { codeSources, passages } from "@site/components/ai-workflow-demos"
-import { Account, Brand, essayAnswer, essayTools, recentRuns, useFollowUp, type PreviewProps } from "./block-demos"
+import { Account, AccountAvatar, Brand, BrandIcon, RailAction, essayAnswer, essayTools, recentRuns, useFollowUp, type PreviewProps } from "./block-demos"
 
-const codeRuns: RecentRun[] = [
-  { id: "types", title: "索引组件依赖", status: "running", meta: "12/26 · 1.4s" },
-  { id: "ime", title: "追踪 Enter 事件", status: "attention", meta: "待审批" },
-  { id: "build", title: "检查构建入口", status: "done", meta: "已完成" },
-]
+const codeRuns = [
+  { id: "types", title: "索引组件依赖", status: "running", meta: "12/26 · 1.4s", icon: <Braces /> },
+  { id: "ime", title: "追踪 Enter 事件", status: "attention", meta: "待审批", icon: <Terminal /> },
+  { id: "build", title: "检查构建入口", status: "done", meta: "已完成", icon: <FileCode2 /> },
+] satisfies (RecentRun & { icon: React.ReactNode })[]
 
 const decisions: DecisionItem[] = [
   { id: "review", title: "保存这条评语？", detail: "把两处动作描写和修改建议加入《河边散步》的批注。", primaryLabel: "保存批注", secondaryLabel: "跳过" },
@@ -54,6 +56,8 @@ const prompts: Record<string, string> = {
 const statusLabels = { running: "运行中", attention: "待确认", done: "已完成", idle: "未开始" }
 
 export function RunDemo({ embedded }: PreviewProps) {
+  const frame = React.useRef<HTMLDivElement>(null)
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = React.useState(true)
   const [scene, setScene] = React.useState("essay")
   const code = scene === "code"
   const [current, setCurrent] = React.useState(1)
@@ -70,21 +74,42 @@ export function RunDemo({ embedded }: PreviewProps) {
   const run = runs[current]
   const waiting = run.status === "attention"
   const running = run.status === "running"
-  const Icon = code ? FileCode2 : ScanText
   const nav = runs.map((item, index) => ({
     id: item.id, label: item.title, active: index === current, status: item.status, meta: item.meta,
-    icon: <Icon />, onSelect: () => setCurrent(index),
+    icon: item.icon, onSelect: () => setCurrent(index),
   }))
+  function selectScene(next: string) {
+    setCurrent(1)
+    setScene(next)
+  }
   const selector = (
-    <Tabs value={scene} onValueChange={(next) => { setCurrent(1); setScene(next) }}>
+    <Tabs value={scene} onValueChange={selectScene}>
       <TabsList aria-label="Workspace example">
         <TabsTrigger value="essay">oh-my-essay</TabsTrigger>
         <TabsTrigger value="code">codemdr</TabsTrigger>
       </TabsList>
     </Tabs>
   )
+  const railSelector = (
+    <DropdownMenu>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <RailAction aria-label="切换工作区"><ArrowLeftRight aria-hidden="true" /></RailAction>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="right" sideOffset={8}>切换工作区</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent side="right" sideOffset={8} align="start">
+        <DropdownMenuRadioGroup value={scene} onValueChange={selectScene}>
+          <DropdownMenuRadioItem value="essay">oh-my-essay</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="code">codemdr</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 
-  return (
+  const workspace = (
     <RunWorkspace
       key={run.id}
       code={code}
@@ -92,8 +117,16 @@ export function RunDemo({ embedded }: PreviewProps) {
       shell={{
         embedded,
         brand: <Brand>{code ? "codemdr" : "荔枝爱学"}</Brand>,
+        brandIcon: <BrandIcon />,
         sidebarHeader: selector,
+        sidebarRailHeader: railSelector,
         sidebarFooter: <Account code={code} />,
+        sidebarRailFooter: <AccountAvatar code={code} />,
+        defaultSidebarOpen: desktopSidebarOpen,
+        onSidebarOpenChange: (open) => {
+          // Keep the docked preference across run remounts without reading it from the Sheet.
+          if (frame.current?.querySelector('[data-slot="sidebar"]')) setDesktopSidebarOpen(open)
+        },
         navGroups: [
           { id: "today", label: "今天", items: [nav[1], nav[0]] },
           { id: "previous", label: "昨天", items: [nav[2]] },
@@ -123,6 +156,7 @@ export function RunDemo({ embedded }: PreviewProps) {
       stop={() => setStopped((prev) => [...prev, run.id])}
     />
   )
+  return <div ref={frame} className={embedded ? "h-full" : undefined}>{workspace}</div>
 }
 
 function RunWorkspace({ shell, run, code, stop }: {

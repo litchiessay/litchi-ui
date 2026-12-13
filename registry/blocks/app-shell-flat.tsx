@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Menu, PanelLeft, PanelRight } from "lucide-react"
+import { FileText, Menu, PanelLeft, PanelRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
@@ -29,8 +29,11 @@ export type AppShellNavGroup = AppShellNavItem | {
 
 export interface AppShellFlatProps {
   brand?: React.ReactNode
+  brandIcon?: React.ReactNode
   sidebarHeader?: React.ReactNode
+  sidebarRailHeader?: React.ReactNode
   sidebarFooter?: React.ReactNode
+  sidebarRailFooter?: React.ReactNode
   navGroups?: readonly AppShellNavGroup[]
   headerLeft?: React.ReactNode
   headerRight?: React.ReactNode
@@ -42,6 +45,8 @@ export interface AppShellFlatProps {
   sidebarOpen?: boolean
   defaultSidebarOpen?: boolean
   onSidebarOpenChange?: (open: boolean) => void
+  /** When collapsed on desktop, keep a 60px icon rail or hide the sidebar entirely. */
+  sidebarCollapsedMode?: "rail" | "hidden"
   embedded?: boolean
   children: React.ReactNode
 }
@@ -133,13 +138,46 @@ function ShellToggle({ panel, side, title, children }: {
   )
 }
 
-function Navigation({ groups, close }: { groups: readonly AppShellNavGroup[]; close: () => void }) {
+function RailNavItem({ item }: { item: AppShellNavItem }) {
+  const status = item.status === "idle" ? undefined : item.status
   return (
-    <nav aria-label="Workspace" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3">
-      {groups.map((group) => (
-        <div key={group.id} className={cn("flex flex-col gap-1", "items" in group && "mt-5 first:mt-0")}>
-          {"items" in group && group.label && <Text variant="caption" tone="muted" className="px-3 pb-1">{group.label}</Text>}
-          {("items" in group ? group.items : [group]).map((item) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          aria-label={item.label}
+          aria-description={status}
+          aria-current={item.active ? "page" : undefined}
+          onClick={item.onSelect}
+          className={cn(
+            "lui-focus-ring relative grid size-[36px] shrink-0 cursor-pointer place-items-center rounded-[12px] border-0 p-0 transition-colors motion-reduce:transition-none",
+            item.active
+              ? "bg-[var(--lui-sidebar-rail-active,var(--lui-surface-active))] text-[var(--lui-fg)]"
+              : "bg-transparent text-[var(--lui-fg-muted)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]"
+          )}
+        >
+          <span aria-hidden="true" className="[&_svg]:size-[18px]">{item.icon || <FileText />}</span>
+          {status && <RunStatusDot status={status} compact />}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="right" sideOffset={8} className="[overflow-wrap:anywhere]">
+        {item.label}
+        {item.meta && <span className="block tabular-nums opacity-75">{item.meta}</span>}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+function Navigation({ groups, close, rail }: { groups: readonly AppShellNavGroup[]; close: () => void; rail: boolean }) {
+  return (
+    <nav aria-label="Workspace" className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto", rail ? "items-center py-1" : "p-3")}>
+      {groups.map((group, index) => (
+        <div key={group.id} className={cn("flex flex-col gap-1", !rail && "items" in group && "mt-5 first:mt-0")}>
+          {rail && index > 0 && <hr aria-hidden="true" className="mx-auto my-2 h-px w-6 border-0 bg-[var(--lui-border)]" />}
+          {!rail && "items" in group && group.label && <Text variant="caption" tone="muted" className="px-3 pb-1">{group.label}</Text>}
+          {("items" in group ? group.items : [group]).map((item) => rail ? (
+            <RailNavItem key={item.id} item={item} />
+          ) : (
             <button
               key={item.id}
               type="button"
@@ -165,20 +203,41 @@ function Navigation({ groups, close }: { groups: readonly AppShellNavGroup[]; cl
   )
 }
 
+function DefaultBrandIcon({ brand }: { brand: React.ReactNode }) {
+  const initial = typeof brand === "string" ? Array.from(brand.trim())[0] : undefined
+  return (
+    <span aria-hidden="true" className="lui-text-caption grid size-8 place-items-center rounded-[10px] border border-[var(--lui-border)] bg-[var(--lui-surface)] font-semibold">
+      {initial || <PanelLeft className="size-4" />}
+    </span>
+  )
+}
+
 export function AppShellFlat({
-  brand, sidebarHeader, sidebarFooter, navGroups = [], headerLeft, headerRight,
+  brand, brandIcon, sidebarHeader, sidebarRailHeader, sidebarFooter, sidebarRailFooter, navGroups = [], headerLeft, headerRight,
   inspector, inspectorTitle = "Inspector", inspectorOpen, defaultInspectorOpen = false, onInspectorOpenChange,
-  sidebarOpen, defaultSidebarOpen = true, onSidebarOpenChange, embedded = false, children,
+  sidebarOpen, defaultSidebarOpen = true, onSidebarOpenChange, sidebarCollapsedMode = "rail", embedded = false, children,
 }: AppShellFlatProps) {
   const { ref, width } = useShellWidth()
   const left = usePanel(width < 768, sidebarOpen, defaultSidebarOpen, onSidebarOpenChange)
   const right = usePanel(width < 1000, inspectorOpen, defaultInspectorOpen, onInspectorOpenChange)
+  const rail = !left.drawer && !left.open && sidebarCollapsedMode === "rail"
+  const hidden = !left.open && !rail
   const sidebar = (
-    <div className="flex h-full min-h-0 flex-col bg-[var(--lui-bg)]">
-      {(brand || left.drawer) && <div className="flex h-16 shrink-0 items-center gap-2.5 px-5 pr-14">{brand}</div>}
-      {sidebarHeader && <div className="px-4 pb-3">{sidebarHeader}</div>}
-      <Navigation groups={navGroups} close={() => { if (left.drawer) left.setOpen(false) }} />
-      {sidebarFooter && <div className="p-5">{sidebarFooter}</div>}
+    <div className={cn(
+      "box-border flex h-full min-h-0 flex-col",
+      left.drawer ? "bg-[var(--lui-bg)]" : ["pr-px", rail ? "w-[60px]" : "w-[248px]"]
+    )}>
+      {(brand || left.drawer) && <div className={cn("flex h-16 shrink-0 items-center gap-2.5 px-5 pr-14", rail && "hidden")}>{brand}</div>}
+      {rail && (
+        <div className="flex h-16 shrink-0 items-center justify-center">
+          {brandIcon || <DefaultBrandIcon brand={brand} />}
+        </div>
+      )}
+      {sidebarHeader && <div className={cn("px-4 pb-3", rail && "hidden")}>{sidebarHeader}</div>}
+      {rail && sidebarRailHeader && <div className="flex shrink-0 justify-center pb-3">{sidebarRailHeader}</div>}
+      <Navigation groups={navGroups} rail={rail} close={() => { if (left.drawer) left.setOpen(false) }} />
+      {sidebarFooter && <div className={cn("p-5", rail && "hidden")}>{sidebarFooter}</div>}
+      {rail && sidebarRailFooter && <div className="flex shrink-0 justify-center pt-3 pb-5">{sidebarRailFooter}</div>}
     </div>
   )
   const details = (
@@ -199,8 +258,18 @@ export function AppShellFlat({
           className={cn("lui-block flex min-h-0 w-full min-w-0 overflow-hidden", embedded ? "h-full" : "lui-block-viewport")}
         >
           {!left.drawer && (
-            <aside data-slot="sidebar" inert={!left.open} className={cn(transition, left.open ? "w-[248px]" : "w-0")}>
-              <div className="h-full w-[248px] border-r border-[var(--lui-border)]">{sidebar}</div>
+            <aside
+              data-slot="sidebar"
+              data-state={left.open ? "expanded" : rail ? "rail" : "hidden"}
+              inert={hidden}
+              className={cn(
+                transition,
+                "box-border bg-[var(--lui-bg)]",
+                !hidden && "border-r border-[var(--lui-border)]",
+                left.open ? "w-[248px]" : rail ? "w-[60px]" : "w-0"
+              )}
+            >
+              {sidebar}
             </aside>
           )}
           <div className="flex min-w-0 flex-1 flex-col">

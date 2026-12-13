@@ -23,7 +23,7 @@
     },
     {
       "path": "registry/blocks/run-status.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\nexport type RunStatus = \"idle\" | \"running\" | \"attention\" | \"done\"\n\nconst signals = {\n  idle: \"bg-[var(--lui-fg-subtle)]\",\n  running: \"bg-[var(--lui-accent-signal)]\",\n  attention: \"bg-[var(--lui-warning-signal)]\",\n  done: \"bg-[var(--lui-success-dot)]\",\n}\n\nexport function RunStatusDot({ status }: { status: RunStatus }) {\n  return (\n    <span className=\"inline-flex size-4 shrink-0 items-center justify-center\">\n      <span className={cn(\"size-2 rounded-full\", signals[status])} />\n      <span className=\"sr-only\">{status}</span>\n    </span>\n  )\n}\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\nexport type RunStatus = \"idle\" | \"running\" | \"attention\" | \"done\"\n\nconst signals = {\n  idle: \"bg-[var(--lui-fg-subtle)]\",\n  running: \"bg-[var(--lui-accent-signal)]\",\n  attention: \"bg-[var(--lui-warning-signal)]\",\n  done: \"bg-[var(--lui-success-dot)]\",\n}\n\nexport function RunStatusDot({ status, compact = false }: { status: RunStatus; compact?: boolean }) {\n  return (\n    <span className={compact ? \"absolute top-1 right-1\" : \"inline-flex size-4 shrink-0 items-center justify-center\"}>\n      <span className={cn(\n        \"block rounded-full\",\n        compact ? \"size-[6px] [box-shadow:0_0_0_2px_var(--lui-bg)]\" : \"size-2\",\n        signals[status]\n      )} />\n      <span className=\"sr-only\">{status}</span>\n    </span>\n  )\n}\n",
       "type": "registry:ui"
     }
   ],

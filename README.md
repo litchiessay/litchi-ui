@@ -87,7 +87,9 @@ export function Home({ send }: { send: (draft: string) => void }) {
 }
 ```
 
-All four blocks fill the viewport by default. Set `embedded` inside a fixed-height parent or shell. The 248px navigation and 352px inspector collapse independently. Below 1000px of available width the inspector becomes a right Sheet. Below 768px the navigation becomes a left Sheet. Drawers start closed. For controlled layouts pair `sidebarOpen` and `inspectorOpen` with their respective change callbacks.
+All four blocks fill the viewport by default. Set `embedded` inside a fixed-height parent or shell. Below 768px of available width the navigation becomes a left Sheet. Below 1000px the 352px inspector becomes a right Sheet. Drawers start closed. For controlled layouts pair `sidebarOpen` and `inspectorOpen` with their respective change callbacks.
+
+In `AppShellFlat` and `AiChatRun`, the 248px desktop sidebar collapses to a 60px icon rail by default (`sidebarCollapsedMode="rail"`). Set `sidebarCollapsedMode="hidden"` to collapse it to 0px. Use `brandIcon`, `sidebarRailHeader` and `sidebarRailFooter` for a compact brand, quick action and account control. Navigation items keep their `onSelect` handlers and show their `label` and optional `meta` in a tooltip on hover or keyboard focus. Supply `icon` for a custom glyph. Items without one use a document icon.
 
 The previews use local data. Keep uploads, run history, progress, and approval results in your application. Use a stable run ID as the React `key` when changing conversations. [Open the full writing and code workspace](https://litchiessay.github.io/litchi-ui/?block=ai-chat-run) and use the navigation tabs to switch examples.
 

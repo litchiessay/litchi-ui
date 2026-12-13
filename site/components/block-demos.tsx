@@ -11,7 +11,9 @@ import { AiChatOverview, type RecentRun } from "@/blocks/ai-chat-overview"
 import { AiChatProgress, type AiChatProgressProps } from "@/blocks/ai-chat-progress"
 import { AppShellFlat } from "@/blocks/app-shell-flat"
 import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Heading, Text } from "@/components/ui/typography"
+import { cn } from "@/lib/utils"
 import { modelGroups } from "@site/components/ai-demos"
 import { essaySources } from "@site/components/ai-workflow-demos"
 
@@ -23,11 +25,11 @@ const starters = [
   { id: "lesson", label: "准备讲评", icon: <BookOpenText />, prompt: "整理这次作文中的共性问题，设计一节 15 分钟的讲评课。" },
 ]
 
-export const recentRuns: RecentRun[] = [
-  { id: "batch", title: "七（2）班 · 记叙文批改", status: "running", meta: "12/26 · 1.4s" },
-  { id: "river", title: "《河边散步》点评", status: "attention", meta: "待确认" },
-  { id: "lesson", title: "动作描写讲评课", status: "done", meta: "已完成" },
-]
+export const recentRuns = [
+  { id: "batch", title: "七（2）班 · 记叙文批改", status: "running", meta: "12/26 · 1.4s", icon: <ScanText /> },
+  { id: "river", title: "《河边散步》点评", status: "attention", meta: "待确认", icon: <PenLine /> },
+  { id: "lesson", title: "动作描写讲评课", status: "done", meta: "已完成", icon: <BookOpenText /> },
+] satisfies (RecentRun & { icon: React.ReactNode })[]
 
 export const essayAnswer = {
   sources: essaySources.slice(0, 2),
@@ -50,26 +52,55 @@ export const essayTools = {
   ],
 } satisfies AiChatProgressProps["tools"]
 
+export function BrandIcon() {
+  return (
+    <span aria-hidden="true" className="lui-btn-primary grid size-8 shrink-0 place-items-center rounded-[10px]">
+      <span className="size-3 rounded-full border-2 border-current" />
+    </span>
+  )
+}
+
 export function Brand({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <span className="lui-btn-primary grid size-8 shrink-0 place-items-center rounded-full">
-        <span className="size-3 rounded-full border-2 border-current" />
-      </span>
+      <BrandIcon />
       <Heading as="div" className="whitespace-nowrap">{children}</Heading>
     </>
+  )
+}
+
+export function AccountAvatar({ code = false }: { code?: boolean }) {
+  return (
+    <span role="img" aria-label={code ? "Yun Xu" : "林老师"} className="lui-text-caption grid size-8 shrink-0 place-items-center rounded-full bg-[var(--lui-surface-active)]">
+      {code ? "YX" : "林"}
+    </span>
   )
 }
 
 export function Account({ code = false }: { code?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="lui-text-caption grid size-8 place-items-center rounded-full bg-[var(--lui-surface-active)]">{code ? "YX" : "林"}</span>
+      <span aria-hidden="true"><AccountAvatar code={code} /></span>
       <div>
         <Text>{code ? "Yun Xu" : "林老师"}</Text>
         <Text variant="caption" tone="muted">{code ? "Personal workspace" : "七年级语文组"}</Text>
       </div>
     </div>
+  )
+}
+
+export function RailAction({ className, ...props }: React.ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "lui-focus-ring grid size-[36px] cursor-pointer place-items-center rounded-[12px] border border-[var(--lui-border)]",
+        "bg-[var(--lui-surface-elevated)] text-[var(--lui-fg-muted)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)]",
+        "transition-colors motion-reduce:transition-none [&_svg]:size-[18px]",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -128,16 +159,16 @@ export function useFollowUp(reply: string, showModel = false) {
   }
 }
 
-function Welcome({ embedded, shell }: PreviewProps & { shell?: boolean }) {
+function Welcome({ embedded, showInspector = false }: PreviewProps & { showInspector?: boolean }) {
   const [selected, setSelected] = React.useState<RecentRun>()
   const [model, setModel] = React.useState("reasoning")
   const [draft, setDraft] = React.useState("")
   const attachment = useAttachment()
   const welcome = selected ? (
-    <OpenedRun key={selected.id} embedded={embedded || !!shell} run={selected} back={() => setSelected(undefined)} />
+    <OpenedRun key={selected.id} embedded run={selected} back={() => setSelected(undefined)} />
   ) : (
     <AiChatOverview
-      embedded={embedded || !!shell}
+      embedded
       title="林老师，今天想做什么？"
       description="上传学生习作，或从上次的讲评继续。"
       starters={starters}
@@ -157,11 +188,19 @@ function Welcome({ embedded, shell }: PreviewProps & { shell?: boolean }) {
       }}
     />
   )
-  if (!shell) return welcome
   return (
     <AppShellFlat
       embedded={embedded}
       brand={<Brand>荔枝爱学</Brand>}
+      brandIcon={<BrandIcon />}
+      sidebarRailHeader={
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <RailAction aria-label="新建对话" onClick={() => setSelected(undefined)}><Plus aria-hidden="true" /></RailAction>
+          </TooltipTrigger>
+          <TooltipContent side="right" sideOffset={8}>新建对话</TooltipContent>
+        </Tooltip>
+      }
       navGroups={[
         { id: "home", items: [
           { id: "new", label: "新对话", icon: <SquarePen />, active: !selected, onSelect: () => setSelected(undefined) },
@@ -169,19 +208,21 @@ function Welcome({ embedded, shell }: PreviewProps & { shell?: boolean }) {
             onSelect: () => setSelected({ id: "drafts", title: "作文草稿", status: "idle" }) },
         ] },
         { id: "recent", label: "最近使用", items: recentRuns.map((run) => ({
-          id: run.id, label: run.title, status: run.status, active: selected?.id === run.id, onSelect: () => setSelected(run),
+          id: run.id, label: run.title, icon: run.icon, status: run.status, meta: run.meta,
+          active: selected?.id === run.id, onSelect: () => setSelected(run),
         })) },
       ]}
       sidebarFooter={<Account />}
-      headerLeft={<Heading as="div" className="truncate">{selected?.title ?? "工作台"}</Heading>}
-      inspector={
+      sidebarRailFooter={<AccountAvatar />}
+      headerLeft={<Heading as="div" className="truncate">{selected?.title ?? (showInspector ? "工作台" : "新对话")}</Heading>}
+      inspector={showInspector && (
         <div className="flex flex-col gap-5 px-1">
           <Text variant="meta" tone="muted">任务详情</Text>
           <Heading className="[overflow-wrap:anywhere]">{selected?.title ?? "七年级记叙文"}</Heading>
           <Text tone="secondary">{selected?.meta ?? "班级共 26 篇习作，12 篇已批改，1 篇等待确认评语。"}</Text>
           <Text variant="meta" tone="muted">当前模型 · {modelGroups.flatMap((group) => group.models).find((item) => item.id === model)?.label}</Text>
         </div>
-      }
+      )}
     >
       {welcome}
     </AppShellFlat>
@@ -189,7 +230,7 @@ function Welcome({ embedded, shell }: PreviewProps & { shell?: boolean }) {
 }
 
 export function ShellDemo(props: PreviewProps) {
-  return <Welcome {...props} shell />
+  return <Welcome {...props} showInspector />
 }
 
 export function OverviewDemo(props: PreviewProps) {

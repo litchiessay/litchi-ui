@@ -25,6 +25,8 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/ai-chat-run.json
 
 Use `embedded` to fit a bounded parent, e.g. `<AppShellFlat><AiChatOverview embedded title="Start" onSubmit={send} /></AppShellFlat>`. Standalone blocks use 100vh with a 100dvh enhancement. The 248px navigation becomes a Sheet below 768px and the 352px inspector below 1000px of frame width. The host owns execution, storage and approval results.
 
+`AppShellFlat` and `AiChatRun` collapse the desktop sidebar to a 60px icon rail by default (`sidebarCollapsedMode="rail"`). Use `sidebarCollapsedMode="hidden"` to collapse it to 0px. Set `brandIcon`, `sidebarRailHeader` and `sidebarRailFooter` for the compact sidebar. Rail items show a fallback icon when `icon` is omitted. Hovering or focusing an item reveals its `label` and optional `meta` in a tooltip.
+
 ## Theme and libraries
 
 - `litchi-theme` — CSS typography, surface, foreground, status, focus, shadow, and radius tokens. Build brand overrides with hex/rgba and the `--lui-primary-*` and `--lui-accent` variables.

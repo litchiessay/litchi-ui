@@ -14,6 +14,7 @@ import { Heading, Text } from "@/components/ui/typography"
 import { AiChatProgress, type AiChatProgressProps } from "./ai-chat-progress"
 import { AppShellFlat, useShellInspector, type AppShellFlatProps } from "./app-shell-flat"
 
+/** Accepts AppShellFlat's sidebar controls, including its default desktop rail and compact slots. */
 export interface AiChatRunProps extends Omit<AppShellFlatProps, "children" | "inspector" | "headerLeft" | "headerRight"> {
   title: string
   status?: BadgeProps

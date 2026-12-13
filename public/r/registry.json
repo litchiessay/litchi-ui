@@ -626,7 +626,7 @@
       "name": "app-shell-flat",
       "type": "registry:block",
       "title": "App Shell Flat",
-      "description": "Flat workspace with collapsible navigation, an optional inspector and responsive sheets.",
+      "description": "Flat workspace with a default 60px desktop icon rail, an optional inspector and responsive sheets.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
@@ -701,7 +701,7 @@
       "name": "ai-chat-run",
       "type": "registry:block",
       "title": "AI Chat Run",
-      "description": "Three-pane agent workspace with inline citations linked to a source inspector and approval inbox.",
+      "description": "Three-pane agent workspace with a 60px collapsed desktop icon rail, linked citations and an approval inbox.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
