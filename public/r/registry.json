@@ -334,6 +334,25 @@
       ]
     },
     {
+      "name": "media-preview",
+      "type": "registry:ui",
+      "title": "Media Preview",
+      "description": "Inline and modal image and PDF preview with zoom, pan, pinch, synchronized annotation overlays, and a pluggable PDF renderer.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",
+        "https://litchiessay.github.io/litchi-ui/r/utils.json",
+        "https://litchiessay.github.io/litchi-ui/r/button.json",
+        "https://litchiessay.github.io/litchi-ui/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/media-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
@@ -550,7 +569,7 @@
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
-      "description": "Compact file and image chips with upload states, size labels, thumbnail fallbacks, remove, and retry.",
+      "description": "54px file and image chips with upload states, optional keyboard-accessible preview, remove, and retry.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://litchiessay.github.io/litchi-ui/r/litchi-theme.json",

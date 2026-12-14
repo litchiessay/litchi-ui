@@ -30,6 +30,7 @@ npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/action-bar.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/card.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/tabs.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/code-block.json
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/media-preview.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/combobox.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/data-table.json
 npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/date-picker.json
@@ -46,7 +47,7 @@ Import the installed `src/styles/litchi-theme.css` from your root stylesheet aft
 | Category | Registry Items |
 | --- | --- |
 | Theme & Libs | `litchi-theme`, `utils`, `motion`, `use-ime-composition` |
-| Core UI (16 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `combobox`, `data-table`, `date-picker`, `date-range-picker`, shared `calendar`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block` |
+| Core UI (17 groups) | `typography`, `button`, `action-bar`, `card`, `badge`, `input`, `textarea`, `input-group`, `combobox`, `data-table`, `date-picker`, `date-range-picker`, shared `calendar`, `tabs`, `dialog`, `sheet`, `dropdown-menu`, `tooltip`, `code-block`, `media-preview` |
 | AI UI (10 groups) | `agent-plan`, `cited-answer`, `decision-inbox`, `thinking-loader`, `tool-call-card`, `chat-composer`, `message` + `attachment`, `citation-pill`, `model-picker`, `approval-card` |
 | [Blocks (4)](https://litchiessay.github.io/litchi-ui/#blocks) | `app-shell-flat`, `ai-chat-overview`, `ai-chat-progress`, `ai-chat-run` |
 
@@ -161,6 +162,53 @@ export function Filters() {
 For `DataTable<T>`, supply `data` and `columns`. Use `accessorKey` or `accessorFn(row)` for search and sort values, and `cell(row, value)` for presentation. Give each row a stable `id` or pass `getRowId` when data changes. The header selects the current page. `selectionActions(rows, clear)` receives selected rows across pages, including rows hidden by the search. Call `clear()` after a successful batch action.
 
 Both date pickers install the shared [Calendar](https://litchiessay.github.io/litchi-ui/r/calendar.json). Use local `Date` objects for `min`, `max` and selections. Limits include both endpoints and ignore time of day. `isDateDisabled(day)` can exclude individual dates from selection. Use the arrows to move by day or week, Home and End for week boundaries, Page Up and Page Down for months, and Shift with either page key for years. Enter selects a date. Escape discards an unfinished range. Replace the default presets with `[{ label, range: { from, to } }]` or hide them with `presets={[]}`.
+
+## Image and PDF previews
+
+Install `media-preview` and add `attachment` when files should open from an attachment chip. [Try both preview modes.](https://litchiessay.github.io/litchi-ui/#media-preview)
+
+```bash
+npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/media-preview.json https://litchiessay.github.io/litchi-ui/r/attachment.json
+```
+
+```tsx
+import { useState } from "react"
+import { Attachment } from "@/components/ui/attachment"
+import { MediaPreview, type MediaPreviewItem } from "@/components/ui/media-preview"
+
+export function EssayPreview({ scanUrl }: { scanUrl: string }) {
+  const [open, setOpen] = useState(false)
+  const scan: MediaPreviewItem = {
+    id: "river-walk",
+    kind: "image",
+    title: "river-walk-scan.png",
+    src: scanUrl,
+    overlay: <span className="lui-text-caption absolute top-[53%] left-[46%]">Vivid image</span>,
+  }
+
+  return (
+    <>
+      <MediaPreview item={scan} allowFullscreen />
+      <Attachment name={scan.title} previewUrl={scan.src} onPreview={() => setOpen(true)} />
+      <MediaPreview item={scan} mode="dialog" open={open} onOpenChange={setOpen} />
+    </>
+  )
+}
+```
+
+- Pass `items` with stable file IDs for a gallery. `activeIndex` and `onActiveIndexChange` control its zero-based selection. Use `defaultActiveIndex` for an initial selection and `defaultOpen` to start an uncontrolled dialog open. Selecting another file resets its view.
+- Set `alt` and `meta` for alternative text and file details. Position `overlay` elements in image coordinates using percentages. The overlay shares the fitted image's zoom, pan and rotation. Use `pointer-events-auto` on an overlay control that needs interaction.
+- Focus an inline preview to use `←` and `→` for files, `+` and `-` for zoom, `0` to fit and `R` to rotate. Escape closes the lightbox. Images also support double-click, Ctrl/Cmd-wheel, drag above 100%, and pinch.
+- Set `downloadUrl` and `downloadName` to control the default download link. Use `onDownload(item)` for application-managed downloads.
+
+### PDF adapters
+
+The default uses the browser's PDF viewer when available and offers open-in-new-tab and download actions as a fallback. Supply `pageCount` for the native viewer's page controls. Native viewers handle their own keyboard and document controls when the iframe has focus. Use a renderer adapter for consistent rotation, page counts and zoom across browsers.
+
+Pass `renderPdf={(context) => <YourPdfPage {...context} />}` to `MediaPreview` or set `item.renderPdf` to override one file. Render the document from `context.item.src`, report its page count with `onPageCountChange(count)`, call `onReady()` once it is usable and send loading or rendering failures to `onError(error)`. The adapter receives a one-based `page`, `zoom` relative to fit and a clockwise `rotation` in degrees. It owns the rendered PDF area.
+
+- **PDF.js (`pdfjs-dist`)**. Configure its worker in the app. Open the document with `getDocument`, report `numPages`, and render `getPage(page)` to your canvas. Use `getViewport` with the fitted base scale multiplied by `zoom`, and compose the document's page rotation with `rotation`. Cancel in-flight renders when the view changes and destroy the loading task when closing or switching documents. [PDF.js examples](https://mozilla.github.io/pdf.js/examples/index.html)
+- **EmbedPDF (`@embedpdf`)**. Mount a headless viewer in the adapter. Report the opened document's page count and map the preview controls to the stage's page, fit-relative scale and view rotation. Render the page or tiles with the installed EmbedPDF version's render plugin. [EmbedPDF headless React setup](https://www.embedpdf.com/docs/headless/react/setup) · [Stage API](https://www.embedpdf.com/docs/headless/react/viewing/stage)
 
 ## AI Components
 

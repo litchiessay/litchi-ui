@@ -5,6 +5,7 @@
 Install any item with `npx shadcn@latest add https://litchiessay.github.io/litchi-ui/r/<name>.json`. The CLI resolves item dependencies and writes UI components to the app's `aliases.ui` directory. Import the installed `src/styles/litchi-theme.css` from the app's root stylesheet after Tailwind. Set `data-brand="litchi-blue"` and optionally `data-theme="dark"` on the document root so portals inherit the same tokens.
 
 - [Interactive preview and AI playgrounds](https://litchiessay.github.io/litchi-ui/#ai-components)
+- [Image annotations and PDF preview playground](https://litchiessay.github.io/litchi-ui/#media-preview)
 - [Full-page block previews](https://litchiessay.github.io/litchi-ui/#blocks)
 - [Generated registry manifest](https://litchiessay.github.io/litchi-ui/r/registry.json)
 - [Agent usage and integration skill](https://github.com/litchiessay/litchi-ui/blob/main/skills/litchi-ui/SKILL.md)
@@ -34,7 +35,7 @@ Use `embedded` to fit a bounded parent, e.g. `<AppShellFlat><AiChatOverview embe
 - `motion` — `useWidthMorph` and reduced-motion detection backed by the Web Animations API.
 - `use-ime-composition` — composition-aware keyboard handlers and `onEnterPress` for CJK inputs.
 
-## Core primitives (16 groups)
+## Core primitives (17 groups)
 
 1. `button` — Fixed-height `Button` with `variant`, `size`, `fullWidth`, `loading`, `icon`, and `morphKey`.
 2. `action-bar` — `ActionBar` wraps and centers actions with `align` (start/end/between), `compact` gaps, and optional `stackOnMobile` full-width stacking below `sm`.
@@ -52,10 +53,13 @@ Use `embedded` to fit a bounded parent, e.g. `<AppShellFlat><AiChatOverview embe
 14. [data-table](https://litchiessay.github.io/litchi-ui/r/data-table.json) — `DataTable<T>` takes `data`, `columns: DataTableColumn<T>[]`, optional `getRowId`, `searchable`, `toolbarExtra`, `selectable`, `selectionActions(rows, clear)`, `pageSize`, `emptyText` and `onRowClick`. Columns have `id`, `header`, `accessorKey` or `accessorFn(row)`, optional `cell(row, value)`, `sortable`, `align` and `width`. The header checkbox selects one page. Selection persists across sorting, search and pagination.
 15. [date-picker](https://litchiessay.github.io/litchi-ui/r/date-picker.json) — `DatePicker` takes a local `Date | null`, inclusive `min` and `max`, `isDateDisabled`, `locale`, `weekStartsOn` (0 = Sunday) and `showToday`.
 16. [date-range-picker](https://litchiessay.github.io/litchi-ui/r/date-range-picker.json) — `DateRangePicker` takes `{ from: Date, to: Date } | null` and the same date limits. Commit on the second selection. Pass `presets={[{ label, range: { from, to } }]}` or `presets={[]}`. Two months collapse to one below 768px.
+17. [media-preview](https://litchiessay.github.io/litchi-ui/r/media-preview.json) — `MediaPreview` takes `item` or `items` with `id`, `kind` (`image` or `pdf`), `src`, `title`, and optional `meta`, `alt`, `overlay`, `pageCount`, `downloadUrl`, and `downloadName`. Use `allowFullscreen` on an inline instance or set `mode="dialog"` and control `open` with `onOpenChange`. For attachment launchers, set the gallery's zero-based `activeIndex` and open the dialog from `Attachment.onPreview`.
 
 The two date pickers include [calendar](https://litchiessay.github.io/litchi-ui/r/calendar.json), a six-week local-date grid. Use `Calendar` with `value`, `onSelect` and optional `mode="range"`. Arrows, Home, End and Page Up/Down move the focus. Shift with Page Up/Down changes years. Enter selects and Escape closes the popover.
 
 Combobox and both date pickers accept `size` (sm/md/lg = 32/38/44px), `placeholder`, `clearable`, `clearLabel`, a trigger `ref` and either `value` with `onValueChange` or `defaultValue`. Use `""`, `[]` or `null` to clear single, multiple or date values respectively.
+
+Position `overlay` elements with percentages inside the image canvas to keep annotations aligned during zoom, pan and rotation. `renderPdf(context)` can be supplied globally or per item. The adapter receives the one-based `page`, `pageCount`, fit-relative `zoom`, clockwise `rotation` and callbacks `onPageCountChange`, `onReady` and `onError`. Integrate a consumer's PDF.js canvas or EmbedPDF headless stage through this slot. The default uses the browser PDF viewer and offers open and download actions. [Integration guide](https://github.com/litchiessay/litchi-ui#image-and-pdf-previews)
 
 ## Responsive typography
 

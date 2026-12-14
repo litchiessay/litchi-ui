@@ -15,6 +15,7 @@ export interface AttachmentProps extends Omit<React.ComponentProps<"div">, "chil
   previewUrl?: string
   status?: AttachmentStatus
   error?: string
+  onPreview?: () => void
   onRemove?: () => void
   onRetry?: () => void
 }
@@ -41,6 +42,7 @@ export function Attachment({
   previewUrl,
   status = "idle",
   error,
+  onPreview,
   onRemove,
   onRetry,
   className,
@@ -50,25 +52,16 @@ export function Attachment({
   const sizeLabel = formatSize(size)
   const presentation = status === "idle" ? null : statusPresentation[status]
   const statusLabel = status === "error" && error ? error : presentation?.label
-
-  return (
-    <div
-      data-slot="attachment"
-      data-status={status}
-      className={cn(
-        "relative inline-flex min-h-[54px] min-w-0 max-w-full items-center gap-2.5 rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] px-3 py-1 text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
-        (onRemove || (status === "error" && onRetry)) && "pr-1",
-        className
-      )}
-      {...props}
-    >
-      {status === "uploading" ? <span aria-hidden="true" className="lui-attachment-shimmer pointer-events-none absolute inset-0 rounded-[inherit]" /> : null}
+  const showActions = onRemove || (status === "error" && onRetry)
+  const bodyClass = cn("relative flex h-full min-w-0 flex-1 items-center gap-2.5 px-3", showActions && "pr-2.5")
+  const body = (
+    <>
       {previewUrl && previewUrl !== failedPreview ? (
-        <img src={previewUrl} alt="" className="relative size-9 shrink-0 rounded-[var(--lui-radius-sm)] object-cover" onError={() => setFailedPreview(previewUrl)} />
-      ) : <FileText aria-hidden="true" strokeWidth={1.6} className="relative size-[18px] shrink-0 text-[var(--lui-fg-muted)]" />}
-      <div className="relative flex min-w-0 flex-1 flex-col gap-0.5">
+        <img src={previewUrl} alt="" className="size-9 shrink-0 rounded-[var(--lui-radius-sm)] object-cover" onError={() => setFailedPreview(previewUrl)} />
+      ) : <FileText aria-hidden="true" strokeWidth={1.6} className="size-[18px] shrink-0 text-[var(--lui-fg-muted)]" />}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span title={name} className="truncate text-[length:var(--lui-text-meta)] leading-[var(--lui-leading-meta)] font-medium">{name}</span>
-        <div className="flex min-w-0 items-center gap-x-1.5 overflow-hidden lui-text-caption text-[var(--lui-fg-muted)]">
+        <span className="flex min-w-0 items-center gap-x-1.5 overflow-hidden lui-text-caption text-[var(--lui-fg-muted)]">
           {sizeLabel ? <span className="truncate" title={sizeLabel}>{sizeLabel}</span> : null}
           {presentation ? (
             <span role="status" className="inline-flex min-w-0 items-center gap-1">
@@ -76,10 +69,32 @@ export function Attachment({
               <span className={cn("truncate", status === "error" && "text-[var(--lui-danger-signal)]")} title={statusLabel}>{statusLabel}</span>
             </span>
           ) : null}
-        </div>
-      </div>
-      {onRemove || (status === "error" && onRetry) ? (
-        <div className="flex shrink-0 items-center">
+        </span>
+      </span>
+    </>
+  )
+
+  return (
+    <div
+      data-slot="attachment"
+      data-status={status}
+      className={cn(
+        "relative box-border inline-flex h-[54px] min-w-0 max-w-full items-center rounded-[var(--lui-radius-md)] bg-[var(--lui-surface)] text-[var(--lui-fg)] [box-shadow:var(--lui-shadow-paper)]",
+        className
+      )}
+      {...props}
+    >
+      {status === "uploading" ? <span aria-hidden="true" className="lui-attachment-shimmer pointer-events-none absolute inset-0 rounded-[inherit]" /> : null}
+      {onPreview ? (
+        <button
+          type="button"
+          className={cn(bodyClass, "lui-focus-ring cursor-pointer rounded-[inherit] border-0 bg-transparent text-left transition-colors hover:bg-[var(--lui-surface-hover)] motion-reduce:transition-none")}
+          aria-label={`Preview ${name}`}
+          onClick={onPreview}
+        >{body}</button>
+      ) : <div className={bodyClass}>{body}</div>}
+      {showActions ? (
+        <div className="flex shrink-0 items-center pr-1">
           {status === "error" && onRetry ? (
             <Button variant="ghost" size="icon" aria-label={`Retry ${name}`} title="Retry upload" icon={<RotateCcw aria-hidden="true" strokeWidth={1.6} className="text-[var(--lui-danger-signal)]" />} onClick={onRetry} />
           ) : null}

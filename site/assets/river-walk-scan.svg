@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="860" viewBox="0 0 720 860">
+  <rect width="720" height="860" rx="8" fill="#fffefa"/>
+  <path d="M68 104h584" stroke="#d5d3cd" stroke-width="2"/>
+  <g fill="#55534e" font-family="ui-monospace, Menlo, monospace" font-size="28" letter-spacing="1">
+    <text x="68" y="78">WRITING WORKSHOP</text>
+    <text x="652" y="78" text-anchor="end">DRAFT 02</text>
+  </g>
+
+  <g stroke="#e9e6de" stroke-width="2">
+    <path d="M68 278h584m-584 68h584m-584 68h584m-584 68h584m-584 68h584m-584 68h584m-584 68h584m-584 68h584"/>
+    <path d="M60 228v526"/>
+  </g>
+  <g fill="#242522" font-family="Bradley Hand, Segoe Print, cursive" font-size="37">
+    <text x="85" y="184" font-size="57" transform="rotate(-1 85 184)">A walk by the river</text>
+    <text x="84" y="267" transform="rotate(-0.7 84 267)">We left the house before sunrise.</text>
+    <text x="90" y="335" transform="rotate(0.35 90 335)">The road was still wet from the rain.</text>
+    <text x="82" y="403" transform="rotate(-0.6 82 403)">Mum stopped at the bridge.</text>
+    <text x="85" y="471" transform="rotate(0.3 85 471)">The river held a ribbon of light.</text>
+    <text x="89" y="539" transform="rotate(-0.4 89 539)">I leaned over the rail.</text>
+    <text x="85" y="607" transform="rotate(0.5 85 607)">A leaf drifted past without a sound.</text>
+    <text x="83" y="675" transform="rotate(-0.5 83 675)">For a while, so did we.</text>
+  </g>
+  <text x="652" y="813" fill="#55534e" font-family="ui-monospace, Menlo, monospace" font-size="28" text-anchor="end">01</text>
+</svg>

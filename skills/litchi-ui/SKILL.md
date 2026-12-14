@@ -29,6 +29,7 @@ For repeated installs, merge the namespace into the app's existing `components.j
 npx shadcn@latest add @litchi/message @litchi/attachment @litchi/citation-pill
 npx shadcn@latest add @litchi/agent-plan @litchi/cited-answer @litchi/decision-inbox
 npx shadcn@latest add @litchi/combobox @litchi/data-table @litchi/date-picker @litchi/date-range-picker
+npx shadcn@latest add @litchi/media-preview @litchi/attachment
 npx shadcn@latest add @litchi/app-shell-flat @litchi/ai-chat-overview @litchi/ai-chat-progress @litchi/ai-chat-run
 ```
 
@@ -102,6 +103,15 @@ import { Button } from "@/components/ui/button"
 - Give rows a stable `id` or provide `getRowId`. The index fallback suits static lists only. Enable `searchable`, add filters to `toolbarExtra` and set `pageSize` for client-side pagination. With `selectable`, the header selects the current page. `selectionActions(rows, clear)` includes selected rows across pages and searches. Call `clear()` after a successful operation. The table ref targets the native table.
 - Both date pickers install `@litchi/calendar`. Use local `Date` objects and day-level inclusive `min` and `max` bounds. Set `isDateDisabled` to rule out individual endpoints. Pass `locale="zh-CN"` and `weekStartsOn={1}` for Chinese labels and Monday-first weeks. Set `showToday={false}` to remove the single-date shortcut.
 - For a range, store `{ from: Date, to: Date } | null`. The second click commits both dates in order. Escape discards the pending start. Use `presets={[{ label, range: { from, to } }]}` for application periods or `presets={[]}` to hide shortcuts. Keep the six-week grid and the one-month mobile layout. Apply the brand and dark mode to the document root for Radix portals.
+
+## Preview images and PDFs
+
+- Use `MediaPreview` with an `item` or a readonly `items` list. Supply a stable `id`, `kind`, `src` and `title` for each item, plus `alt` and `meta` when appropriate. The default inline mode fits an inspector. Enable `allowFullscreen` for its lightbox action. For an attachment launcher, set the zero-based `activeIndex` and open `mode="dialog"` from `Attachment.onPreview`. Pass `onActiveIndexChange` and `onOpenChange` to keep the host in sync. [Interactive examples](https://litchiessay.github.io/litchi-ui/#media-preview)
+- Put essay marks in `item.overlay` and use percentage coordinates in the image's bounds. The markup shares the image transform for drag, pinch, zoom and rotation. Use `pointer-events-auto` on interactive overlay elements. Keep annotation labels on the 12px caption scale or larger at fit.
+- Use `renderPdf={(context) => <AppPdfPage {...context} />}` to connect the host's renderer. `item.renderPdf` takes precedence. Adapt the one-based `page`, fit-relative `zoom` and clockwise `rotation`. Use `onPageCountChange(count)` once the count is known, `onReady()` when usable and `onError(error)` for document or page failures. Use the renderer component to manage its document and cancel asynchronous work on cleanup.
+- With `pdfjs-dist`, configure its worker in the host, open `context.item.src` with `getDocument`, report `numPages` and render `getPage(page)` through `getViewport` at fit scale times `zoom`. Apply the rotation as a view transform. [PDF.js examples](https://mozilla.github.io/pdf.js/examples/index.html)
+- With `@embedpdf`, use the headless stage and render plugin in the host. Synchronize the stage's page, zoom and view rotation and report the loaded document's page count. The built-in browser PDF viewer is available without an adapter. Provide `pageCount` for its outer page controls. [EmbedPDF headless React](https://www.embedpdf.com/docs/headless/react/setup) · [Stage controls](https://www.embedpdf.com/docs/headless/react/viewing/stage)
+- Use `downloadUrl` and `downloadName` for the built-in download action or handle `onDownload(item)` in the host. `Attachment` preview, retry and remove are separate controls in the same 54px chip.
 
 ## Build a full-page workspace
 

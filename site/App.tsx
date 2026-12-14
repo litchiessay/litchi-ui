@@ -38,6 +38,7 @@ import {
   TypographyDemo,
 } from "@site/components/component-demos"
 import { DATA_SHOWCASES } from "@site/components/data-showcase"
+import { MEDIA_PREVIEW_USAGE, MediaPreviewDemo } from "@site/components/media-preview-demo"
 import { ShowcaseSection } from "@site/components/showcase-card"
 
 type ThemeMode = "light" | "dark"
@@ -57,6 +58,7 @@ const CORE_ITEMS = [
   { id: "dropdown-menu", label: "DropdownMenu" },
   { id: "tooltip", label: "Tooltip" },
   { id: "code-block", label: "CodeBlock" },
+  { id: "media-preview", label: "MediaPreview" },
 ]
 
 function ComponentNavGroup({ id, label, items }: {
@@ -361,8 +363,9 @@ export function App() {
             </a>
           </div>
 
-          <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-2 border-t border-[var(--lui-border)] py-0.5 lg:order-none lg:col-span-1 lg:justify-center lg:border-0">
+          <nav aria-label="Components" className="order-last col-span-2 flex min-w-0 flex-wrap items-center gap-x-1 border-t border-[var(--lui-border)] py-0.5 sm:gap-x-2 lg:order-none lg:col-span-1 lg:justify-center lg:border-0">
             <ComponentNavGroup id="core-primitives" label="Core primitives" items={CORE_ITEMS} />
+            <a href="#media-preview" className="lui-focus-ring lui-text-meta inline-flex min-h-8 items-center whitespace-nowrap rounded-[var(--lui-radius-pill)] px-2 text-[var(--lui-fg-secondary)] hover:bg-[var(--lui-surface-hover)] hover:text-[var(--lui-fg)] max-md:min-h-10 sm:px-3">MediaPreview</a>
             <ComponentNavGroup id="ai-components" label="AI components" items={AI_SHOWCASES} />
             <ComponentNavGroup id="blocks" label={`Blocks (${BLOCKS.length})`} items={BLOCKS} />
           </nav>
@@ -601,6 +604,17 @@ export function App() {
             usageCode={USAGE_SNIPPETS.codeBlock}
           >
             <CodeBlockDemo />
+          </ShowcaseSection>
+
+          <ShowcaseSection
+            id="media-preview"
+            title="MediaPreview"
+            description="Inspect image annotations and flip through PDF pages. Open any attachment in the lightbox."
+            registryItem="media-preview"
+            additionalRegistryItems={["attachment"]}
+            usageCode={MEDIA_PREVIEW_USAGE}
+          >
+            <MediaPreviewDemo />
           </ShowcaseSection>
         </div>
         <AiShowcase />
